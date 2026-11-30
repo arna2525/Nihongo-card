@@ -1019,6 +1019,7 @@ function setStat(id,k,q){var a=S.p[id]||(S.p[id]=[0,0,0,0,0,0,0,0,0,0,0,0]),i=KS
 function mastered(q){return q[0]>=1&&q[1]>=2;}
 function elig(it,k){return it.jp===it.read?k==='ha':true;}
 function validDirs(it){return Object.keys(DIRS).filter(function(k){return elig(it,k);});}
+function qDirs(it){return it.jp===it.read?['ha']:['kh','hk','ka'];}
 function dayStats(ty,d){
   var ws=items(ty,d),r={};
   MODES.forEach(function(k){
@@ -1430,7 +1431,8 @@ function form(it){return{jp:it.jp,read:it.read,mean:it.mean,hl:''};}
 function mkOpts(it,f,dir){
   var qf=DIRS[dir][0],af=DIRS[dir][1],pool=it.ty==='k'?KI:JI;
   var base=pool.filter(function(x){return x.id!==it.id&&x[af]!==f[af]&&x[qf]!==f[qf];});
-  var same=base.filter(function(x){return x.th===it.th;});if(same.length>=3)base=same;
+  var shK=null;if(dir==='ka'&&CJK.test(f.jp)){var ch=f.jp.split('').filter(function(c){return CJK.test(c);});shK=base.filter(function(x){return ch.some(function(c){return x.jp.indexOf(c)>=0;});});}
+  if(shK&&shK.length>=3)base=shK;else{var same=base.filter(function(x){return x.th===it.th;});if(same.length>=3)base=same;}
   if(af==='jp'){var kj=base.filter(function(x){return CJK.test(x.jp);});if(kj.length>=3)base=kj;}
   if(af==='jp'||af==='read'){var L=f[af].length,cl=base.filter(function(x){return Math.abs(x[af].length-L)<=2;});if(cl.length>=3)base=cl;}
   var arr=shuf(base.slice()),seen={},out=[];seen[f[af]]=1;
@@ -1443,7 +1445,7 @@ function build(ids,mode,weakOnly){
   var passes=[[],[],[]];
   ids.forEach(function(id){
     var v=validDirs(BY[id]),ds3;
-    if(mode==='acak'){var sv;if(weakOnly){var rec=TK.words[id],dr=rec&&rec.dirs||{},wd=v.filter(function(k){return dr[k]&&dr[k].weak;});sv=shuf((wd.length?wd:v).slice());}else sv=shuf(v.slice());ds3=sv.length>=3?sv.slice(0,3):[sv[0],sv[0],sv[0]];}
+    if(mode==='acak'){var sv;if(weakOnly){var rec=TK.words[id],dr=rec&&rec.dirs||{},wd=v.filter(function(k){return dr[k]&&dr[k].weak;});sv=shuf((wd.length?wd:v).slice());}else{sv=shuf(qDirs(BY[id]).slice());if(sv.length>=3&&Math.random()<0.1)sv[Math.floor(Math.random()*3)]='ha';}ds3=sv.length>=3?sv.slice(0,3):[sv[0],sv[0],sv[0]];}
     else ds3=[mode,mode,mode];
     for(var r=0;r<3;r++)passes[r].push({id:id,dir:ds3[r]});
   });
@@ -1454,7 +1456,7 @@ function startSession(its,mode,title,from,ty,dayNo){
   if(!pool.length){flash='Tidak ada item di sini yang cocok untuk cara itu. Coba Hiragana → Arti atau Acak.';return false;}
   var q,rem={},rp=(from==='test'||from==='rev')?1:REP;
   pool.forEach(function(w){rem[w.id]=rp;});
-  if(from==='test'||from==='rev')q=shuf(pool.map(function(w){var v=validDirs(w);return{id:w.id,dir:v[Math.floor(Math.random()*v.length)]};}));
+  if(from==='test'||from==='rev')q=shuf(pool.map(function(w){var v=qDirs(w);return{id:w.id,dir:(v.length>1&&Math.random()<0.1)?'ha':v[Math.floor(Math.random()*v.length)]};}));
   else q=build(pool.map(function(w){return w.id;}),mode,from==='kotweak');
   sess={queue:q,mode:mode,title:title,from:from,ty:ty,day:dayNo||0,doneDay:0,ok:0,no:0,total:q.length,done:0,rem:rem,bad:{},chunk:[],n:0,brk:null,cur:null,f:null,pick:null,opts:[],used:{},t0:0,tp:0,lastExp:0,skipped:its.length-pool.length,ans:0};
   view='sess';det='';dstack=[];flash='';
