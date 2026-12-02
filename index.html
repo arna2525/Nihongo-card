@@ -1776,7 +1776,6 @@ function fcStart(ty,day){
   else{src=[];for(var d=1;d<=ndays('j');d++)if(isDone('j',d))src=src.concat(items('j',d));} /* Semua = hanya Day yang terbuka */
   fcList=fcRand?shuf(src.slice()):src.slice();fcI=0;fcBack=false;}
 function fcFront(it){
-  if(fcTy==='k'&&it.read!==it.jp)return '<ruby style="font-size:54px;font-weight:700;line-height:1.3">'+esc(it.jp)+'<rt style="font-size:19px;font-weight:400;color:var(--mute)">'+esc(it.read)+'</rt></ruby>';
   return '<div style="font-size:'+(it.jp.length>5?38:60)+'px;font-weight:700;line-height:1.3">'+esc(it.jp)+'</div>';}
 function fcBackH(it){var ro=romaji(it.read);
   if(fcTy==='k')return '<div style="font-size:32px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div><div style="margin-top:14px;font-size:22px">'+esc(it.jp)+'</div><div class="mute" style="font-size:15px">'+esc(it.read)+(it.read!==ro?' · '+esc(ro):'')+'</div>';
