@@ -1656,7 +1656,7 @@ function vMk(v,k){var c=vform(v,k),pool=[],E=k==='te'?['って','んで','いて
 function vStart(){var fs=VPRE[vPre],vs=shuf(VERBS.filter(function(v){return !vGrp||v.g===vGrp;})),it=[],n;
   for(n=0;n<10;n++)it.push(vMk(vs[n%vs.length],fs[Math.floor(Math.random()*fs.length)]));
   return{i:0,ok:0,pick:null,items:it};}
-var bAnim='',bSc=0;
+var bAnim='',bSc=0,lSc={};
 function bpFm(f){
   var one=f.indexOf(' / ')>=0||!/ \+ | → /.test(f);
   if(one)return '<span class="bp-chip">'+esc(f)+'</span>';
@@ -1902,7 +1902,7 @@ function kqPool(){
 function kqWeakRecord(id,good,dir){if(!KQB[id])return;var z=KQ.weak[id]||(KQ.weak[id]={no:0,streak:0,weak:false,dirs:{}}),d=String(dir||'ketik'),v=z.dirs[d]||(z.dirs[d]={no:0,streak:0,weak:false});if(good){z.streak++;v.streak++;if(z.streak>=3){z.weak=false;z.no=0;}if(v.streak>=3){v.weak=false;v.no=0;}}else{z.no++;z.streak=0;v.no++;v.streak=0;if(z.no>=3)z.weak=true;if(v.no>=3)v.weak=true;}kqSave();}
 function kqWeakIds(){var seen={},out=[];JI.forEach(function(w){var z=KQ.weak[w.id],bad=z&&(z.weak||Object.keys(z.dirs||{}).some(function(k){return z.dirs[k].weak;}));if(KQB[w.id]&&bad&&!seen[w.jp]){seen[w.jp]=1;out.push(w.id);}});return out;}
 function kqStart(weakOnly){
-  var pl=kqPool(),ids=weakOnly?kqWeakIds():ENG.set.kqw?kqWeigh(pl):shuf(pl);if(kqCnt&&!weakOnly)ids=ids.slice(0,kqCnt);
+  var pl=kqPool(),ids=weakOnly?shuf(kqWeakIds()):ENG.set.kqw?kqWeigh(pl):shuf(pl);if(kqCnt&&!weakOnly)ids=ids.slice(0,kqCnt);
   if(!ids.length){kqMsg=weakOnly?'Belum ada Kanji lemah. Lakukan beberapa sesi Ketik Kanji terlebih dahulu.':'Belum ada Day yang selesai 100%. Selesaikan sebuah Day di Hafalin kanji dulu.';return false;}
   KQ.run={sc:kqSc,weakOnly:!!weakOnly,ids:ids.slice(),queue:ids.slice(),ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
   KQ.st.sess++;kqFb=null;kqMsg='';kqPage='play';kqKeyboardWanted=true;kqFocusPending=true;kqSave();return true;
@@ -2626,8 +2626,8 @@ function onClick(e){
   else if(a==='ty'){cty=t.getAttribute('data-t');view='list';window.scrollTo(0,0);}
   else if(a==='tes'){view='test';window.scrollTo(0,0);}
   else if(a==='bm'){view='menu';window.scrollTo(0,0);}
-  else if(a==='bl'){view='list';window.scrollTo(0,0);}
-  else if(a==='d'){day=+t.getAttribute('data-d');view='day';window.scrollTo(0,0);}
+  else if(a==='bl'){view='list';var y1=lSc[cty]||0;window.scrollTo(0,y1);requestAnimationFrame(function(){window.scrollTo(0,y1);});}
+  else if(a==='d'){if(view==='list')lSc[cty]=window.pageYOffset||0;day=+t.getAttribute('data-d');view='day';window.scrollTo(0,0);}
   else if(a==='s'){var ty=cty;startSession(items(ty,day),t.getAttribute('data-m'),TY[ty].name+' · '+dl(ty,day),'day',ty,day);}
   else if(a==='rs'){resume();window.scrollTo(0,0);}
   else if(a==='rd'){delete S.sv[cty+day];save();}
