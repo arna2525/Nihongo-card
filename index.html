@@ -744,7 +744,7 @@ body.kq-viewport-active.kq-kb .kq-hint{display:none}
 .tk-wk-chev{flex:none;width:16px;display:flex}.tk-wk-chev svg{width:16px;height:16px;display:block}
 
 html,body{overscroll-behavior-x:none}
-body.sw-on{overflow-x:hidden}
+body.sw-on{overflow-x:hidden}.sw-ghost,.sw-ghost *{animation:none!important;transition:none!important}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#7a5cf0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b2dcff"/><stop offset="1" stop-color="#4d7df0"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4e8"/><stop offset="1" stop-color="#e070c0"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a62e0"/><stop offset="1" stop-color="#2e2080"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff0e0"/><stop offset="1" stop-color="#1fa9a0"/></linearGradient></defs></svg>
 <div id="v6w" class="v6w" aria-hidden="true"></div>
@@ -1656,7 +1656,7 @@ function vMk(v,k){var c=vform(v,k),pool=[],E=k==='te'?['って','んで','いて
 function vStart(){var fs=VPRE[vPre],vs=shuf(VERBS.filter(function(v){return !vGrp||v.g===vGrp;})),it=[],n;
   for(n=0;n<10;n++)it.push(vMk(vs[n%vs.length],fs[Math.floor(Math.random()*fs.length)]));
   return{i:0,ok:0,pick:null,items:it};}
-var bAnim='',bSc=0,lSc={};
+var bAnim='',bSc=0,lSc={},pendSc=null;
 function bpFm(f){
   var one=f.indexOf(' / ')>=0||!/ \+ | → /.test(f);
   if(one)return '<span class="bp-chip">'+esc(f)+'</span>';
@@ -2116,8 +2116,8 @@ function kqClick(a,t){
   if(a==='kqc'){kqFocusPending=kqKeyboardWanted;kqPreserveFocusOnRender=true;kqCheckNow();return 1;}
   if(a==='kqk'){if(!kqLock){kqSkip();render();}return 1;}
   if(a==='kqn'){kqNext();return 1;}
-  if(a==='kqx'){kqSave();kqFb=null;kqMsg='';kqPage='setup';kqKeyboardWanted=false;kqFocusPending=false;window.scrollTo(0,0);return 1;}
-  if(a==='kqd'){KQ.run=null;kqFb=null;kqSave();kqPage='setup';kqKeyboardWanted=false;kqFocusPending=false;window.scrollTo(0,0);return 1;}
+  if(a==='kqx'){var wkx=!!(KQ.run&&KQ.run.weakOnly);kqSave();kqFb=null;kqMsg='';kqPage=wkx?'weak':'setup';kqKeyboardWanted=false;kqFocusPending=false;window.scrollTo(0,0);return 1;}
+  if(a==='kqd'){var wkd=!!(KQ.run&&KQ.run.weakOnly);KQ.run=null;kqFb=null;kqSave();kqPage=wkd?'weak':'setup';kqKeyboardWanted=false;kqFocusPending=false;window.scrollTo(0,0);return 1;}
   return 0;
 }
 
@@ -2540,6 +2540,7 @@ function render(){
   var ob=[],bs,bi;
   if(!kind||kind==='card'){bs=app.querySelectorAll('.bar i,.chapter-progress i');for(bi=0;bi<bs.length;bi++)ob.push(bs[bi].style.width);}
   app.innerHTML=h;
+  if(pendSc!==null){var psy=pendSc;pendSc=null;window.scrollTo(0,psy);}
   if(view==='fc'&&kind==='card'){var fadeCard=app.querySelector('.fc3');if(fadeCard)fadeCard.classList.add('fc-fade-in');}
   /* Review Kanji tidak diberi fade ulang saat feedback berubah; pola sama dengan Hafalin Kotoba. */
   if(view==='sess'&&kind==='card'){var fadeSession=app.querySelector('.session-page');if(fadeSession)fadeSession.classList.add('session-fade-in');}
@@ -2626,7 +2627,7 @@ function onClick(e){
   else if(a==='ty'){cty=t.getAttribute('data-t');view='list';window.scrollTo(0,0);}
   else if(a==='tes'){view='test';window.scrollTo(0,0);}
   else if(a==='bm'){view='menu';window.scrollTo(0,0);}
-  else if(a==='bl'){view='list';var y1=lSc[cty]||0;window.scrollTo(0,y1);requestAnimationFrame(function(){window.scrollTo(0,y1);});}
+  else if(a==='bl'){view='list';pendSc=lSc[cty]||0;}
   else if(a==='d'){if(view==='list')lSc[cty]=window.pageYOffset||0;day=+t.getAttribute('data-d');view='day';window.scrollTo(0,0);}
   else if(a==='s'){var ty=cty;startSession(items(ty,day),t.getAttribute('data-m'),TY[ty].name+' · '+dl(ty,day),'day',ty,day);}
   else if(a==='rs'){resume();window.scrollTo(0,0);}
@@ -2708,17 +2709,23 @@ function swEnd(cancel){
   var W=window.innerWidth||400,dt=Math.max(1,Date.now()-g.t),v=g.dx/dt;
   var go=!cancel&&(g.dx>W*.38||(v>.55&&g.dx>48));
   if(!go){swReset(true);return;}
-  app.style.transition='transform .2s cubic-bezier(.3,.7,.3,1),opacity .2s ease';
-  app.style.transform='translate3d('+W+'px,0,0)';app.style.opacity='.6';
-  setTimeout(function(){
-    var b=swBtn();
-    if(!b){swReset(false);return;}
-    swNoAnim=true;b.click();swNoAnim=false;
-    /* halaman tujuan masuk dari kiri dengan sedikit paralaks, seperti iOS */
-    app.style.transition='none';app.style.transform='translate3d(-24%,0,0)';app.style.opacity='.55';
-    void app.offsetWidth;
-    swReset(true);
-  },200);
+  var b=swBtn();
+  if(!b){swReset(false);return;}
+  /* Salin halaman lama sebagai ghost, lalu muat halaman tujuan SEKARANG juga (tanpa jeda).
+     Ghost meluncur keluar di atasnya, jadi tidak pernah ada layar kosong. */
+  var gy=window.pageYOffset||0,gh=window.innerHeight||800,gx=g.dx,ghost=app.cloneNode(true),from=app.style.transform||'translate3d('+gx+'px,0,0)',fo=app.style.opacity||'1';
+  ghost.className=app.classList.contains('hasnav')?'hasnav sw-ghost':'sw-ghost';
+  ghost.setAttribute('aria-hidden','true');
+  ghost.style.cssText='position:fixed;top:'+(-gy)+'px;left:0;right:0;margin:0 auto;height:'+(gy+gh)+'px;overflow:hidden;z-index:60;pointer-events:none;transform:'+from+';opacity:'+fo+';will-change:transform';
+  document.body.appendChild(ghost);
+  var killG=function(){if(ghost.parentNode)ghost.parentNode.removeChild(ghost);};
+  swNoAnim=true;b.click();swNoAnim=false;
+  /* halaman tujuan masuk dari kiri dengan sedikit paralaks, seperti iOS */
+  app.style.transition='none';app.style.transform='translate3d(-24%,0,0)';app.style.opacity='.55';
+  void app.offsetWidth;
+  swReset(true);
+  try{var an=ghost.animate([{transform:from,opacity:fo},{transform:'translate3d('+W+'px,0,0)',opacity:.6}],{duration:220,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});an.onfinish=killG;an.oncancel=killG;}catch(e){killG();}
+  setTimeout(killG,600);
 }
 document.addEventListener('touchend',function(){swEnd(false);},{passive:true});
 document.addEventListener('touchcancel',function(){swEnd(true);},{passive:true});
