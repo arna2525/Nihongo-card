@@ -1917,14 +1917,14 @@ function kqCheckNow(){
   kqWeakRecord(id,good,'ketik');
   r.history=r.history||[];r.history.push({id:id,good:good,typed:typed,sec:elapsed});
   r.queue.shift();r.ans++;
-  if(good){r.ok++;KQ.st.ok++;KQ.got[id]=1;delete r.rt[id];if(!r.queue.length){r.fin=1;KQ.st.fin++;if(!r.rewarded){r.lastExp=r.ok*4+(r.ids.length&&r.ok===r.ids.length?2:0);r.rewarded=true;S.exp=(S.exp||0)+r.lastExp;save();}}}
-  else{r.no++;KQ.st.no++;r.rt[id]=1;r.queue.splice(Math.min(r.queue.length,3+Math.floor(Math.random()*2)),0,id);}
+  if(good){r.ok++;if(!r.weakOnly)KQ.st.ok++;KQ.got[id]=1;delete r.rt[id];if(!r.queue.length){r.fin=1;KQ.st.fin++;if(!r.rewarded){r.lastExp=r.ok*4+(r.ids.length&&r.ok===r.ids.length?2:0);r.rewarded=true;S.exp=(S.exp||0)+r.lastExp;save();}}}
+  else{r.no++;if(!r.weakOnly)KQ.st.no++;r.rt[id]=1;r.queue.splice(Math.min(r.queue.length,3+Math.floor(Math.random()*2)),0,id);}
   r.qid=null;r.qAt=0;kqFb={id:id,good:good,typed:typed};kqMsg='';kqSave();
 }
 /* swipe / lewati: soal TIDAK selesai, hanya ditunda ke belakang antrean */
 function kqSkip(){
   var r=KQ.run;if(!r||r.fin||kqFb||!r.queue.length)return;
-  var id=r.queue.shift();engSkip(id);r.history=r.history||[];r.history.push({id:id,skip:true,sec:Math.max(0,(Date.now()-(r.qAt||Date.now()))/1000)});r.skip++;KQ.st.skip++;r.ans++;r.rt[id]=1;r.queue.push(id);r.qid=null;r.qAt=0;kqMsg='';kqFocusPending=kqKeyboardWanted;kqSave();
+  var id=r.queue.shift();engSkip(id);r.history=r.history||[];r.history.push({id:id,skip:true,sec:Math.max(0,(Date.now()-(r.qAt||Date.now()))/1000)});r.skip++;if(!r.weakOnly)KQ.st.skip++;r.ans++;r.rt[id]=1;r.queue.push(id);r.qid=null;r.qAt=0;kqMsg='';kqFocusPending=kqKeyboardWanted;kqSave();
 }
 function kqNext(){kqFb=null;kqMsg='';kqFocusPending=kqKeyboardWanted;}
 
