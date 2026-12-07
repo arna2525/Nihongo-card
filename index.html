@@ -509,6 +509,11 @@ html.v6-stab #app{opacity:0;animation:v6stab .01s 1.2s forwards}
 .kq-days .kq-all{grid-column:1/-1;padding:12px}
 .kq-days .kq-lock{opacity:.4;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.1}
 .kq-days .kq-lock small{font-size:11px}
+.kq-dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.kq-dayhead small{margin:0}
+.kq-seg{display:inline-flex;padding:3px;gap:2px;border-radius:99px;background:rgba(18,10,58,.75);border:1px solid rgba(180,160,255,.35)}
+.kq-seg button{border:0;background:transparent;color:#cfc4fa;font:inherit;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;transition:background-color .2s,color .2s}
+.kq-seg button[aria-pressed="true"]{background:linear-gradient(135deg,#9b7cff,#6a4be0);color:#fff}
+.kq-days.kq-fixed .vc:not(.kq-lock){opacity:.55;pointer-events:none}
 .kq-card.good{border-color:var(--ok)!important}
 .kq-card.bad{border-color:var(--no)!important}
 .v6-in:disabled{opacity:1;-webkit-text-fill-color:#fff}
@@ -1812,7 +1817,7 @@ setInterval(function(){if(view==='fc'&&!document.hidden){var t=today();S.log[t]=
 /* ===== Quiz Ketik Kanji =====
    Mode mandiri: soal dari JI (D.J), jawaban dicek dengan field read.
    Penyimpanan & statistik TERPISAH: localStorage 'jft-a2-kq-v1' (tidak menyentuh 'jft-a2-v1'). */
-var KQK='jft-a2-kq-v1',KQ=null,kqPage='setup',kqSc=0,kqCnt=0,kqFb=null,kqMsg='',kqLock=false,kqDr=null,kqFocusPending=false,kqKeyboardWanted=false,kqPreserveFocusOnRender=false;
+var KQK='jft-a2-kq-v1',KQ=null,kqPage='setup',kqSc=0,kqMode='all',kqSel=[],kqCnt=0,kqFb=null,kqMsg='',kqLock=false,kqDr=null,kqFocusPending=false,kqKeyboardWanted=false,kqPreserveFocusOnRender=false;
 function kqNorm(s){
   s=String(s==null?'':s);
   try{s=s.normalize('NFKC');}catch(e){}
@@ -1894,7 +1899,7 @@ KQ=kqLoad();
 function kqOpen(d){return isDone('j',d);}
 function kqPool(){
   var src=[],seen={},out=[],d;
-  if(kqSc){if(kqOpen(kqSc))src=items('j',kqSc);}
+  if(kqMode==='pick'){kqSel.forEach(function(x){if(kqOpen(x))src=src.concat(items('j',x));});}
   else for(d=1;d<=ndays('j');d++)if(kqOpen(d))src=src.concat(items('j',d));
   src.forEach(function(w){if(KQB[w.id]&&!seen[w.jp]){seen[w.jp]=1;out.push(w.id);}});
   return out;
@@ -1904,7 +1909,7 @@ function kqWeakIds(){var seen={},out=[];JI.forEach(function(w){var z=KQ.weak[w.i
 function kqStart(weakOnly){
   var pl=kqPool(),ids=weakOnly?shuf(kqWeakIds()):ENG.set.kqw?kqWeigh(pl):shuf(pl);if(kqCnt&&!weakOnly)ids=ids.slice(0,kqCnt);
   if(!ids.length){kqMsg=weakOnly?'Belum ada Kanji lemah. Lakukan beberapa sesi Ketik Kanji terlebih dahulu.':'Belum ada Day yang selesai 100%. Selesaikan sebuah Day di Hafalin kanji dulu.';return false;}
-  KQ.run={sc:kqSc,weakOnly:!!weakOnly,ids:ids.slice(),queue:ids.slice(),ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
+  KQ.run={sc:kqMode==='pick'?kqSel.filter(kqOpen).sort(function(a,b){return a-b;}):0,weakOnly:!!weakOnly,ids:ids.slice(),queue:ids.slice(),ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
   KQ.st.sess++;kqFb=null;kqMsg='';kqPage='play';kqKeyboardWanted=true;kqFocusPending=true;kqSave();return true;
 }
 function kqRetryN(r){return r.queue.filter(function(id){return r.rt[id];}).length;}
@@ -1928,7 +1933,7 @@ function kqSkip(){
 }
 function kqNext(){kqFb=null;kqMsg='';kqFocusPending=kqKeyboardWanted;}
 
-function kqTitle(r){return (r.weakOnly?'Latih Kanji Lemah · ':'Quiz Ketik Kanji · ')+(r.sc?'Day '+r.sc:'Semua');}
+function kqTitle(r){return (r.weakOnly?'Latih Kanji Lemah · ':'Quiz Ketik Kanji · ')+(Array.isArray(r.sc)?(r.sc.length?(r.sc.length>3?r.sc.length+' Day':'Day '+r.sc.join(', ')):'Semua'):(r.sc?'Day '+r.sc:'Semua'));}
 function kqAnsH(id){
   var a=KQA[BY[id].jp];
   return a.it.map(function(w){return '<b>'+esc(w.read)+'</b> · '+esc(w.mean);}).join('<br>');
@@ -1960,10 +1965,12 @@ function kqSetup(){
     h+='<div class="panel"><b>✅ Sesi terakhir selesai</b><p class="mute" style="margin:4px 0 10px">'+esc(kqTitle(r))+' · '+r.ids.length+' soal</p><button class="sec" data-a="kqr" style="width:100%">Lihat hasil</button></div>';
   }
   var op={},no=0,dd;for(dd=1;dd<=ndays('j');dd++){op[dd]=kqOpen(dd);if(op[dd])no++;}
-  if(kqSc&&!op[kqSc])kqSc=0;pool=kqPool().length;
-  h+='<div class="flash-filter"><small>PILIH DAY · '+no+' / '+ndays('j')+' TERBUKA</small><div class="kq-days"><button class="vc kq-all'+(!kqSc?' on':'')+'" data-a="kqs" data-v="0">Semua Day yang sudah selesai</button>';
-  for(var d=1;d<=ndays('j');d++)h+=op[d]?'<button class="vc'+(kqSc===d?' on':'')+'" data-a="kqs" data-v="'+d+'">'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="Day '+d+' terkunci">🔒<small>'+d+'</small></button>';
-  h+='</div><p class="mute" style="margin:8px 0 0">Day terbuka setelah kamu menyelesaikannya 100% di Hafalin kanji.</p></div><h2>Jumlah soal</h2><div class="row2" style="grid-template-columns:repeat(4,1fr)">';
+  kqSel=kqSel.filter(function(x){return op[x];});pool=kqPool().length;
+  var pk=kqMode==='pick';
+  h+='<div class="flash-filter"><div class="kq-dayhead"><small>PILIH DAY · '+no+' / '+ndays('j')+' TERBUKA</small><div class="kq-seg" role="group" aria-label="Mode pilih Day"><button data-a="kqmode" data-v="all" aria-pressed="'+(!pk)+'">Semua</button><button data-a="kqmode" data-v="pick" aria-pressed="'+pk+'">Pilih</button></div></div><div class="kq-days'+(pk?'':' kq-fixed')+'">';
+  for(var d=1;d<=ndays('j');d++)h+=op[d]?'<button class="vc'+((pk?kqSel.indexOf(d)>-1:true)?' on':'')+'" data-a="kqs" data-v="'+d+'" aria-pressed="'+(pk?kqSel.indexOf(d)>-1:true)+'"'+(pk?'':' disabled')+'>'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="Day '+d+' terkunci">🔒<small>'+d+'</small></button>';
+  h+='</div><p class="mute" style="margin:8px 0 0">'+(pk?(kqSel.length?kqSel.length+' Day dipilih.':'Pilih minimal satu Day.'):'Semua Day yang sudah selesai dipakai.')+' Day terbuka setelah kamu menyelesaikannya 100% di Hafalin kanji.</p></div>';
+  h+='<h2>Jumlah soal</h2><div class="row2" style="grid-template-columns:repeat(4,1fr)">';
   [[10,'10'],[20,'20'],[30,'30'],[0,'Semua']].forEach(function(x){h+='<button class="sec" data-a="kqm" data-v="'+x[0]+'" aria-pressed="'+(kqCnt===x[0])+'">'+x[1]+'</button>';});
   h+='</div><p class="mute">'+pool+' kanji tersedia'+(kqCnt&&pool>kqCnt?' · diambil '+kqCnt+' secara acak':'')+'.</p><button class="v6-row kq-weak" data-a="kqw" role="switch" aria-checked="'+(ENG.set.kqw?'true':'false')+'"><span class="rt"><b>Prioritaskan yang lemah</b><span>Kanji lemah lebih sering muncul</span></span><span class="sw'+(ENG.set.kqw?' on':'')+'"><i></i></span></button><div style="height:12px"></div><button class="pri" data-a="kqgo"'+(pool?'':' disabled style="opacity:.5"')+'>'+(r&&!r.fin?'Mulai sesi baru':'Mulai')+'</button>';
   h+='<div style="height:10px"></div>'+kqWeakH()+'<div style="height:14px"></div>'+kqStatsH()+'</div>';
@@ -2104,7 +2111,8 @@ function kqClick(a,t){
   if(a.slice(0,2)!=='kq')return 0;
   if(a==='kq'){kqPage='setup';kqMsg='';kqFb=null;kqLock=false;view='kq';window.scrollTo(0,0);return 1;}
   if(a==='kqb'){view='list';cty='j';window.scrollTo(0,0);return 1;}
-  if(a==='kqs'){var dv=+t.getAttribute('data-v')||0;if(!dv||kqOpen(dv))kqSc=dv;return 1;}
+  if(a==='kqmode'){kqMode=t.getAttribute('data-v')==='pick'?'pick':'all';return 1;}
+  if(a==='kqs'){var dv=+t.getAttribute('data-v')||0,ix=kqSel.indexOf(dv);if(dv&&kqOpen(dv)){if(ix>-1)kqSel.splice(ix,1);else kqSel.push(dv);}return 1;}
   if(a==='kqw'){ENG.set.kqw=ENG.set.kqw?0:1;engSave();var qb=document.querySelector('[data-a="kqw"]');if(qb){qb.setAttribute('aria-checked',ENG.set.kqw?'true':'false');var qs=qb.querySelector('.sw');if(qs)qs.classList.toggle('on',!!ENG.set.kqw);return 2;}return 1;}
   if(a==='kqm'){kqCnt=+t.getAttribute('data-v')||0;return 1;}
   if(a==='kqgo'){kqStart(false);window.scrollTo(0,0);return 1;}
