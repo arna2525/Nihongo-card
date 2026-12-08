@@ -394,17 +394,17 @@ html.v6-stab #app{opacity:0;animation:v6stab .01s 1.2s forwards}
 .fc-wrap .fc-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 20px}
 .fc-wrap .fc-empty{margin:0 0 20px;text-align:center;font-weight:700;line-height:1.5}
 .fc-wrap .fc-days small,.fc-wrap .fc-bab small{display:block;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
-.fc-wrap .fc-days .kq-days{gap:8px}
-.fc-wrap .fc-days .kq-days .vc{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0;margin:0}
-.fc-wrap .fc-days .kq-days .kq-all{min-height:48px}
+.fc-wrap .fc-days .kq-days{gap:6px}
+.fc-wrap .fc-days .kq-days .vc{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0;margin:0}
+.fc-wrap .fc-days .kq-days .kq-all{min-height:42px}
 .fc-wrap .fc-days p{margin:8px 0 0}
 .d-danger{border-color:rgba(255,124,152,.65) !important;color:#ffb3c2 !important}
 .d-file{display:block;text-align:center;cursor:pointer}
-.kq-days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.kq-days .vc{margin:0;padding:10px 0;text-align:center;font-weight:700}
-.kq-days .kq-all{grid-column:1/-1;padding:12px}
-.kq-days .kq-lock{opacity:.4;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.1}
-.kq-days .kq-lock small{font-size:11px}
+.kq-days{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.kq-days .vc{margin:0;padding:0;min-height:40px;text-align:center;font-weight:700;font-size:15px}
+.kq-days .kq-all{grid-column:1/-1;min-height:42px;padding:8px}
+.kq-days .kq-lock{opacity:.4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:12px;line-height:1.1}
+.kq-days .kq-lock small{font-size:10px}
 .kq-dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .kq-dayhead small{margin:0}
 .kq-seg{display:inline-flex;padding:3px;gap:2px;border-radius:99px;background:rgba(18,10,58,.75);border:1px solid rgba(180,160,255,.35)}
@@ -652,6 +652,9 @@ body.kq-viewport-active.kq-kb .kq-hint{display:none}
 html,body{overscroll-behavior-x:none}
 body.sw-on{overflow-x:hidden}
 .sw-ghost,.sw-ghost *{animation:none !important;transition:none!importan}}
+/* Masker status bar: status bar iOS transparan (black-translucent), jadi konten yang di-scroll tidak boleh tembus ke bawah jam/baterai */
+html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:45;pointer-events:none;background:linear-gradient(180deg,rgba(13,9,40,.97),rgba(13,9,40,.88));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .2s}
+html.sb-on::before{opacity:1}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#7a5cf0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b2dcff"/><stop offset="1" stop-color="#4d7df0"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4e8"/><stop offset="1" stop-color="#e070c0"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a62e0"/><stop offset="1" stop-color="#2e2080"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff0e0"/><stop offset="1" stop-color="#1fa9a0"/></linearGradient></defs></svg>
 <div id="v6w" class="v6w" aria-hidden="true"></div>
@@ -1660,7 +1663,7 @@ function xClick(a,t){
   if(a==='vqn'){vQ.i++;vQ.pick=null;window.scrollTo(0,0);return 1;}
   if(a==='fc'){fcStart(t.getAttribute('data-t'),0);view='fc';window.scrollTo(0,0);return 1;}
   if(a==='fcx'){view='list';window.scrollTo(0,0);return 1;}
-  if(a==='fcd'){if(fcTy==='j'&&+v&&!isDone('j',+v))return 1;fcStart(fcTy,+v);return 1;}
+  if(a==='fcd'){if(+v&&!isDone(fcTy,+v))return 1;fcStart(fcTy,+v);return 1;}
   if(a==='fcr'){fcRand=!fcRand;fcStart(fcTy,fcDay);return 1;}
   if(a==='fcf'){fcBack=!fcBack;var c3=document.querySelector('.fc3'),l3=$('fcl');if(c3){c3.classList.toggle('flipped',fcBack);if(l3)l3.textContent=fcBack?'ANSWER REVEALED':'TAP TO REVEAL';return 2;}return 1;}
   if(a==='fcn'){fcI=(fcI+1)%fcList.length;fcBack=false;return 1;}
@@ -1681,12 +1684,11 @@ function romaji(t){t=t.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCo
 var fcTy='j',fcDay=0,fcList=[],fcI=0,fcBack=false,fcRand=false,fcT=0;
 function fcStart(ty,day){
   fcTy=ty;
-  if(ty==='j'&&day&&!isDone('j',day))day=0; /* Day terkunci -> kembali ke Semua */
+  if(day&&!isDone(ty,day))day=0; /* Bab/Day terkunci -> kembali ke Semua */
   fcDay=day;
   var src;
   if(day)src=items(ty,day);
-  else if(ty==='k')src=KI;
-  else{src=[];for(var d=1;d<=ndays('j');d++)if(isDone('j',d))src=src.concat(items('j',d));} /* Semua = hanya Day yang terbuka */
+  else{src=[];for(var d=1;d<=ndays(ty);d++)if(isDone(ty,d))src=src.concat(items(ty,d));} /* Semua = hanya Bab/Day yang sudah terbuka */
   fcList=fcRand?shuf(src.slice()):src.slice();fcI=0;fcBack=false;}
 function fcFront(it){
   return '<div style="font-size:'+(it.jp.length>5?38:60)+'px;font-weight:700;line-height:1.3">'+esc(it.jp)+'</div>';}
@@ -1694,11 +1696,9 @@ function fcBackH(it){var ro=romaji(it.read);
   if(fcTy==='k')return '<div style="font-size:32px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div><div style="margin-top:14px;font-size:22px">'+esc(it.jp)+'</div><div class="mute" style="font-size:15px">'+esc(it.read)+(it.read!==ro?' · '+esc(ro):'')+'</div>';
   return '<div class="mute" style="font-size:13px">Arti</div><div style="font-size:32px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div><div class="mute" style="font-size:13px;margin-top:16px">Cara baca</div><div style="font-size:30px;font-weight:700">'+esc(it.read)+'</div><div class="mute" style="font-size:16px">'+esc(ro)+'</div>';}
 function fcView(){
-  var k=fcTy==='k',nd=ndays(fcTy),op={},no=0,d,h;
-  if(!k){
-    for(d=1;d<=nd;d++){op[d]=isDone('j',d);if(op[d])no++;}
-    if(fcDay&&!op[fcDay])fcStart(fcTy,0);
-  }
+  var k=fcTy==='k',nd=ndays(fcTy),op={},no=0,d,h,U=k?'Bab':'Day',hf=k?'kotoba':'kanji';
+  for(d=1;d<=nd;d++){op[d]=isDone(fcTy,d);if(op[d])no++;}
+  if(fcDay&&!op[fcDay])fcStart(fcTy,0);
   var n=fcList.length,it=fcList[fcI];
   h='<div class="fc-wrap"><button class="back" data-a="fcx">← Kembali</button><section class="fc-head"><div class="study-kicker">ACTIVE RECALL · 暗記</div><h1>Flashcard '+(k?'Kotoba':'Kanji')+'</h1></section>';
   if(n&&it){
@@ -1706,18 +1706,12 @@ function fcView(){
     h+='<div class="fc3'+(fcBack?' flipped':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(k?'arti':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div>';
     h+='<div class="fc-nav"><button class="sec" data-a="fcp">‹ Sebelumnya</button><button class="pri" data-a="fcn">Berikutnya ›</button></div>';
   }else{
-    h+='<div class="panel fc-empty">'+(k?'Belum ada kartu':'Selesaikan sebuah Day di Hafalin kanji dulu')+'</div>';
+    h+='<div class="panel fc-empty">'+'Selesaikan sebuah '+U+' di Hafalin '+hf+' dulu'+'</div>';
   }
-  if(k){
-    h+='<div class="flash-filter fc-bab"><small>PILIH BAB</small><div class="vch"><button class="vc'+(!fcDay?' on':'')+'" data-a="fcd" data-v="0">Semua</button>';
-    for(d=1;d<=nd;d++)h+='<button class="vc'+(fcDay===d?' on':'')+'" data-a="fcd" data-v="'+d+'">'+d+'</button>';
-    h+='</div></div>';
-  }else{
-    h+='<div class="flash-filter fc-days"><small>PILIH DAY · '+no+' / '+nd+' TERBUKA</small><div class="kq-days">';
-    h+=no?'<button class="vc kq-all'+(!fcDay?' on':'')+'" data-a="fcd" data-v="0">Semua Day yang sudah selesai</button>':'<button class="vc kq-all kq-lock" disabled>Semua Day yang sudah selesai</button>';
-    for(d=1;d<=nd;d++)h+=op[d]?'<button class="vc'+(fcDay===d?' on':'')+'" data-a="fcd" data-v="'+d+'">'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="Day '+d+' terkunci">🔒<small>'+d+'</small></button>';
-    h+='</div><p class="mute">Day terbuka setelah kamu menyelesaikannya 100% di Hafalin kanji.</p></div>';
-  }
+  h+='<div class="flash-filter fc-days'+(k?' fc-bab':'')+'"><small>PILIH '+U.toUpperCase()+' · '+no+' / '+nd+' TERBUKA</small><div class="kq-days">';
+  h+=no?'<button class="vc kq-all'+(!fcDay?' on':'')+'" data-a="fcd" data-v="0">Semua '+U+' yang sudah selesai</button>':'<button class="vc kq-all kq-lock" disabled>Semua '+U+' yang sudah selesai</button>';
+  for(d=1;d<=nd;d++)h+=op[d]?'<button class="vc'+(fcDay===d?' on':'')+'" data-a="fcd" data-v="'+d+'">'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="'+U+' '+d+' terkunci">🔒<small>'+d+'</small></button>';
+  h+='</div><p class="mute">'+U+' terbuka setelah kamu menyelesaikannya 100% di Hafalin '+hf+'.</p></div>';
   return h+'</div>';
 }
 setInterval(function(){if(view==='fc'&&!document.hidden){var t=today();S.log[t]=(S.log[t]||0)+1;if(++fcT%10===0)save();}},1000);
@@ -2652,5 +2646,6 @@ render();
 </script>
 
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>(function(){var h=document.documentElement,on=false;function u(){var v=(window.pageYOffset||0)>6;if(v!==on){on=v;h.classList.toggle('sb-on',v);}}addEventListener('scroll',u,{passive:true});u();})();</script>
 </body>
 </html>
