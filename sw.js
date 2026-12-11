@@ -1,4 +1,4 @@
-const CACHE_NAME = "manabi-pwa-v14";
+const CACHE_NAME = "manabi-pwa-v15";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
