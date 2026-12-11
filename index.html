@@ -674,6 +674,107 @@ html.sb-on::before{opacity:1}
 .ad-ta{height:auto!important;min-height:150px;padding:12px 14px!important;font-size:16px!important;line-height:1.5;resize:vertical;font-weight:600}
 .ed-ok{margin:10px 0 0;font-size:13px;font-weight:700;color:#8ef0b7}
 .chapter-grid .ad-newday{grid-column:1/-1;min-height:48px;margin-top:6px}
+/* Kategori Kotoba — memakai bahasa visual Manabi yang sudah ada */
+.cat-page{padding-bottom:18px}
+.cat-intro{margin:8px 2px 0;color:#d5cbf3;font-size:13px;line-height:1.55}
+.cat-total{display:flex;flex-direction:column;align-items:center;gap:3px;padding:17px;margin:0 0 14px;border:1px solid rgba(197,180,255,.3);border-radius:20px;background:linear-gradient(135deg,rgba(104,82,214,.42),rgba(38,27,104,.65));text-align:center}
+.cat-total b{font-size:30px;line-height:1.1;color:#fff}
+.cat-total span{font-weight:800;font-size:13px}
+.cat-total small{font-size:11px;color:#d5cbf3}
+.cat-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.cat-tile{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 14px;border:1px solid rgba(160,140,255,.34);border-radius:18px;background:linear-gradient(135deg,rgba(104,82,214,.42),rgba(38,27,104,.72));color:#fff;text-align:left;box-shadow:0 10px 22px rgba(6,3,30,.25),inset 0 1px rgba(255,255,255,.12)}
+.cat-num{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:14px;background:linear-gradient(135deg,#d3b8ff,#8d6cf5);color:#1c1250;font-size:16px;font-weight:900}
+.cat-txt{flex:1;min-width:0}
+.cat-txt b{display:block;font-size:14px;line-height:1.3}
+.cat-txt small{display:block;margin-top:4px;color:#cfc4fa;font-size:11px}
+.cat-arrow{font-size:27px;color:#d8c6ff}
+.cat-note{margin:15px 4px 0;color:#bdb0eb;font-size:11.5px;line-height:1.5;text-align:center}
+.cat-search{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:14px 16px;border:1px solid rgba(160,140,255,.42);border-radius:16px;background:rgba(18,10,58,.75);color:#fff;font:inherit;font-size:14px;outline:none}
+.cat-search:focus{border-color:#c9b0ff;box-shadow:0 0 0 3px rgba(157,124,255,.2)}
+.cat-search::placeholder{color:#a99bd9}
+.cat-group{margin:0 0 14px}
+.cat-group-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 8px;color:#fff;font-size:13px}
+.cat-group-head span{font-size:11px;color:#cfc4fa}
+.cat-list{overflow:hidden;border:1px solid rgba(160,140,255,.28);border-radius:18px;background:rgba(37,25,103,.46)}
+.cat-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;border:0;border-bottom:1px solid rgba(160,140,255,.2);background:transparent;color:#fff;text-align:left;font-family:inherit}
+.cat-row:last-child{border-bottom:0}
+.cat-row:active{background:rgba(180,150,255,.13)}
+.cat-row-no{width:24px;flex:none;color:#bba8f5;font-size:10px;font-weight:800;text-align:center}
+.cat-row-main{display:block;flex:1;min-width:0}
+.cat-row-main b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.cat-row-main small{display:block;margin-top:2px;color:#c7b9ef;font-size:11px}
+.cat-row-main span{display:block;margin-top:3px;color:#f0eaff;font-size:12px;line-height:1.35}
+.cat-row-bab{flex:none;color:#b9a9e8;font-size:10px}
+.cat-empty{padding:20px;text-align:center;color:#cfc4fa}
+.v6-c.cat{grid-column:1/-1;min-height:82px;background:linear-gradient(110deg,rgba(205,180,255,.8),rgba(112,83,218,.75),rgba(54,35,137,.88));border-color:rgba(230,215,255,.5)}
+.v6-c.cat .t span{color:#f0eaff}
+@media(max-width:390px){.cat-row{gap:7px;padding:10px 8px}.cat-row-main b{font-size:16px}}
+/* Kategori: pilih kelompok, flashcard & match */
+.cat-pick{margin:0 0 14px;padding:14px}
+.cat-pick-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.cat-pick-links{display:flex;gap:12px}
+.cat-pick-links .link{font-size:12.5px;padding:2px 0}
+.cat-pick-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cat-pick-btns button{min-height:46px}
+.cat-pick-btns button[disabled]{opacity:.4}
+.cat-hint{margin:2px 4px 12px;color:#bdb0eb;font-size:11.5px;line-height:1.5}
+.cat-group-head{gap:8px}
+.cat-gsel{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding:6px 4px;background:transparent;border:0;color:#fff;font:inherit;text-align:left}
+.cat-gsel b{font-size:14px}
+.cat-gsel>span:last-child{margin-left:auto;font-size:11px;color:#cfc4fa}
+.cat-check{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid rgba(197,180,255,.6);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.cat-gsel.on .cat-check{background:linear-gradient(135deg,#d3b8ff,#8d6cf5);border-color:#d3b8ff;color:#1c1250}
+.cat-gsel.on .cat-check::after{content:"✓";font-weight:900}
+.cat-gact{display:flex;gap:6px;flex:none}
+.cat-mini{width:42px;height:38px;border:1px solid rgba(160,140,255,.4);border-radius:12px;background:rgba(104,82,214,.4);color:#fff;font-size:18px;padding:0}
+.cat-mini:active{background:rgba(180,150,255,.3)}
+.mt-wrap{padding-bottom:20px}
+.mt-prog{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 10px;font-size:13px;color:#d5cbf3;gap:8px}
+.mt-prog b{color:#fff}
+.mt-bar{height:7px;border-radius:99px;background:rgba(160,140,255,.22);overflow:hidden;margin:0 2px 14px}
+.mt-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b79bff,#ff9fcb)}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt-col{display:flex;flex-direction:column;gap:10px}
+.mt-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:8px 8px;border:1px solid rgba(160,140,255,.38);border-radius:16px;background:linear-gradient(135deg,rgba(104,82,214,.42),rgba(38,27,104,.72));color:#fff;text-align:center;font:inherit;line-height:1.25;overflow-wrap:anywhere}
+.mt-l b{font-size:20px}
+.mt-l small{font-size:11px;color:#cfc4fa}
+.mt-r span{font-size:14px;font-weight:600}
+.mt-tile.sel{border-color:#e4d5ff;background:linear-gradient(135deg,rgba(171,140,255,.75),rgba(92,66,200,.85));box-shadow:0 0 0 3px rgba(197,170,255,.28)}
+.mt-tile.ok{opacity:.28;border-color:rgba(142,240,183,.7);pointer-events:none}
+.mt-tile.bad{border-color:#ff8fa8;background:linear-gradient(135deg,rgba(255,111,145,.5),rgba(120,30,70,.8));animation:mtShake .42s}
+@keyframes mtShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mt-res{text-align:center;padding:18px 14px;margin-top:10px}
+.mt-res .big{font-size:44px;font-weight:800;line-height:1.1}
+.mt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.mt-stats div{padding:10px 4px;border-radius:14px;background:rgba(104,82,214,.3);border:1px solid rgba(160,140,255,.3)}
+.mt-stats b{display:block;font-size:20px}
+.mt-stats span{font-size:11px;color:#cfc4fa}
+.mt-miss{text-align:left;margin:12px 0 0;font-size:13.5px;line-height:1.6}
+.mt-miss li{margin:2px 0}
+.mt-btns{display:grid;gap:10px;margin-top:14px}
+
+
+/* Penanda warna Bunpou */
+.hl-g{white-space:nowrap;color:#ff8da5;font-weight:800;background:rgba(255,72,104,.2);border-radius:7px;padding:1px 4px;box-shadow:inset 0 -3px 0 rgba(255,84,112,.85);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl-p{font-weight:800;border-radius:6px;padding:0 2px;box-shadow:inset 0 -3px 0 currentColor}
+.p-wa{color:#62b6ff}.p-ga{color:#ffa44c}.p-o{color:#5fe3a5}.p-ni{color:#ff8fd0}.p-de{color:#b99cff}.p-e{color:#b9e65e}.p-to{color:#ffd95e}.p-mo{color:#4fe3e3}.p-no{color:#e2b68c}.p-ka{color:#d7e7ff}.p-made{color:#7fe0ff}.p-kara{color:#ff9b87}.p-x{color:#fff}
+.bp-leg{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px;font-size:12px;line-height:1.4;color:#d9cff7}
+.bp-leg .lg{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;background:rgba(104,82,214,.32);border:1px solid rgba(160,140,255,.3)}
+.bp-leg .lg.hl-g{box-shadow:none;padding:3px 9px}
+.bp-leg .lg .hl-p{box-shadow:none;padding:0}
+.fc3.fc-bp .fc3-in{min-height:530px}
+.fc3.fc-bp .fcard.fc3-b{justify-content:flex-start !important;align-items:stretch;text-align:left;overflow-y:auto;padding:18px 14px 14px}
+.fc3.fc-bp .fcard.fc3-f{align-items:center}
+.bpc-frm{margin-top:14px;font-size:15px;color:#cfc4fa;line-height:1.5;padding:0 8px}
+.bpc-mean{font-size:24px;font-weight:800;color:var(--gold);line-height:1.3;text-align:center}
+.bpc-fm{margin:10px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.bpc-fn{margin:12px 2px 0;font-size:13.5px;line-height:1.55;color:#d9cff7}
+.bpc-ex{margin-top:12px;padding:12px;border-radius:16px;background:rgba(10,5,40,.45);border:1px solid rgba(160,140,255,.28)}
+.bpc-ex p{margin:0;overflow-wrap:anywhere}
+.bpc-jp{font-size:22px;line-height:1.75;font-weight:700;color:#fff}
+.bpc-ro{margin-top:6px !important;font-size:13.5px;line-height:1.5;font-style:italic;color:#cbbff2}
+.bpc-id{margin-top:6px !important;font-size:15px;line-height:1.5;font-weight:600;color:#ffd6ea}
+.fc3.fc-bp .flash-hint{margin-top:12px;text-align:center}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#7a5cf0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b2dcff"/><stop offset="1" stop-color="#4d7df0"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4e8"/><stop offset="1" stop-color="#e070c0"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a62e0"/><stop offset="1" stop-color="#2e2080"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff0e0"/><stop offset="1" stop-color="#1fa9a0"/></linearGradient></defs></svg>
 <div id="v6w" class="v6w" aria-hidden="true"></div>
@@ -826,12 +927,17 @@ function ovFix(x){
 var OV=ovFix(null);
 try{OV=ovFix(JSON.parse(localStorage.getItem(OVK)));}catch(x){}
 function ovApply(x){var e=OV.e[x.id];if(e&&typeof e==='object'){if(typeof e.jp==='string'&&e.jp)x.jp=e.jp;if(typeof e.read==='string'&&e.read)x.read=e.read;if(typeof e.mean==='string'&&e.mean)x.mean=e.mean;}return x;}
+/* Kotoba bawaan yang dobel/tidak berguna disembunyikan (identik penuh, atau kata yang sama dengan arti hanya beda penulisan, atau tidak jelas); ID tidak digeser supaya progres aman. Untuk mengembalikan satu kata, hapus ID-nya dari daftar ini. */
+var HIDE={k157:1,k373:1,k480:1,k490:1,k510:1,k557:1,k565:1,k566:1,k568:1,k600:1,k680:1,k699:1,k723:1,k729:1,k741:1,k745:1,k772:1,k780:1,k785:1,k794:1,k805:1,k812:1,k832:1,k860:1,k867:1,k876:1,k951:1,k952:1,k988:1,k1000:1,k1002:1,k1008:1,k1025:1,k1030:1,k1062:1,k1133:1,k1145:1,k1162:1,k1175:1,k1191:1,k1198:1,k1202:1,k1210:1,k1212:1,k1213:1,k1233:1,k1284:1,k1322:1,k1433:1,k1441:1,k1455:1,k1459:1,k1478:1};
+/* Koreksi kata bawaan: tulisan/bacaan/arti yang keliru atau membingungkan (ID tetap) */
+var FIXK={215:{"jp": "電話をかけます", "read": "でんわをかけます", "mean": "Menelepon"},244:{"mean": "Mulai dari sekarang"},496:{"jp": "つけます", "read": "つけます", "mean": "Menyalakan (lampu / AC)"},515:{"mean": "Turun (hujan / salju)"},559:{"mean": "Turun (dari kendaraan)"},618:{"jp": "大切［な］"},619:{"jp": "大丈夫［な］"},666:{"jp": "泊まります", "read": "とまります", "mean": "Menginap (di hotel)"},696:{"jp": "調べます"},724:{"jp": "思います"},725:{"jp": "言います"},727:{"jp": "勝ちます"},728:{"jp": "負けます"},757:{"jp": "～でも飲みませんか"},762:{"read": "かぶります", "mean": "Memakai (topi)"},763:{"read": "かけます", "mean": "Memakai (kacamata)"},770:{"mean": "Sering"},830:{"jp": "年を取ります", "read": "としをとります", "mean": "Bertambah tua"},849:{"mean": "Mengerjakan (informal)"},936:{"mean": "Terkunci"},1163:{"jp": "盗ります", "read": "とります"},1192:{"mean": "Mematikan (alat)"},1193:{"mean": "Mengunci"},1280:{"mean": "Menaikkan"},1394:{"jp": "鳴ります"}};
+function fixMean(m){m=String(m).replace(/\s+,/g,',').replace(/,(?=\S)/g,', ').replace(/\s{2,}/g,' ').trim();return m.length<=3?m:m.charAt(0).toUpperCase()+m.slice(1);}
 var KI=[],JI=[],HI=[],BY={},KB={};
 /* bangun ulang semua daftar kata (data bawaan + perubahan pengguna); dipanggil saat start dan setelah impor */
 function ovBuild(){
   var k;
   KI.length=0;JI.length=0;HI.length=0;
-  D.K.forEach(function(a,i){var x={id:'k'+i,ty:'k',pos:i,jp:a[0],read:a[1],mean:a[2],th:a[3]};if(!OV.d[x.id])KI.push(ovApply(x));});
+  D.K.forEach(function(a,i){var x={id:'k'+i,ty:'k',pos:i,jp:a[0],read:a[1],mean:a[2],th:a[3]};if(OV.d[x.id]||HIDE[x.id])return;var f=FIXK[i];if(f){if(f.jp)x.jp=f.jp;if(f.read)x.read=f.read;if(f.mean)x.mean=f.mean;}x.mean=fixMean(x.mean);KI.push(ovApply(x));});
   D.J.forEach(function(a,i){var x={id:'j'+i,ty:'j',pos:i,jp:a[0],read:a[1],mean:a[2],th:a[3]};if(!OV.d[x.id])JI.push(ovApply(x));});
   HYO.H.forEach(function(a,i){var x={id:'h'+i,ty:'h',pos:i,jp:a[0],read:a[1],mean:a[2],use:a[3],th:a[4]};if(!OV.d[x.id])HI.push(ovApply(x));});
   OV.a.forEach(function(r){if(OV.d[r.id])return;var x={id:r.id,ty:r.ty,pos:-1,jp:r.jp,read:r.read,mean:r.mean,th:r.th,cu:1};(r.ty==='k'?KI:JI).push(ovApply(x));});
@@ -1078,7 +1184,7 @@ function menu(){
   h+='<button class="v6-c j" data-a="ty" data-t="j">'+ic('j')+'<span class="t"><b>Hafalin kanji</b><span>'+ndays('j')+' Day · '+JI.length+' kanji</span></span><span class="a">'+ARR+'</span></button>';
   h+='<button class="v6-c b" data-a="bun">'+ic('b')+'<span class="t"><b>Belajar bunpou</b><span>'+BUN.length+' pola JFT · daftar &amp; kuis</span></span><span class="a">'+ARR+'</span></button>';
   h+='<button class="v6-c v" data-a="vf">'+ic('v')+'<span class="t"><b>Perubahan kata kerja</b><span>て・た・ない dll · '+VERBS.length+' kata kerja</span></span><span class="a">'+ARR+'</span></button>';
-  h+='<button class="v6-c w" data-a="ty" data-t="h">'+ic('h')+'<span class="t"><b>Hyougen</b><span>'+ndays('h')+' Day · '+HI.length+' ungkapan</span></span><span class="a">'+ARR+'</span></button></div>';
+  h+='<button class="v6-c w" data-a="ty" data-t="h">'+ic('h')+'<span class="t"><b>Hyougen</b><span>'+ndays('h')+' Day · '+HI.length+' ungkapan</span></span><span class="a">'+ARR+'</span></button>'+(SHOW_CATS?'<button class="v6-c cat" data-a="cats">\'+ic(\'k\')+\'<span class="t"><b>Kategori Kotoba</b><span>Kelompok kosakata, flashcard &amp; match</span></span><span class="a">\'+ARR+\'</span></button>':'')+'</div>';
   h+='<section class="v6-cal"><div class="v6-sec"><div><span class="eyebrow">YOUR HISTORY</span><h2>Jejak perjalanan</h2></div><span class="j">暦</span></div><div class="panel">'+calendar()+'</div></section>';
   return h;
 }
@@ -1675,11 +1781,12 @@ function closeInfo(){
 /* ===== Bunpou & perubahan kata kerja ===== */
 var BUN=[
 ['～てください','K.K て + ください','tolong'],['～ています','K.K て + います','sedang / kebiasaan'],['～ましょうか','K.K ます → ましょうか','bagaimana kalau saya...'],['～てもいいです','K.K て + もいいです','boleh'],['～てはいけません','K.K て + はいけません','tidak boleh'],['～てから','K.K て + から','setelah'],['～ないでください','K.K ない + でください','tolong jangan'],['～なければなりません','K.K ない → なければなりません','harus'],['～なくてもいいです','K.K ない → なくてもいいです','tidak perlu'],['～ことができます','K.K kamus + ことができます','bisa'],['～ことです','K.K kamus + ことです','hobi adalah'],['～まえに','K.K kamus + まえに','sebelum'],['～とおもいます','Bentuk biasa + とおもいます','saya pikir'],
-['～ので','Bentuk biasa + ので','karena'],['～かどうか','Bentuk biasa + かどうか','apakah atau tidak'],['～てみます','K.K て + みます','mencoba'],['～てやります','K.K て + やります','me~kan'],['～ていただきます','K.K て + いただきます','di~kan (sopan)'],['～てくださいます','K.K て + くださいます','me~kan (sopan)'],['～ために','K.K kamus + ために','untuk / demi'],['～のに','K.K kamus + のに','untuk'],['～すぎます','K.K ます + すぎます','terlalu'],['～そうです','K.K ます + そうです','kelihatannya'],['～やすいです','K.K ます + やすいです','mudah untuk'],['～にくいです','K.K ます + にくいです','sulit untuk'],['～たのに','K.K た + のに','padahal'],['～てきます','K.K て + きます','pergi lalu kembali'],['～くします / にします','K.S い → くします / K.S な → にします','membuat menjadi'],['～ところです','K.K kamus + ところです','baru akan'],['～ているところです','K.K ている + ところです','sedang'],['～たところです','K.K た + ところです','baru saja'],['～たばかりです','K.K た + ばかりです','baru saja'],['～はずです','Bentuk biasa + はずです','seharusnya'],['～そうです','Bentuk biasa + そうです','katanya'],['～ようです','Bentuk biasa + ようです','sepertinya'],
-['～といいます','Bentuk biasa + といいます','berkata'],['～でしょう','Bentuk biasa + でしょう','kan? / mungkin'],['～とき','Bentuk biasa + とき','ketika'],['～と','K.K kamus + と','kalau / pasti'],['～てあげます','K.K て + あげます','me~kan'],['～てくれます','K.K て + くれます','me~kan (ke saya)'],['～てもらいます','K.K て + もらいます','di~kan'],['～たら','K.K た + ら','kalau'],['～ても','K.K て + も','walaupun'],['～んです','Bentuk biasa + んです','penjelasan / alasan'],['～ていただけませんか','K.K て + いただけませんか','boleh minta tolong'],['～たらいいですか','K.K た + らいいですか','sebaiknya bagaimana'],['～られます','K.K potensial','bisa'],['～しか～ない','しか + negatif','hanya'],['～ながら','K.K ます + ながら','sambil'],['～し','Bentuk biasa + し','dan juga'],['～てしまいます','K.K て + しまいます','selesai / terlanjur'],['～てあります','K.K て + あります','keadaan hasil tindakan'],['～ておきます','K.K て + おきます','persiapan dulu'],['～ようとおもっています','K.K maksud + とおもっています','berniat'],['～つもりです','K.K kamus + つもりです','berencana'],['～よていです','K.K kamus + よていです','sudah dijadwalkan'],['～たほうがいいです','K.K た + ほうがいいです','sebaiknya'],['～ないほうがいいです','K.K ない + ほうがいいです','sebaiknya jangan'],['～かもしれません','Bentuk biasa + かもしれません','mungkin'],['～というい みです','X は Y というい みです','artinya'],['～といっていました','Bentuk biasa + といっていました','katanya'],['～とつたえてください','～とつたえてください','tolong sampaikan'],['～とおりに','Bentuk biasa + とおりに','sesuai'],['～あとで','K.K た + あとで','setelah'],['～ないで','K.K ない + で','tanpa'],['～ように','K.K kamus + ように','supaya'],['～ようになります','K.K kamus + ようになります','menjadi bisa'],['～なくなります','K.K ない → なくなります','menjadi tidak'],['～ようにします','K.K kamus + ようにします','berusaha untuk'],['～のは','K.K kamus + のは','kegiatan sebagai subjek'],['～のが','K.K kamus + のが','suka / pandai'],['～のをわすれました','K.K kamus + のをわすれました','lupa melakukan']
+['～ので','Bentuk biasa + ので','karena'],['～かどうか','Bentuk biasa + かどうか','apakah atau tidak'],['～てみます','K.K て + みます','mencoba'],['～てやります','K.K て + やります','me~kan'],['～ていただきます','K.K て + いただきます','di~kan (sopan)'],['～てくださいます','K.K て + くださいます','me~kan (sopan)'],['～ために','K.K kamus + ために','untuk / demi'],['～のに（untuk）','K.K kamus + のに','untuk / kegunaan'],['～すぎます','K.K ます + すぎます','terlalu'],['～そうです','K.K ます + そうです','kelihatannya'],['～やすいです','K.K ます + やすいです','mudah untuk'],['～にくいです','K.K ます + にくいです','sulit untuk'],['～たのに','K.K た + のに','padahal'],['～てきます','K.K て + きます','pergi lalu kembali'],['～くします / にします','K.S い → くします / K.S な → にします','membuat menjadi'],['～ところです','K.K kamus + ところです','baru akan'],['～ているところです','K.K ている + ところです','sedang'],['～たところです','K.K た + ところです','baru saja'],['～たばかりです','K.K た + ばかりです','baru saja'],['～はずです','Bentuk biasa + はずです','seharusnya'],['～そうです','Bentuk biasa + そうです','katanya'],['～ようです','Bentuk biasa + ようです','sepertinya'],
+['～といいます','Bentuk biasa + といいます','berkata'],['～でしょう','Bentuk biasa + でしょう','kan? / mungkin'],['～とき','Bentuk biasa + とき','ketika'],['～と','K.K kamus + と','kalau / pasti'],['～てあげます','K.K て + あげます','me~kan'],['～てくれます','K.K て + くれます','me~kan (ke saya)'],['～てもらいます','K.K て + もらいます','di~kan'],['～たら','K.K た + ら','kalau'],['～ても','K.K て + も','walaupun'],['～んです','Bentuk biasa + んです','penjelasan / alasan'],['～ていただけませんか','K.K て + いただけませんか','boleh minta tolong'],['～たらいいですか','K.K た + らいいですか','sebaiknya bagaimana'],['～られます','K.K potensial','bisa'],['～しか～ない','しか + negatif','hanya'],['～ながら','K.K ます + ながら','sambil'],['～し','Bentuk biasa + し','dan juga'],['～てしまいます','K.K て + しまいます','selesai / terlanjur'],['～てあります','K.K て + あります','keadaan hasil tindakan'],['～ておきます','K.K て + おきます','persiapan dulu'],['～ようとおもっています','K.K maksud + とおもっています','berniat'],['～つもりです','K.K kamus + つもりです','berencana'],['～よていです','K.K kamus + よていです','sudah dijadwalkan'],['～たほうがいいです','K.K た + ほうがいいです','sebaiknya'],['～ないほうがいいです','K.K ない + ほうがいいです','sebaiknya jangan'],['～かもしれません','Bentuk biasa + かもしれません','mungkin'],['～というい みです','X は Y というい みです','artinya'],['～といっていました','Bentuk biasa + といっていました','katanya'],['～とつたえてください','～とつたえてください','tolong sampaikan'],['～とおりに','Bentuk biasa + とおりに','sesuai'],['～あとで','K.K た + あとで','setelah'],['～ないで','K.K ない + で','tanpa'],['～ように','K.K kamus + ように','supaya'],['～ようになります','K.K kamus + ようになります','menjadi bisa'],['～なくなります','K.K ない → なくなります','menjadi tidak'],['～ようにします','K.K kamus + ようにします','berusaha untuk'],['～のは','K.K kamus + のは','kegiatan sebagai subjek'],['～のが','K.K kamus + のが','suka / pandai'],['～のをわすれました','K.K kamus + のをわすれました','lupa melakukan'],
+['～のに（padahal）','Bentuk biasa + のに','padahal / walaupun']
 ];
 BUN[60][0]='～といういみです';BUN[60][1]='X は Y といういみです';
-var BEX=[["Dipakai untuk meminta atau menyuruh dengan sopan. Kata kerja bentuk て + ください.","ここに名前を書いてください。","Koko ni namae o kaite kudasai.","Tolong tulis nama di sini."],["Menyatakan sedang melakukan sesuatu, atau kebiasaan/keadaan yang berlangsung.","今、ご飯を食べています。","Ima, gohan o tabete imasu.","Sekarang saya sedang makan."],["Menawarkan bantuan: \"bagaimana kalau saya...?\". Ganti ます dengan ましょうか.","荷物を持ちましょうか。","Nimotsu o mochimashō ka.","Mau saya bawakan barangnya?"],["Meminta atau memberi izin. Pertanyaannya: ～てもいいですか.","ここで写真をとってもいいですか。","Koko de shashin o totte mo ii desu ka.","Bolehkah memotret di sini?"],["Menyatakan larangan keras.","ここでたばこを吸ってはいけません。","Koko de tabako o sutte wa ikemasen.","Tidak boleh merokok di sini."],["Melakukan A dulu, setelah selesai baru B.","手を洗ってから、食べます。","Te o aratte kara, tabemasu.","Setelah cuci tangan, saya makan."],["Meminta orang lain untuk tidak melakukan sesuatu.","ここに入らないでください。","Koko ni hairanaide kudasai.","Tolong jangan masuk ke sini."],["Menyatakan kewajiban. Ubah ない menjadi なければ, lalu tambah なりません.","毎日、薬を飲まなければなりません。","Mainichi, kusuri o nomanakereba narimasen.","Saya harus minum obat setiap hari."],["Menyatakan tidak perlu melakukan sesuatu.","明日は来なくてもいいです。","Ashita wa konakute mo ii desu.","Besok tidak perlu datang."],["Menyatakan kemampuan. Kata kerja bentuk kamus + こと + ができます.","私は日本語を話すことができます。","Watashi wa nihongo o hanasu koto ga dekimasu.","Saya bisa berbicara bahasa Jepang."],["Dipakai untuk menyebut hobi: kata kerja bentuk kamus + ことです.","趣味は本を読むことです。","Shumi wa hon o yomu koto desu.","Hobi saya membaca buku."],["\"Sebelum melakukan...\". Kata kerja sebelum まえに selalu bentuk kamus.","寝るまえに、歯をみがきます。","Neru mae ni, ha o migakimasu.","Sebelum tidur, saya menyikat gigi."],["Menyatakan pendapat atau dugaan. Bagian sebelum と memakai bentuk biasa.","明日は雨が降ると思います。","Ashita wa ame ga furu to omoimasu.","Saya pikir besok akan hujan."],["Menyatakan alasan (karena), lebih halus daripada から. Kata sifat-な dan nomina memakai な.","熱があるので、休みます。","Netsu ga aru node, yasumimasu.","Karena demam, saya istirahat."],["\"Apakah ... atau tidak\", dipakai di dalam kalimat.","彼が来るかどうか、わかりません。","Kare ga kuru ka dō ka, wakarimasen.","Saya tidak tahu apakah dia datang atau tidak."],["Mencoba melakukan sesuatu untuk melihat hasilnya.","この料理を食べてみます。","Kono ryōri o tabete mimasu.","Saya akan coba makan masakan ini."],["Melakukan sesuatu untuk orang/hewan yang kedudukannya lebih rendah (adik, anak, hewan).","弟に宿題を教えてやります。","Otōto ni shukudai o oshiete yarimasu.","Saya mengajari adik PR-nya."],["Menerima tindakan dari orang yang dihormati. Sangat sopan.","先生に日本語を教えていただきます。","Sensei ni nihongo o oshiete itadakimasu.","Saya diajari bahasa Jepang oleh guru."],["Orang yang dihormati melakukan sesuatu untuk saya. Sopan.","先生が本を貸してくださいます。","Sensei ga hon o kashite kudasaimasu.","Guru meminjamkan buku kepada saya."],["Menyatakan tujuan (\"untuk/demi\"). Kata kerja bentuk kamus atau nomina + の.","日本で働くために、勉強します。","Nihon de hataraku tame ni, benkyō shimasu.","Saya belajar untuk bekerja di Jepang."],["Menyatakan kegunaan sesuatu. Biasanya diikuti 便利, いい, 必要, dll.","この箱は荷物を入れるのに便利です。","Kono hako wa nimotsu o ireru no ni benri desu.","Kotak ini praktis untuk menaruh barang."],["\"Terlalu\". Dipasang di akar kata kerja ます atau kata sifat tanpa い/な.","食べすぎました。","Tabesugimashita.","Saya makan terlalu banyak."],["\"Kelihatannya akan/tampak\" berdasarkan yang terlihat. Pakai akar ます.","雨が降りそうです。","Ame ga furisō desu.","Sepertinya akan hujan."],["Menyatakan mudah dilakukan. Akar ます + やすい.","このペンは書きやすいです。","Kono pen wa kakiyasui desu.","Pulpen ini mudah dipakai menulis."],["Menyatakan sulit dilakukan. Akar ます + にくい.","この漢字は読みにくいです。","Kono kanji wa yominikui desu.","Kanji ini sulit dibaca."],["\"Padahal\": hasilnya tidak sesuai harapan.","薬を飲んだのに、治りません。","Kusuri o nonda noni, naorimasen.","Padahal sudah minum obat, tidak sembuh."],["Pergi melakukan sesuatu lalu kembali ke tempat semula.","コンビニでお茶を買ってきます。","Konbini de ocha o katte kimasu.","Saya beli teh di minimarket lalu kembali."],["Membuat sesuatu menjadi. Kata sifat-い: い → く. Kata sifat-な/nomina: に.","部屋を明るくします。","Heya o akaruku shimasu.","Saya membuat kamar jadi terang."],["Baru akan melakukan (sebentar lagi).","これから出かけるところです。","Korekara dekakeru tokoro desu.","Saya baru akan pergi."],["Sedang berada di tengah-tengah melakukan sesuatu.","今、ご飯を食べているところです。","Ima, gohan o tabete iru tokoro desu.","Sekarang saya sedang makan."],["Baru saja selesai melakukan sesuatu (beberapa saat lalu).","今、帰ったところです。","Ima, kaetta tokoro desu.","Saya baru saja pulang."],["Baru saja melakukan, dengan perasaan \"belum lama\". Bisa juga untuk waktu agak lama.","日本に来たばかりです。","Nihon ni kita bakari desu.","Saya baru saja datang ke Jepang."],["Dugaan kuat berdasarkan alasan: \"seharusnya\".","彼はもう家に着いたはずです。","Kare wa mō ie ni tsuita hazu desu.","Dia seharusnya sudah sampai di rumah."],["Menyampaikan kabar dari orang lain atau berita: \"katanya\". Beda dengan そう (kelihatannya), yang ini pakai bentuk biasa.","天気予報によると、明日は雨だそうです。","Tenki yohō ni yoru to, ashita wa ame da sō desu.","Menurut ramalan cuaca, katanya besok hujan."],["Dugaan dari yang dilihat atau didengar: \"sepertinya\".","田中さんは疲れているようです。","Tanaka-san wa tsukarete iru yō desu.","Tanaka sepertinya lelah."],["Menyebut nama atau mengutip ucapan: \"berkata/bernama\".","私はサリと言います。","Watashi wa Sari to iimasu.","Nama saya Sari."],["Dugaan (\"mungkin\") atau meminta persetujuan (\"kan?\").","明日は晴れるでしょう。","Ashita wa hareru deshō.","Besok mungkin cerah."],["\"Ketika\". Kata sifat-な dan nomina memakai な / の sebelum とき.","日本へ来たとき、十八歳でした。","Nihon e kita toki, jūhassai deshita.","Ketika datang ke Jepang, saya berumur 18 tahun."],["Kalau A terjadi, B pasti terjadi (hasil otomatis/hukum alam).","このボタンを押すと、お湯が出ます。","Kono botan o osu to, oyu ga demasu.","Kalau tombol ini ditekan, air panas keluar."],["Saya melakukan sesuatu untuk orang lain (setara/lebih rendah).","友達に地図をかいてあげます。","Tomodachi ni chizu o kaite agemasu.","Saya menggambarkan peta untuk teman."],["Orang lain melakukan sesuatu untuk saya (saya yang menerima).","友達が荷物を持ってくれました。","Tomodachi ga nimotsu o motte kuremashita.","Teman membawakan barang saya."],["Saya menerima tindakan dari orang lain (\"dilakukan oleh\").","友達に写真を見せてもらいました。","Tomodachi ni shashin o misete moraimashita.","Saya diperlihatkan foto oleh teman."],["\"Kalau/jika\". Kata kerja bentuk た + ら. Bisa untuk kondisi dan urutan kejadian.","雨が降ったら、行きません。","Ame ga futtara, ikimasen.","Kalau hujan, saya tidak pergi."],["\"Walaupun\" ... tetap.","雨が降っても、行きます。","Ame ga futte mo, ikimasu.","Walaupun hujan, saya tetap pergi."],["Dipakai untuk menjelaskan alasan atau meminta penjelasan.","どうしたんですか。頭が痛いんです。","Dō shita n desu ka. Atama ga itai n desu.","Ada apa? Kepala saya sakit."],["Permintaan yang sangat sopan: \"maukah Anda ...?\".","少し手伝っていただけませんか。","Sukoshi tetsudatte itadakemasen ka.","Maukah Anda membantu sedikit?"],["Meminta saran: \"sebaiknya bagaimana?\".","駅までどう行ったらいいですか。","Eki made dō ittara ii desu ka.","Sebaiknya bagaimana pergi ke stasiun?"],["Bentuk potensial: \"bisa\". Gol. 2: る → られる.","私は納豆が食べられます。","Watashi wa nattō ga taberaremasu.","Saya bisa makan natto."],["\"Hanya\". Selalu dipakai bersama bentuk negatif.","お金が千円しかありません。","Okane ga sen-en shika arimasen.","Uang saya hanya seribu yen."],["\"Sambil\". Kegiatan utama ada di bagian belakang kalimat. Akar ます + ながら.","音楽を聞きながら、勉強します。","Ongaku o kikinagara, benkyō shimasu.","Saya belajar sambil mendengar musik."],["Menyebutkan beberapa alasan atau hal: \"dan juga\".","このレストランは安いし、おいしいです。","Kono resutoran wa yasui shi, oishii desu.","Restoran ini murah dan juga enak."],["Selesai melakukan sesuatu, atau terlanjur (ada rasa menyesal).","かさを忘れてしまいました。","Kasa o wasurete shimaimashita.","Payungnya terlanjur tertinggal."],["Keadaan sebagai hasil tindakan yang disengaja seseorang (kata kerja transitif + が).","窓が開けてあります。","Mado ga akete arimasu.","Jendelanya (sudah) dibuka."],["Melakukan sesuatu lebih dulu sebagai persiapan.","旅行の前に、ホテルを予約しておきます。","Ryokō no mae ni, hoteru o yoyaku shite okimasu.","Sebelum berlibur, saya pesan hotel dulu."],["Berniat melakukan. Kata kerja bentuk maksud (意向形) + と思っています.","来年、日本で働こうと思っています。","Rainen, Nihon de hatarakō to omotte imasu.","Tahun depan saya berniat bekerja di Jepang."],["Menyatakan rencana. Kata kerja bentuk kamus + つもり.","夏休みに国へ帰るつもりです。","Natsuyasumi ni kuni e kaeru tsumori desu.","Saya berencana pulang kampung saat liburan musim panas."],["Menyatakan sesuatu yang sudah dijadwalkan.","来週、日本へ行く予定です。","Raishū, Nihon e iku yotei desu.","Minggu depan jadwalnya saya pergi ke Jepang."],["Memberi saran: \"sebaiknya\". Kata kerja bentuk た + ほうがいいです.","熱があるなら、休んだほうがいいです。","Netsu ga aru nara, yasunda hō ga ii desu.","Kalau demam, sebaiknya istirahat."],["Saran agar tidak melakukan: \"sebaiknya jangan\".","夜遅く、コーヒーを飲まないほうがいいです。","Yoru osoku, kōhī o nomanai hō ga ii desu.","Sebaiknya jangan minum kopi larut malam."],["Menyatakan kemungkinan: \"mungkin\".","明日は雪が降るかもしれません。","Ashita wa yuki ga furu kamo shiremasen.","Besok mungkin turun salju."],["Menjelaskan arti suatu kata atau tulisan.","「禁煙」は、たばこを吸わないという意味です。","「Kin-en」 wa, tabako o suwanai to iu imi desu.","「Kin-en」 artinya tidak merokok."],["Menyampaikan ucapan orang lain: \"dia bilang ...\".","田中さんは、明日休むと言っていました。","Tanaka-san wa, ashita yasumu to itte imashita.","Tanaka bilang dia libur besok."],["Meminta orang menyampaikan pesan.","山田さんに、会議は三時だと伝えてください。","Yamada-san ni, kaigi wa sanji da to tsutaete kudasai.","Tolong sampaikan ke Yamada bahwa rapat jam tiga."],["\"Sesuai/seperti\" yang disebut atau dilihat.","先生が言ったとおりにやりました。","Sensei ga itta tōri ni yarimashita.","Saya melakukannya sesuai yang dikatakan guru."],["\"Setelah\". Kata kerja bentuk た + あとで.","食事をしたあとで、薬を飲みます。","Shokuji o shita ato de, kusuri o nomimasu.","Setelah makan, saya minum obat."],["\"Tanpa melakukan\". Kata kerja bentuk ない + で.","朝ご飯を食べないで、会社へ行きました。","Asagohan o tabenaide, kaisha e ikimashita.","Saya pergi kerja tanpa sarapan."],["\"Supaya/agar\". Sering dipakai dengan bentuk potensial atau negatif.","忘れないように、メモします。","Wasurenai yō ni, memo shimasu.","Saya mencatat supaya tidak lupa."],["Perubahan keadaan: menjadi bisa atau menjadi terbiasa.","日本語が話せるようになりました。","Nihongo ga hanaseru yō ni narimashita.","Saya jadi bisa berbicara bahasa Jepang."],["Menjadi tidak (lagi) bisa/melakukan sesuatu.","目が悪くなって、本が読めなくなりました。","Me ga waruku natte, hon ga yomenaku narimashita.","Mata saya memburuk, jadi tidak bisa membaca buku."],["Berusaha melakukan sesuatu secara teratur atau sebisanya.","毎日、運動するようにしています。","Mainichi, undō suru yō ni shite imasu.","Saya berusaha berolahraga setiap hari."],["Mengubah kegiatan menjadi subjek kalimat. Kata kerja bentuk kamus + の.","日本語を話すのは難しいです。","Nihongo o hanasu no wa muzukashii desu.","Berbicara bahasa Jepang itu sulit."],["Dipakai dengan 好き, 上手, 下手, dll. untuk menyatakan suka atau pandai melakukan sesuatu.","私は歌うのが好きです。","Watashi wa utau no ga suki desu.","Saya suka menyanyi."],["Menyatakan lupa melakukan sesuatu.","窓を閉めるのを忘れました。","Mado o shimeru no o wasuremashita.","Saya lupa menutup jendela."]];
+var BEX=[["Dipakai untuk meminta atau menyuruh dengan sopan. Kata kerja bentuk て + ください.","ここに名前を書いてください。","Koko ni namae o kaite kudasai.","Tolong tulis nama di sini."],["Menyatakan sedang melakukan sesuatu, atau kebiasaan/keadaan yang berlangsung.","今、ご飯を食べています。","Ima, gohan o tabete imasu.","Sekarang saya sedang makan."],["Menawarkan bantuan: \"bagaimana kalau saya...?\". Ganti ます dengan ましょうか.","荷物を持ちましょうか。","Nimotsu o mochimashō ka.","Mau saya bawakan barangnya?"],["Meminta atau memberi izin. Pertanyaannya: ～てもいいですか.","ここで写真をとってもいいですか。","Koko de shashin o totte mo ii desu ka.","Bolehkah memotret di sini?"],["Menyatakan larangan keras.","ここでたばこを吸ってはいけません。","Koko de tabako o sutte wa ikemasen.","Tidak boleh merokok di sini."],["Melakukan A dulu, setelah selesai baru B.","手を洗ってから、食べます。","Te o aratte kara, tabemasu.","Setelah cuci tangan, saya makan."],["Meminta orang lain untuk tidak melakukan sesuatu.","ここに入らないでください。","Koko ni hairanaide kudasai.","Tolong jangan masuk ke sini."],["Menyatakan kewajiban. Ubah ない menjadi なければ, lalu tambah なりません.","毎日、薬を飲まなければなりません。","Mainichi, kusuri o nomanakereba narimasen.","Saya harus minum obat setiap hari."],["Menyatakan tidak perlu melakukan sesuatu.","明日は来なくてもいいです。","Ashita wa konakute mo ii desu.","Besok tidak perlu datang."],["Menyatakan kemampuan. Kata kerja bentuk kamus + こと + ができます.","私は日本語を話すことができます。","Watashi wa nihongo o hanasu koto ga dekimasu.","Saya bisa berbicara bahasa Jepang."],["Dipakai untuk menyebut hobi: kata kerja bentuk kamus + ことです.","趣味は本を読むことです。","Shumi wa hon o yomu koto desu.","Hobi saya membaca buku."],["\"Sebelum melakukan...\". Kata kerja sebelum まえに selalu bentuk kamus.","寝るまえに、歯をみがきます。","Neru mae ni, ha o migakimasu.","Sebelum tidur, saya menyikat gigi."],["Menyatakan pendapat atau dugaan. Bagian sebelum と memakai bentuk biasa.","明日は雨が降ると思います。","Ashita wa ame ga furu to omoimasu.","Saya pikir besok akan hujan."],["Menyatakan alasan (karena), lebih halus daripada から. Kata sifat-な dan nomina memakai な.","熱があるので、休みます。","Netsu ga aru node, yasumimasu.","Karena demam, saya istirahat."],["\"Apakah ... atau tidak\", dipakai di dalam kalimat.","彼が来るかどうか、わかりません。","Kare ga kuru ka dō ka, wakarimasen.","Saya tidak tahu apakah dia datang atau tidak."],["Mencoba melakukan sesuatu untuk melihat hasilnya.","この料理を食べてみます。","Kono ryōri o tabete mimasu.","Saya akan coba makan masakan ini."],["Melakukan sesuatu untuk orang/hewan yang kedudukannya lebih rendah (adik, anak, hewan).","弟に宿題を教えてやります。","Otōto ni shukudai o oshiete yarimasu.","Saya mengajari adik PR-nya."],["Menerima tindakan dari orang yang dihormati. Sangat sopan.","先生に日本語を教えていただきます。","Sensei ni nihongo o oshiete itadakimasu.","Saya diajari bahasa Jepang oleh guru."],["Orang yang dihormati melakukan sesuatu untuk saya. Sopan.","先生が本を貸してくださいます。","Sensei ga hon o kashite kudasaimasu.","Guru meminjamkan buku kepada saya."],["Menyatakan tujuan (\"untuk/demi\"). Kata kerja bentuk kamus atau nomina + の.","日本で働くために、勉強します。","Nihon de hataraku tame ni, benkyō shimasu.","Saya belajar untuk bekerja di Jepang."],["Menyatakan kegunaan sesuatu. Biasanya diikuti 便利, いい, 必要, dll.","この箱は荷物を入れるのに便利です。","Kono hako wa nimotsu o ireru no ni benri desu.","Kotak ini praktis untuk menaruh barang."],["\"Terlalu\". Dipasang di akar kata kerja ます atau kata sifat tanpa い/な.","食べすぎました。","Tabesugimashita.","Saya makan terlalu banyak."],["\"Kelihatannya akan/tampak\" berdasarkan yang terlihat. Pakai akar ます.","雨が降りそうです。","Ame ga furisō desu.","Sepertinya akan hujan."],["Menyatakan mudah dilakukan. Akar ます + やすい.","このペンは書きやすいです。","Kono pen wa kakiyasui desu.","Pulpen ini mudah dipakai menulis."],["Menyatakan sulit dilakukan. Akar ます + にくい.","この漢字は読みにくいです。","Kono kanji wa yominikui desu.","Kanji ini sulit dibaca."],["\"Padahal\": hasilnya tidak sesuai harapan.","薬を飲んだのに、治りません。","Kusuri o nonda noni, naorimasen.","Padahal sudah minum obat, tidak sembuh."],["Pergi melakukan sesuatu lalu kembali ke tempat semula.","コンビニでお茶を買ってきます。","Konbini de ocha o katte kimasu.","Saya beli teh di minimarket lalu kembali."],["Membuat sesuatu menjadi. Kata sifat-い: い → く. Kata sifat-な/nomina: に.","部屋を明るくします。","Heya o akaruku shimasu.","Saya membuat kamar jadi terang."],["Baru akan melakukan (sebentar lagi).","これから出かけるところです。","Korekara dekakeru tokoro desu.","Saya baru akan pergi."],["Sedang berada di tengah-tengah melakukan sesuatu.","今、ご飯を食べているところです。","Ima, gohan o tabete iru tokoro desu.","Sekarang saya sedang makan."],["Baru saja selesai melakukan sesuatu (beberapa saat lalu).","今、帰ったところです。","Ima, kaetta tokoro desu.","Saya baru saja pulang."],["Baru saja melakukan, dengan perasaan \"belum lama\". Bisa juga untuk waktu agak lama.","日本に来たばかりです。","Nihon ni kita bakari desu.","Saya baru saja datang ke Jepang."],["Dugaan kuat berdasarkan alasan: \"seharusnya\".","彼はもう家に着いたはずです。","Kare wa mō ie ni tsuita hazu desu.","Dia seharusnya sudah sampai di rumah."],["Menyampaikan kabar dari orang lain atau berita: \"katanya\". Beda dengan そう (kelihatannya), yang ini pakai bentuk biasa.","天気予報によると、明日は雨だそうです。","Tenki yohō ni yoru to, ashita wa ame da sō desu.","Menurut ramalan cuaca, katanya besok hujan."],["Dugaan dari yang dilihat atau didengar: \"sepertinya\".","田中さんは疲れているようです。","Tanaka-san wa tsukarete iru yō desu.","Tanaka sepertinya lelah."],["Menyebut nama atau mengutip ucapan: \"berkata/bernama\".","私はサリと言います。","Watashi wa Sari to iimasu.","Nama saya Sari."],["Dugaan (\"mungkin\") atau meminta persetujuan (\"kan?\").","明日は晴れるでしょう。","Ashita wa hareru deshō.","Besok mungkin cerah."],["\"Ketika\". Kata sifat-な dan nomina memakai な / の sebelum とき.","日本へ来たとき、十八歳でした。","Nihon e kita toki, jūhassai deshita.","Ketika datang ke Jepang, saya berumur 18 tahun."],["Kalau A terjadi, B pasti terjadi (hasil otomatis/hukum alam).","このボタンを押すと、お湯が出ます。","Kono botan o osu to, oyu ga demasu.","Kalau tombol ini ditekan, air panas keluar."],["Saya melakukan sesuatu untuk orang lain (setara/lebih rendah).","友達に地図をかいてあげます。","Tomodachi ni chizu o kaite agemasu.","Saya menggambarkan peta untuk teman."],["Orang lain melakukan sesuatu untuk saya (saya yang menerima).","友達が荷物を持ってくれました。","Tomodachi ga nimotsu o motte kuremashita.","Teman membawakan barang saya."],["Saya menerima tindakan dari orang lain (\"dilakukan oleh\").","友達に写真を見せてもらいました。","Tomodachi ni shashin o misete moraimashita.","Saya diperlihatkan foto oleh teman."],["\"Kalau/jika\". Kata kerja bentuk た + ら. Bisa untuk kondisi dan urutan kejadian.","雨が降ったら、行きません。","Ame ga futtara, ikimasen.","Kalau hujan, saya tidak pergi."],["\"Walaupun\" ... tetap.","雨が降っても、行きます。","Ame ga futte mo, ikimasu.","Walaupun hujan, saya tetap pergi."],["Dipakai untuk menjelaskan alasan atau meminta penjelasan.","どうしたんですか。頭が痛いんです。","Dō shita n desu ka. Atama ga itai n desu.","Ada apa? Kepala saya sakit."],["Permintaan yang sangat sopan: \"maukah Anda ...?\".","少し手伝っていただけませんか。","Sukoshi tetsudatte itadakemasen ka.","Maukah Anda membantu sedikit?"],["Meminta saran: \"sebaiknya bagaimana?\".","駅までどう行ったらいいですか。","Eki made dō ittara ii desu ka.","Sebaiknya bagaimana pergi ke stasiun?"],["Bentuk potensial: \"bisa\". Gol. 2: る → られる.","私は納豆が食べられます。","Watashi wa nattō ga taberaremasu.","Saya bisa makan natto."],["\"Hanya\". Selalu dipakai bersama bentuk negatif.","お金が千円しかありません。","Okane ga sen-en shika arimasen.","Uang saya hanya seribu yen."],["\"Sambil\". Kegiatan utama ada di bagian belakang kalimat. Akar ます + ながら.","音楽を聞きながら、勉強します。","Ongaku o kikinagara, benkyō shimasu.","Saya belajar sambil mendengar musik."],["Menyebutkan beberapa alasan atau hal: \"dan juga\".","このレストランは安いし、おいしいです。","Kono resutoran wa yasui shi, oishii desu.","Restoran ini murah dan juga enak."],["Selesai melakukan sesuatu, atau terlanjur (ada rasa menyesal).","かさを忘れてしまいました。","Kasa o wasurete shimaimashita.","Payungnya terlanjur tertinggal."],["Keadaan sebagai hasil tindakan yang disengaja seseorang (kata kerja transitif + が).","窓が開けてあります。","Mado ga akete arimasu.","Jendelanya (sudah) dibuka."],["Melakukan sesuatu lebih dulu sebagai persiapan.","旅行の前に、ホテルを予約しておきます。","Ryokō no mae ni, hoteru o yoyaku shite okimasu.","Sebelum berlibur, saya pesan hotel dulu."],["Berniat melakukan. Kata kerja bentuk maksud (意向形) + と思っています.","来年、日本で働こうと思っています。","Rainen, Nihon de hatarakō to omotte imasu.","Tahun depan saya berniat bekerja di Jepang."],["Menyatakan rencana. Kata kerja bentuk kamus + つもり.","夏休みに国へ帰るつもりです。","Natsuyasumi ni kuni e kaeru tsumori desu.","Saya berencana pulang kampung saat liburan musim panas."],["Menyatakan sesuatu yang sudah dijadwalkan.","来週、日本へ行く予定です。","Raishū, Nihon e iku yotei desu.","Minggu depan jadwalnya saya pergi ke Jepang."],["Memberi saran: \"sebaiknya\". Kata kerja bentuk た + ほうがいいです.","熱があるなら、休んだほうがいいです。","Netsu ga aru nara, yasunda hō ga ii desu.","Kalau demam, sebaiknya istirahat."],["Saran agar tidak melakukan: \"sebaiknya jangan\".","夜遅く、コーヒーを飲まないほうがいいです。","Yoru osoku, kōhī o nomanai hō ga ii desu.","Sebaiknya jangan minum kopi larut malam."],["Menyatakan kemungkinan: \"mungkin\".","明日は雪が降るかもしれません。","Ashita wa yuki ga furu kamo shiremasen.","Besok mungkin turun salju."],["Menjelaskan arti suatu kata atau tulisan.","「禁煙」は、たばこを吸わないという意味です。","「Kin-en」 wa, tabako o suwanai to iu imi desu.","「Kin-en」 artinya tidak merokok."],["Menyampaikan ucapan orang lain: \"dia bilang ...\".","田中さんは、明日休むと言っていました。","Tanaka-san wa, ashita yasumu to itte imashita.","Tanaka bilang dia libur besok."],["Meminta orang menyampaikan pesan.","山田さんに、会議は三時だと伝えてください。","Yamada-san ni, kaigi wa sanji da to tsutaete kudasai.","Tolong sampaikan ke Yamada bahwa rapat jam tiga."],["\"Sesuai/seperti\" yang disebut atau dilihat.","先生が言ったとおりにやりました。","Sensei ga itta tōri ni yarimashita.","Saya melakukannya sesuai yang dikatakan guru."],["\"Setelah\". Kata kerja bentuk た + あとで.","食事をしたあとで、薬を飲みます。","Shokuji o shita ato de, kusuri o nomimasu.","Setelah makan, saya minum obat."],["\"Tanpa melakukan\". Kata kerja bentuk ない + で.","朝ご飯を食べないで、会社へ行きました。","Asagohan o tabenaide, kaisha e ikimashita.","Saya pergi kerja tanpa sarapan."],["\"Supaya/agar\". Sering dipakai dengan bentuk potensial atau negatif.","忘れないように、メモします。","Wasurenai yō ni, memo shimasu.","Saya mencatat supaya tidak lupa."],["Perubahan keadaan: menjadi bisa atau menjadi terbiasa.","日本語が話せるようになりました。","Nihongo ga hanaseru yō ni narimashita.","Saya jadi bisa berbicara bahasa Jepang."],["Menjadi tidak (lagi) bisa/melakukan sesuatu.","目が悪くなって、本が読めなくなりました。","Me ga waruku natte, hon ga yomenaku narimashita.","Mata saya memburuk, jadi tidak bisa membaca buku."],["Berusaha melakukan sesuatu secara teratur atau sebisanya.","毎日、運動するようにしています。","Mainichi, undō suru yō ni shite imasu.","Saya berusaha berolahraga setiap hari."],["Mengubah kegiatan menjadi subjek kalimat. Kata kerja bentuk kamus + の.","日本語を話すのは難しいです。","Nihongo o hanasu no wa muzukashii desu.","Berbicara bahasa Jepang itu sulit."],["Dipakai dengan 好き, 上手, 下手, dll. untuk menyatakan suka atau pandai melakukan sesuatu.","私は歌うのが好きです。","Watashi wa utau no ga suki desu.","Saya suka menyanyi."],["Menyatakan lupa melakukan sesuatu.","窓を閉めるのを忘れました。","Mado o shimeru no o wasuremashita.","Saya lupa menutup jendela."],["Menyatakan kenyataan yang berlawanan dengan harapan: \"padahal / walaupun...\", biasanya disertai rasa heran, kecewa, atau tidak puas. Bagian sebelum のに memakai bentuk biasa; kata sifat-な dan nomina memakai な (bentuk sekarang).", "田中さんは休みなのに、会社へ行きました。", "Tanaka-san wa yasumi na noni, kaisha e ikimashita.", "Padahal libur, Tanaka pergi ke kantor."]];
 var FORMS=[['masu','ます形','Bentuk ます','sopan'],['tai','たい形','Bentuk たい','ingin'],['te','て形','Bentuk て','sambung'],['jisho','辞書形','Bentuk る (kamus)','kamus'],['nai','ない形','Bentuk ない','negatif'],['ta','た形','Bentuk た','lampau'],['pot','可能形','かのう · kanō','bisa'],['vol','意向形','いこう · ikō','ayo / niat'],['imp','命令形','めいれい · meirei','perintah'],['pro','禁止形','きんし · kinshi','larangan'],['ba','条件形','じょうけん · jōken','syarat'],['pas','受身形','うけみ · ukemi','pasif'],['cau','使役形','しえき · shieki','menyuruh']];
 var FBY={};FORMS.forEach(function(f){FBY[f[0]]=f;});
 var GL=['','Gol. 1 (godan)','Gol. 2 (ichidan)','Gol. 3 (tidak beraturan)'];
@@ -1737,6 +1844,19 @@ function vStart(){var fs=VPRE[vPre],vs=shuf(VERBS.filter(function(v){return !vGr
   for(n=0;n<10;n++)it.push(vMk(vs[n%vs.length],fs[Math.floor(Math.random()*fs.length)]));
   return{i:0,ok:0,pick:null,items:it};}
 var bAnim='',bSc=0,lSc={},pendSc=null;
+var BHL=["ここ〔に〕名前〔を〕書い《てください》。", "今、ご飯〔を〕食べ《ています》。", "荷物〔を〕持ち《ましょうか》。", "ここ〔で〕写真〔を〕とっ《てもいいですか》。", "ここ〔で〕たばこ〔を〕吸っ《てはいけません》。", "手〔を〕洗っ《てから》、食べます。", "ここ〔に〕入ら《ないでください》。", "毎日、薬〔を〕飲ま《なければなりません》。", "明日〔は〕来《なくてもいいです》。", "私〔は〕日本語〔を〕話す《ことができます》。", "趣味〔は〕本〔を〕読む《ことです》。", "寝る《まえに》、歯〔を〕みがきます。", "明日〔は〕雨〔が〕降る《と思います》。", "熱〔が〕ある《ので》、休みます。", "彼〔が〕来る《かどうか》、わかりません。", "この料理〔を〕食べ《てみます》。", "弟〔に〕宿題〔を〕教え《てやります》。", "先生〔に〕日本語〔を〕教え《ていただきます》。", "先生〔が〕本〔を〕貸し《てくださいます》。", "日本〔で〕働く《ために》、勉強します。", "この箱〔は〕荷物〔を〕入れる《のに》便利です。", "食べ《すぎました》。", "雨〔が〕降り《そうです》。", "このペン〔は〕書き《やすいです》。", "この漢字〔は〕読み《にくいです》。", "薬〔を〕飲ん《だのに》、治りません。", "コンビニ〔で〕お茶〔を〕買っ《てきます》。", "部屋〔を〕明る《くします》。", "これから出かける《ところです》。", "今、ご飯〔を〕食べ《ているところです》。", "今、帰っ《たところです》。", "日本〔に〕来《たばかりです》。", "彼〔は〕もう家〔に〕着い《たはずです》。", "天気予報によると、明日〔は〕雨だ《そうです》。", "田中さん〔は〕疲れ《ているようです》。", "私〔は〕サリ《と言います》。", "明日〔は〕晴れる《でしょう》。", "日本〔へ〕来《たとき》、十八歳でした。", "このボタン〔を〕押す《と》、お湯〔が〕出ます。", "友達〔に〕地図〔を〕かい《てあげます》。", "友達〔が〕荷物〔を〕持っ《てくれました》。", "友達〔に〕写真〔を〕見せ《てもらいました》。", "雨〔が〕降っ《たら》、行きません。", "雨〔が〕降っ《ても》、行きます。", "どうした《んですか》。頭〔が〕痛い《んです》。", "少し手伝っ《ていただけませんか》。", "駅〔まで〕どう行っ《たらいいですか》。", "私〔は〕納豆〔が〕食べ《られます》。", "お金〔が〕千円《しか》あり《ません》。", "音楽〔を〕聞き《ながら》、勉強します。", "このレストラン〔は〕安い《し》、おいしいです。", "かさ〔を〕忘れ《てしまいました》。", "窓〔が〕開け《てあります》。", "旅行〔の〕前〔に〕、ホテル〔を〕予約し《ておきます》。", "来年、日本〔で〕働《こうと思っています》。", "夏休み〔に〕国〔へ〕帰る《つもりです》。", "来週、日本〔へ〕行く《予定です》。", "熱〔が〕あるなら、休ん《だほうがいいです》。", "夜遅く、コーヒー〔を〕飲ま《ないほうがいいです》。", "明日〔は〕雪〔が〕降る《かもしれません》。", "「禁煙」〔は〕、たばこ〔を〕吸わない《という意味です》。", "田中さん〔は〕、明日休む《と言っていました》。", "山田さん〔に〕、会議〔は〕三時だ《と伝えてください》。", "先生〔が〕言っ《たとおりに》やりました。", "食事〔を〕した《あとで》、薬〔を〕飲みます。", "朝ご飯〔を〕食べ《ないで》、会社〔へ〕行きました。", "忘れ《ないように》、メモします。", "日本語〔が〕話せ《るようになりました》。", "目〔が〕悪くなって、本〔が〕読め《なくなりました》。", "毎日、運動する《ようにしています》。", "日本語〔を〕話す《のは》難しいです。", "私〔は〕歌う《のが》好きです。", "窓〔を〕閉める《のを忘れました》。","田中さん〔は〕休み《なのに》、会社〔へ〕行きました。"];
+/* ===== Penanda warna contoh Bunpou: merah = pola bunpou, warna lain = tiap partikel ===== */
+var PCLS={'は':'wa','が':'ga','を':'o','に':'ni','で':'de','へ':'e','と':'to','も':'mo','の':'no','か':'ka','まで':'made','から':'kara'};
+var PLAB={'は':'topik','が':'subjek','を':'objek','に':'tujuan / waktu','で':'tempat / alat','へ':'arah','と':'bersama / kutipan','も':'juga','の':'milik','か':'tanya','まで':'sampai','から':'dari'};
+function bpHl(a){return esc(a).replace(/《/g,'<span class="hl-g">').replace(/》/g,'</span>').replace(/〔([^〕]+)〕/g,function(m,p){return '<span class="hl-p p-'+(PCLS[p]||'x')+'">'+p+'</span>';});}
+function bpLegend(a){var seen={},h='<div class="bp-leg"><span class="lg hl-g">Pola bunpou</span>';a.replace(/〔([^〕]+)〕/g,function(m,p){if(!seen[p]){seen[p]=1;h+='<span class="lg"><span class="hl-p p-'+(PCLS[p]||'x')+'">'+esc(p)+'</span> '+esc(PLAB[p]||'')+'</span>';}return m;});return h+'</div>';}
+/* Flashcard Bunpou (fcTy='b'): depan = pola, belakang = arti + rumus + contoh lengkap berwarna */
+var BCARDS=BUN.map(function(b,n){return{id:'b'+n,ty:'b',n:n,jp:b[0],read:b[0],mean:b[2]};});
+function fcBackB(it){
+  var n=it.n,e=BEX[n],b=BUN[n],h='<div class="bpc"><div class="bpc-mean">'+esc(b[2])+'</div><div class="bp-formula bpc-fm">'+bpFm(b[1])+'</div><p class="bpc-fn">'+esc(e[0])+'</p>',k,c=0;
+  for(k=1;k+2<e.length;k+=3){c++;h+='<div class="bpc-ex"><p class="bpc-jp">'+(c===1?bpHl(BHL[n]):esc(e[k]))+'</p><p class="bpc-ro">'+esc(e[k+1])+'</p><p class="bpc-id">'+esc(e[k+2])+'</p></div>';}
+  return h+bpLegend(BHL[n])+'</div>';
+}
 function bpFm(f){
   var one=f.indexOf(' / ')>=0||!/ \+ | → /.test(f);
   if(one)return '<span class="bp-chip">'+esc(f)+'</span>';
@@ -1759,7 +1879,7 @@ function bdView(){
   h+='<section class="bp-card"><div class="bp-label"><span>02</span>FUNGSI &amp; PENGGUNAAN</div><p class="bp-text">'+esc(e[0])+'</p></section>';
   for(k=1;k+2<e.length;k+=3){c++;
     h+='<section class="bp-card"><div class="bp-label"><span>'+String(c+2).padStart(2,'0')+'</span>CONTOH KALIMAT'+(e.length>4?' '+c:'')+'</div>';
-    h+='<div class="bp-exb bp-first"><small>日本語</small><p class="bp-jp">'+esc(e[k])+'</p></div>';
+    h+='<div class="bp-exb bp-first"><small>日本語</small><p class="bp-jp">'+(k===1?bpHl(BHL[n]):esc(e[k]))+'</p>'+(k===1?bpLegend(BHL[n]):'')+'</div>';
     h+='<div class="bp-exb"><small>ROMAJI</small><p class="bp-ro">'+esc(e[k+1])+'</p></div>';
     h+='<div class="bp-exb"><small>BAHASA INDONESIA</small><p class="bp-id'+hid+'">'+esc(e[k+2])+'</p></div></section>';
   }
@@ -1770,7 +1890,7 @@ function bunView(){
   if(bD>=0)return bdView();
   var an=bAnim,tot=BUN.length;bAnim='';
   var h='<div class="bp-page bp-main"><header class="bp-bar"><button class="bp-back" data-a="bm"><span>‹</span>Menu utama</button></header>';
-  h+='<section class="bp-hero"><span class="bp-orbit" aria-hidden="true">文</span><div class="bp-kicker">03 · JAPANESE GRAMMAR</div><h1>Belajar Bunpou</h1><p>Kenali pola, pahami makna, lalu uji ingatanmu.</p><div class="bp-metrics"><span><b>'+tot+'</b> pola</span><span><b>2</b> mode belajar</span></div></section>';
+  h+='<section class="bp-hero"><span class="bp-orbit" aria-hidden="true">文</span><div class="bp-kicker">03 · JAPANESE GRAMMAR</div><h1>Belajar Bunpou</h1><p>Kenali pola, pahami makna, lalu uji ingatanmu.</p><div class="bp-metrics"><span><b>'+tot+'</b> pola</span><span><b>3</b> mode belajar</span></div><button class="bp-cta" data-a="fc" data-t="b" style="margin-top:14px">🃏 Flashcard Bunpou <span>→</span></button></section>';
   h+='<div class="bp-seg" role="tablist">'+[['list','01 · Materi'],['quiz','02 · Kuis']].map(function(x){return '<button class="bp-tab'+(x[0]===bMode?' on':'')+'" role="tab" aria-selected="'+(x[0]===bMode)+'" data-a="bt" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
   h+='<div class="bp-stage" data-anim="'+an+'">';
   if(bMode==='list'){
@@ -1826,9 +1946,28 @@ function xClick(a,t){
   if(a==='vqp'){xPick(vQ,i);return 1;}
   if(a==='vqn'){vQ.i++;vQ.pick=null;window.scrollTo(0,0);return 1;}
   if(a==='fc'){fcStart(t.getAttribute('data-t'),0);view='fc';window.scrollTo(0,0);return 1;}
-  if(a==='fcx'){view='list';window.scrollTo(0,0);return 1;}
-  if(a==='fcd'){if(+v&&!isDone(fcTy,+v))return 1;fcStart(fcTy,+v);return 1;}
-  if(a==='fcr'){fcRand=!fcRand;fcStart(fcTy,fcDay);return 1;}
+  if(a==='fcx'){if(fcTy==='b'){view='bun';bMode='list';bD=-1;}else view=fcTy==='c'?'catdetail':'list';window.scrollTo(0,0);return 1;}
+  if(a==='fcd'){fcQuiet=true;var dv=+v;if(!dv)fcSel=[];else{if(fcTy!=='b'&&!isDone(fcTy,dv))return 1;var ix=fcSel.indexOf(dv);if(ix>=0)fcSel.splice(ix,1);else fcSel.push(dv);}fcBuild();return 1;}
+  if(a==='fcg'){fcQuiet=true;var gv=+v;if(!gv)catSel={};else{if(catSel[gv-1])delete catSel[gv-1];else catSel[gv-1]=1;}fcBuild();return 1;}
+  if(a==='fcr'){fcQuiet=true;fcRand=!fcRand;fcBuild();return 1;}
+  if(a==='cats'){view='cats';window.scrollTo(0,0);return 1;}
+  if(a==='catopen'){catSelected=+(t.getAttribute('data-cat')||0);catSel={};view='catdetail';window.scrollTo(0,0);return 1;}
+  if(a==='catback'){view='cats';window.scrollTo(0,0);return 1;}
+  if(a==='catg'){var g0=+t.getAttribute('data-g');if(catSel[g0])delete catSel[g0];else catSel[g0]=1;catSync();return 2;}
+  if(a==='catall'){catGroups().forEach(function(x,i){catSel[i]=1;});catSync();return 2;}
+  if(a==='catnone'){catSel={};catSync();return 2;}
+  if(a==='catfc'||a==='catmt'){
+    var gsel=t.hasAttribute('data-g')?[+t.getAttribute('data-g')]:catSelList();
+    if(!gsel.length)return 2;
+    var ws=catWordsOf(gsel);
+    if(t.hasAttribute('data-g')){catSel={};catSel[gsel[0]]=1;}
+    if(a==='catfc'){fcTy='c';fcSel=[];fcBuild();view='fc';window.scrollTo(0,0);return 1;}
+    if(ws.length<2)return 2;
+    matchStart(ws,catName()+' · '+(gsel.length===1?'Kelompok '+(gsel[0]+1):gsel.length+' kelompok')+' · '+ws.length+' kotoba');view='match';window.scrollTo(0,0);return 1;
+  }
+  if(a==='mtx'){view='catdetail';window.scrollTo(0,0);return 1;}
+  if(a==='mtl'||a==='mtr'){return mtTap(a==='mtl'?'l':'r',i);}
+  if(a==='mtretry'||a==='mtagain'){return mtAgain(a==='mtretry');}
   if(a==='fcf'){fcBack=!fcBack;var c3=document.querySelector('.fc3'),l3=$('fcl');if(c3){c3.classList.toggle('flipped',fcBack);if(l3)l3.textContent=fcBack?'ANSWER REVEALED':'TAP TO REVEAL';return 2;}return 1;}
   if(a==='fcn'){fcI=(fcI+1)%fcList.length;fcBack=false;return 1;}
   if(a==='fcp'){fcI=(fcI+fcList.length-1)%fcList.length;fcBack=false;return 1;}
@@ -1845,50 +1984,211 @@ function romaji(t){t=t.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCo
     else if(k>=0){r=RR[k];if(o.length&&o[o.length-1]==='*')o[o.length-1]=r.charAt(0)==='c'?'t':r.charAt(0);o.push(r);}
     else o.push(c==='／'?' / ':c);}
   return o.join('').replace(/\*/g,'');}
-var fcTy='j',fcDay=0,fcList=[],fcI=0,fcBack=false,fcRand=false,fcT=0;
-function fcStart(ty,day){
-  fcTy=ty;
-  if(day&&!isDone(ty,day))day=0; /* Bab/Day terkunci -> kembali ke Semua */
-  fcDay=day;
-  var src;
-  if(day)src=items(ty,day);
-  else{src=[];for(var d=1;d<=ndays(ty);d++)if(isDone(ty,d))src=src.concat(items(ty,d));} /* Semua = hanya Bab/Day yang sudah terbuka */
-  fcList=fcRand?shuf(src.slice()):src.slice();fcI=0;fcBack=false;}
+var fcTy='j',fcSel=[],fcList=[],fcI=0,fcBack=false,fcRand=false,fcT=0,fcQuiet=false;
+/* fcTy: 'k' kotoba, 'j' kanji, 'h' hyougen, 'c' kategori kotoba. fcSel = Bab/Day yang dipilih (kosong = semua yang sudah selesai) */
+function fcSrc(){
+  var src=[],d;
+  if(fcTy==='b'){var bsel=fcSel.length?fcSel.slice().sort(function(x,y){return x-y;}):[1,2,3,4,5,6,7,8],bo=[];bsel.forEach(function(g){bo=bo.concat(BCARDS.slice((g-1)*10,g*10));});return bo;}
+  if(fcTy==='c'){var G=catGroups(),sel=catSelList();(sel.length?sel:G.map(function(x,i){return i;})).forEach(function(g){if(G[g])src=src.concat(G[g]);});return src;}
+  var nd=ndays(fcTy);
+  if(fcSel.length){fcSel.slice().sort(function(x,y){return x-y;}).forEach(function(x){if(isDone(fcTy,x))src=src.concat(items(fcTy,x));});}
+  else{for(d=1;d<=nd;d++)if(isDone(fcTy,d))src=src.concat(items(fcTy,d));} /* Semua = hanya Bab/Day yang sudah terbuka */
+  return src;
+}
+function fcBuild(){var src=fcSrc();fcList=fcRand?shuf(src.slice()):src;fcI=0;fcBack=false;}
+function fcStart(ty,day){fcTy=ty;fcSel=(day&&ty!=='c'&&isDone(ty,day))?[day]:[];fcBuild();}
 function fcFront(it){
+  if(fcTy==='b'){var Lb=it.jp.length;return '<div style="font-size:'+(Lb>11?27:Lb>8?33:Lb>6?39:48)+'px;font-weight:800;line-height:1.3">'+esc(it.jp)+'</div><div class="bpc-frm">'+esc(BUN[it.n][1])+'</div>';}
   var L0=it.jp.length;return '<div style="font-size:'+(fcTy==='h'?(L0>14?28:L0>8?34:L0>5?42:60):(L0>5?38:60))+'px;font-weight:700;line-height:1.3">'+esc(it.jp)+'</div>';}
-function fcBackH(it){var ro=romaji(it.read);
+function fcBackH(it){
+  if(fcTy==='b')return fcBackB(it);
+  var ro=romaji(it.read);
   if(fcTy==='h'){ /* Belakang: arti + bacaan (kalau pakai kanji) + romaji + kapan dipakai */
     var rdh=it.read!==it.jp;
     return '<div style="font-size:26px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div>'
       +(rdh?'<div style="margin-top:14px;font-size:'+(it.read.length>14?21:it.read.length>9?25:30)+'px;font-weight:700;line-height:1.25">'+esc(it.read)+'</div>':'')
       +'<div class="mute" style="margin-top:'+(rdh?'4':'12')+'px;font-size:16px;letter-spacing:.3px">'+esc(ro)+'</div>'
       +(it.use?'<div class="mute" style="margin-top:14px;font-size:14px;line-height:1.45">'+esc(it.use)+'</div>':'');}
-  if(fcTy==='k'){ /* Belakang: arti + cara baca (hiragana besar) + romaji. Tulisan depan tidak diulang. */
+  if(fcTy==='k'||fcTy==='c'){ /* Belakang: arti + cara baca (hiragana besar) + romaji. Tulisan depan tidak diulang. */
     var rd=it.read!==it.jp;
     return '<div style="font-size:30px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div>'
       +(rd?'<div style="margin-top:20px;font-size:40px;font-weight:700;line-height:1.2">'+esc(it.read)+'</div>':'')
       +'<div class="mute" style="margin-top:'+(rd?'6':'18')+'px;font-size:19px;letter-spacing:.5px">'+esc(ro)+'</div>';}
   return '<div class="mute" style="font-size:13px">Arti</div><div style="font-size:32px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div><div class="mute" style="font-size:13px;margin-top:16px">Cara baca</div><div style="font-size:30px;font-weight:700">'+esc(it.read)+'</div><div class="mute" style="font-size:16px">'+esc(ro)+'</div>';}
 function fcView(){
-  var k=fcTy==='k',nd=ndays(fcTy),op={},no=0,d,h,U=k?'Bab':'Day',hf=k?'kotoba':fcTy==='h'?'hyougen':'kanji';
-  for(d=1;d<=nd;d++){op[d]=isDone(fcTy,d);if(op[d])no++;}
-  if(fcDay&&!op[fcDay])fcStart(fcTy,0);
+  var c=fcTy==='c',bp=fcTy==='b',k=fcTy==='k'||c,nd=(c||bp)?0:ndays(fcTy),op={},no=0,d,h,U=k?'Bab':'Day',hf=k?'kotoba':fcTy==='h'?'hyougen':'kanji';
+  if(!c&&!bp){
+    for(d=1;d<=nd;d++){op[d]=isDone(fcTy,d);if(op[d])no++;}
+    var keep=fcSel.filter(function(x){return op[x];});
+    if(keep.length!==fcSel.length){fcSel=keep;fcBuild();}
+  }
   var n=fcList.length,it=fcList[fcI];
-  h='<div class="fc-wrap"><button class="back" data-a="fcx">← Kembali</button><section class="fc-head"><div class="study-kicker">ACTIVE RECALL · 暗記</div><h1>Flashcard '+(k?'Kotoba':fcTy==='h'?'Hyougen':'Kanji')+'</h1></section>';
+  h='<div class="fc-wrap"><button class="back" data-a="fcx">← Kembali</button><section class="fc-head"><div class="study-kicker">ACTIVE RECALL · 暗記</div><h1>'+(c?'Flashcard · '+esc(catName()):bp?'Flashcard Bunpou':'Flashcard '+(k?'Kotoba':fcTy==='h'?'Hyougen':'Kanji'))+'</h1></section>';
   if(n&&it){
     h+='<div class="fc-bar"><div class="fc-count"><b>'+String(fcI+1).padStart(2,'0')+'</b><span>/ '+n+' kartu</span></div><button class="vc fc-rand'+(fcRand?' on':'')+'" data-a="fcr">↝ Acak</button></div>';
-    h+='<div class="fc3'+(fcBack?' flipped':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(k?'arti':fcTy==='h'?'arti & kegunaan':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div>';
+    h+='<div class="fc3'+(fcBack?' flipped':'')+(bp?' fc-bp':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(k?'arti':bp?'arti & contoh':fcTy==='h'?'arti & kegunaan':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div>';
     h+='<div class="fc-nav"><button class="sec" data-a="fcp">‹ Sebelumnya</button><button class="pri" data-a="fcn">Berikutnya ›</button></div>';
   }else{
-    h+='<div class="panel fc-empty">'+'Selesaikan sebuah '+U+' di Hafalin '+hf+' dulu'+'</div>';
+    h+='<div class="panel fc-empty">'+(c||bp?'Belum ada kartu.':'Selesaikan sebuah '+U+' di Hafalin '+hf+' dulu')+'</div>';
   }
-  h+='<div class="flash-filter fc-days'+(k?' fc-bab':'')+'"><small>PILIH '+U.toUpperCase()+' · '+no+' / '+nd+' TERBUKA</small><div class="kq-days">';
-  h+=no?'<button class="vc kq-all'+(!fcDay?' on':'')+'" data-a="fcd" data-v="0">Semua '+U+' yang sudah selesai</button>':'<button class="vc kq-all kq-lock" disabled>Semua '+U+' yang sudah selesai</button>';
-  for(d=1;d<=nd;d++)h+=op[d]?'<button class="vc'+(fcDay===d?' on':'')+'" data-a="fcd" data-v="'+d+'">'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="'+U+' '+d+' terkunci">🔒<small>'+d+'</small></button>';
-  h+='</div><p class="mute">'+U+' terbuka setelah kamu menyelesaikannya 100% di Hafalin '+hf+'.</p></div>';
+  if(bp){
+    var nb=Math.ceil(BCARDS.length/10),gb;
+    h+='<div class="flash-filter fc-days"><small>PILIH POLA · '+(fcSel.length?fcSel.length+' DIPILIH':'SEMUA')+' · '+BCARDS.length+' POLA</small><div class="kq-days" style="grid-template-columns:repeat(4,1fr)"><button class="vc kq-all'+(!fcSel.length?' on':'')+'" data-a="fcd" data-v="0">Semua pola</button>';
+    for(gb=1;gb<=nb;gb++)h+='<button class="vc'+(fcSel.indexOf(gb)>=0?' on':'')+'" data-a="fcd" data-v="'+gb+'">'+((gb-1)*10+1)+'–'+Math.min(BCARDS.length,gb*10)+'</button>';
+    h+='</div><p class="mute">Ketuk beberapa kelompok untuk digabung. Merah = pola bunpou, warna lain = partikel.</p></div>';
+  }else if(c){
+    var G=catGroups(),sl=catSelList(),g;
+    h+='<div class="flash-filter fc-days fc-bab"><small>PILIH KELOMPOK · '+(sl.length?sl.length+' DIPILIH':'SEMUA')+'</small><div class="kq-days"><button class="vc kq-all'+(!sl.length?' on':'')+'" data-a="fcg" data-v="0">Semua kelompok ('+G.reduce(function(m,x){return m+x.length;},0)+' kotoba)</button>';
+    for(g=0;g<G.length;g++)h+='<button class="vc'+(catSel[g]?' on':'')+'" data-a="fcg" data-v="'+(g+1)+'">'+(g+1)+'</button>';
+    h+='</div><p class="mute">Ketuk beberapa kelompok untuk digabung.</p></div>';
+  }else{
+    h+='<div class="flash-filter fc-days'+(k?' fc-bab':'')+'"><small>PILIH '+U.toUpperCase()+' · '+(fcSel.length?fcSel.length+' DIPILIH · ':'')+no+' / '+nd+' TERBUKA</small><div class="kq-days">';
+    h+=no?'<button class="vc kq-all'+(!fcSel.length?' on':'')+'" data-a="fcd" data-v="0">Semua '+U+' yang sudah selesai</button>':'<button class="vc kq-all kq-lock" disabled>Semua '+U+' yang sudah selesai</button>';
+    for(d=1;d<=nd;d++)h+=op[d]?'<button class="vc'+(fcSel.indexOf(d)>=0?' on':'')+'" data-a="fcd" data-v="'+d+'">'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="'+U+' '+d+' terkunci">🔒<small>'+d+'</small></button>';
+    h+='</div><p class="mute">Ketuk beberapa '+U+' untuk digabung. '+U+' terbuka setelah kamu menyelesaikannya 100% di Hafalin '+hf+'.</p></div>';
+  }
   return h+'</div>';
 }
-setInterval(function(){if(view==='fc'&&!document.hidden){var t=today();S.log[t]=(S.log[t]||0)+1;if(++fcT%10===0)save();}},1000);
+var CAT_INDEX=[11,11,11,16,16,16,3,3,3,3,3,3,3,3,4,4,13,16,13,17,17,12,12,12,12,12,12,8,8,8,8,8,8,10,10,10,10,10,10,10,10,10,10,10,10,10,6,10,10,5,5,10,8,8,8,13,15,12,12,12,13,12,12,12,13,4,4,4,4,3,4,4,4,10,10,10,10,10,4,4,4,10,10,4,4,0,0,0,0,0,0,4,4,4,4,4,14,14,14,14,13,13,14,14,14,14,14,14,14,14,14,14,14,14,9,14,8,8,9,14,14,14,13,16,16,0,0,0,4,4,4,6,6,6,6,6,6,6,6,0,3,3,11,11,3,15,14,14,14,14,14,14,14,14,14,13,13,13,13,13,14,17,0,17,15,6,0,0,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,8,8,10,10,4,4,8,9,9,9,13,15,15,15,0,15,0,0,0,0,0,0,0,0,0,7,10,10,10,10,10,10,10,10,10,10,10,10,10,10,7,10,10,10,10,10,10,3,3,3,3,15,15,15,17,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,4,5,4,4,9,13,13,15,15,0,0,2,2,2,2,5,5,9,9,9,9,9,9,9,9,9,9,9,9,8,10,14,9,9,8,3,3,3,3,3,15,15,15,15,15,17,17,0,13,0,0,2,3,3,3,3,7,7,7,7,7,10,10,10,10,10,10,10,10,10,10,4,4,4,4,4,4,4,10,10,10,10,10,10,10,10,10,10,10,15,0,0,0,0,14,14,14,14,14,14,14,14,14,14,13,14,14,16,16,16,16,5,5,5,5,5,10,10,10,3,3,3,3,3,3,3,3,3,3,4,3,11,15,2,1,1,1,1,1,1,1,1,1,1,1,1,17,14,14,14,14,14,7,7,7,7,4,4,7,4,9,9,5,5,5,9,14,13,15,15,15,15,17,17,17,0,0,0,0,0,0,0,0,0,2,1,1,1,4,7,8,9,9,14,14,16,15,12,0,0,10,9,5,5,17,16,15,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,10,10,10,5,5,8,8,8,15,15,15,15,15,15,17,10,0,0,0,0,0,0,8,8,10,10,10,10,8,8,4,4,3,3,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,10,13,12,13,17,17,17,15,15,10,9,10,16,10,9,10,10,0,0,0,0,0,0,0,0,0,0,0,0,2,2,1,10,10,10,10,10,10,10,10,16,16,17,10,17,10,16,17,0,0,0,0,0,0,0,0,0,9,14,10,9,10,9,3,3,3,7,7,10,15,17,17,15,17,15,4,0,0,0,0,0,0,1,1,1,17,17,10,9,9,9,5,14,14,15,15,15,17,17,15,9,15,16,2,17,5,0,0,0,0,10,11,11,16,17,17,3,8,9,10,10,14,14,12,12,12,13,14,15,16,17,17,17,17,10,0,0,0,0,0,10,0,2,2,2,1,3,3,9,9,8,9,8,8,9,10,10,10,9,14,15,15,15,15,15,16,17,17,17,17,15,0,0,0,0,0,10,10,10,10,10,15,0,12,10,17,4,4,10,10,10,0,0,0,0,0,0,0,0,0,0,0,4,16,10,10,10,10,10,4,10,10,10,10,4,10,14,0,4,10,0,0,0,0,0,0,0,0,3,3,9,9,5,15,15,15,6,5,0,0,0,0,4,10,10,9,14,16,13,9,10,17,17,0,0,17,0,0,0,0,0,0,0,17,17,9,4,10,10,4,14,14,16,15,15,15,15,15,16,15,15,7,0,0,0,0,0,0,2,2,1,7,7,10,10,7,10,10,10,8,4,16,16,15,15,0,0,0,0,0,0,2,2,10,7,4,4,9,10,9,10,10,10,5,9,9,9,3,8,3,11,15,15,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,10,10,10,10,10,3,10,10,0,0,0,0,0,0,0,0,0,0,0,8,8,8,10,8,10,10,10,4,10,10,10,10,4,4,10,10,4,16,16,16,15,0,0,0,0,0,0,14,8,8,8,16,4,4,4,10,4,10,4,15,3,3,3,15,14,4,4,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,3,9,9,9,10,7,7,7,7,10,10,10,10,16,10,14,14,16,14,10,0,0,0,0,0,0,0,0,0,0,0,2,10,3,10,9,9,10,10,10,9,10,10,10,16,13,15,15,0,0,0,0,0,0,0,0,4,10,9,10,10,10,10,10,10,10,10,10,5,5,16,14,14,17,1,1,0,0,0,0,0,0,1,12,4,4,4,4,4,9,9,9,9,10,10,10,10,10,10,7,14,6,1,2,0,0,0,0,0,0,0,1,9,6,6,14,14,14,14,15,15,15,15,15,11,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,16,5,5,10,10,9,3,3,16,16,11,17,0,0,0,0,0,0,0,17,17,15,15,2,3,4,4,10,4,4,4,4,10,10,9,10,14,14,16,0,0,0,0,0,0,0,0,0,0,0,2,2,1,1,1,1,1,1,10,7,7,7,7,9,9,4,16,10,10,15,0,0,0,0,0,0,0,0,2,7,9,9,9,10,10,9,10,10,10,10,10,10,10,16,16,16,16,16,16,8,3,0,0,0,0,0,0,0,1,10,9,9,17,9,8,8,7,7,10,8,10,10,10,10,4,10,10,10,3,3,3,3,3,0,0,0,0,0,0,2,3,3,3,7,8,9,9,10,9,9,9,9,8,9,10,10,10,10,10,5,10,10,10,10,10,15,13,14,10,10,0,0,0,0,0,0,0,0,2,2,2,1,1,1,1,10,7,7,9,9,0,0,0,0,0,0,0,0,2,2,2,1,1,1,1,1,7,5,5,5,5,9,16,10,16,0,0,0,0,0,8,8,9,16,7,14,14,15,15,17,10,0,0,0,0,0,0,0,9,10,9,16,14,15,15,0,0,0,0,0,0,1,1,1,8,8,9,10,10,8,8,8,6,6,9,9,10,16,3,3,3,9,0,0,0,0,2,8,3,3,10,16,17,0,0,0,0,0,0,0,0,0,0,0,4,4,3,16,15,4,17,0,0,0,0,0,0,0,0,0,0,0,0,0,11,3,10,10,14,14,14,15,3,17,0,17,17,0,17,17,17,10,10,17,0,5,13,17,14,14,14,14,14,14,14,14,14,14,14,14,14,16,16,16];
+var CAT_DEFS=["Kata kerja","Kata sifat-i","Kata sifat-na","Kata benda: orang & keluarga","Kata benda: tempat & fasilitas","Kata benda: makanan & minuman","Kata benda: transportasi","Kata benda: alam & makhluk hidup","Kata benda: sekolah & pekerjaan","Kata benda: kegiatan & konsep","Kata benda: benda & lainnya","Kata ganti","Kata tunjuk","Kata tanya","Waktu & angka","Kata keterangan","Kata sambung & partikel","Ungkapan & frasa","Kosakata tambahan"];
+var SHOW_CATS=false; /* menu Kategori Kotoba disembunyikan dulu; ubah ke true untuk menampilkan lagi */
+var catSelected=0,catSel={};
+/* ===== Kategori Kotoba: indeks kategori terpisah, tidak mengubah data/progres Bab 1–50 ===== */
+function catCode(w){return w&&w.pos>=0&&CAT_INDEX[w.pos]!=null?CAT_INDEX[w.pos]:18;}
+function catNorm(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[\s.,!?;:。、「」・（）()\[\]［］／/ー～〜\-–—]/g,'');}
+function catItems(){
+  var seen={},out=[];
+  KI.forEach(function(w){
+    var key=catNorm(w.jp)+'|'+catNorm(w.read)+'|'+catNorm(w.mean);
+    if(seen[key])return;seen[key]=1;
+    out.push({id:w.id,ty:'k',jp:w.jp,read:w.read,mean:w.mean,th:w.th,code:catCode(w)});
+  });
+  return out;
+}
+function catName(){return catSelected===18?'Kosakata tambahan':(CAT_DEFS[catSelected]||'Kategori');}
+function catGroups(){
+  var its=catItems().filter(function(w){return w.code===catSelected;}),gs=[],n=its.length,g=Math.ceil(n/12),i=0,k,sz;
+  for(k=0;k<g;k++){sz=Math.floor(n/g)+(k<n%g?1:0);gs.push(its.slice(i,i+sz));i+=sz;} /* dibagi rata, maks. 12 per kelompok */
+  return gs;
+}
+function catSelList(){var n=catGroups().length;return Object.keys(catSel).map(Number).filter(function(g){return g>=0&&g<n;}).sort(function(a,b){return a-b;});}
+function catWordsOf(gs){var G=catGroups(),out=[];gs.forEach(function(g){if(G[g])out=out.concat(G[g]);});return out;}
+function catSumText(){var sl=catSelList();if(!sl.length)return 'Belum ada kelompok dipilih';return sl.length+' kelompok · '+catWordsOf(sl).length+' kotoba dipilih';}
+function catSync(){
+  var sl=catSelList(),ws=catWordsOf(sl),sm=$('catSum'),b1=$('catFcAll'),b2=$('catMtAll');
+  app.querySelectorAll('.cat-gsel').forEach(function(b){var on=!!catSel[+b.getAttribute('data-g')];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  if(sm)sm.textContent=catSumText();
+  if(b1)b1.disabled=!sl.length;
+  if(b2)b2.disabled=ws.length<2;
+}
+function categoryView(){
+  var all=catItems(),h='<div class="v6-slide cat-page"><div class="page-top"><button class="back" data-a="bm">← Menu</button><span class="eyebrow">KAMUS BELAJAR</span><h1>Kategori Kotoba</h1><p class="cat-intro">Kosakata Bab 1–50 dikelompokkan berdasarkan jenis kata dan tema. Di tiap kategori ada kelompok kecil (maks. 12 kata) yang bisa dipelajari lewat flashcard atau Match. Materi Bab asli tetap tersimpan.</p></div><div class="cat-total"><b>'+all.length+'</b><span>kotoba unik tersedia</span><small>Entri dengan bacaan atau arti berbeda tetap dipertahankan.</small></div><div class="cat-grid">';
+  CAT_DEFS.forEach(function(name,i){
+    var n=all.filter(function(w){return w.code===i;}).length;
+    if(!n)return;
+    h+='<button class="cat-tile" data-a="catopen" data-cat="'+i+'"><span class="cat-num">'+String(n).padStart(2,'0')+'</span><span class="cat-txt"><b>'+esc(name)+'</b><small>'+n+' kotoba · '+Math.ceil(n/12)+' kelompok</small></span><span class="cat-arrow">›</span></button>';
+  });
+  var extra=all.filter(function(w){return w.code===18;}).length;
+  if(extra)h+='<button class="cat-tile" data-a="catopen" data-cat="18"><span class="cat-num">'+String(extra).padStart(2,'0')+'</span><span class="cat-txt"><b>Kosakata tambahan</b><small>'+extra+' kotoba · '+Math.ceil(extra/12)+' kelompok</small></span><span class="cat-arrow">›</span></button>';
+  h+='</div><p class="cat-note">Kategori membantu pencarian dan pengulangan. Untuk belajar sesuai urutan materi, gunakan menu Hafalin Kotoba seperti biasa.</p></div>';
+  return h;
+}
+function categoryDetailView(){
+  var gs=catGroups(),total=gs.reduce(function(n,g){return n+g.length;},0),sl=catSelList(),ws=catWordsOf(sl);
+  var h='<div class="v6-slide cat-page"><div class="page-top"><button class="back" data-a="catback">← Kategori</button><span class="eyebrow">KATEGORI KOTOBA</span><h1>'+esc(catName())+'</h1><p class="cat-intro">'+total+' kotoba · '+gs.length+' kelompok (maks. 12 kata per kelompok, dibagi rata).</p></div>';
+  h+='<div class="cat-pick panel"><div class="cat-pick-top"><span id="catSum">'+esc(catSumText())+'</span><span class="cat-pick-links"><button class="link" data-a="catall">Pilih semua</button><button class="link" data-a="catnone">Hapus</button></span></div><div class="cat-pick-btns"><button class="pri" id="catFcAll" data-a="catfc"'+(sl.length?'':' disabled')+'>🃏 Flashcard</button><button class="sec" id="catMtAll" data-a="catmt"'+(ws.length>=2?'':' disabled')+'>🧩 Match</button></div></div>';
+  h+='<p class="cat-hint">Centang beberapa kelompok untuk digabung. Tombol 🃏 dan 🧩 di tiap kelompok langsung memulai khusus kelompok itu.</p>';
+  h+='<input class="cat-search" id="catSearch" type="search" placeholder="Cari kanji, bacaan, atau arti..." autocomplete="off">';
+  gs.forEach(function(part,gi){
+    var on=!!catSel[gi];
+    h+='<section class="cat-group"><div class="cat-group-head"><button class="cat-gsel'+(on?' on':'')+'" data-a="catg" data-g="'+gi+'" aria-pressed="'+(on?'true':'false')+'"><span class="cat-check"></span><b>Kelompok '+(gi+1)+'</b><span>'+part.length+' kotoba</span></button><span class="cat-gact"><button class="cat-mini" data-a="catfc" data-g="'+gi+'" aria-label="Flashcard kelompok '+(gi+1)+'">🃏</button><button class="cat-mini" data-a="catmt" data-g="'+gi+'" aria-label="Match kelompok '+(gi+1)+'">🧩</button></span></div><div class="cat-list">';
+    part.forEach(function(w,j){
+      h+='<button class="cat-row" data-a="inf" data-id="'+esc(w.id)+'"><span class="cat-row-no">'+String(gi*12+j+1).padStart(2,'0')+'</span><span class="cat-row-main"><b>'+esc(w.jp)+'</b><small>'+esc(w.read)+'</small><span>'+esc(w.mean)+'</span></span><span class="cat-row-bab">Bab '+w.th+'</span></button>';
+    });
+    h+='</div></section>';
+  });
+  h+='<p class="cat-empty" id="catEmpty" style="display:none">Kotoba tidak ditemukan.</p></div>';
+  return h;
+}
+
+/* ===== Match: cocokkan kotoba dengan artinya ===== */
+var mt=null;
+function mtn(s){return String(s).toLowerCase().replace(/[\s.!?,]+/g,'');}
+function matchStart(words,label){
+  var ws=words.slice();
+  mt={label:label,all:ws,rounds:[],r:0,L:[],R:[],sl:null,sr:null,okL:{},okR:{},fl:null,rdone:false,wrong:0,pairs:0,miss:{},t0:Date.now(),t1:0,over:false,tm:0};
+  mtPlan(shuf(ws.slice()));mtLoad();
+}
+function mtPlan(list){ /* bagi rata, maks 6 pasangan per ronde, usahakan tidak ada arti kembar dalam satu ronde */
+  var n=list.length,rc=Math.max(1,Math.ceil(n/6)),size=Math.ceil(n/rc),rest=list.slice(),rs=[],cur,seen,i;
+  while(rest.length){
+    cur=[];seen={};
+    for(i=0;i<rest.length&&cur.length<size;i++){var key=mtn(rest[i].mean);if(!seen[key]){seen[key]=1;cur.push(rest[i]);rest.splice(i,1);i--;}}
+    if(!cur.length)cur=rest.splice(0,size);
+    rs.push(cur);
+  }
+  if(rs.length>1&&rs[rs.length-1].length<2){var last=rs.pop();rs[rs.length-1]=rs[rs.length-1].concat(last);}
+  mt.rounds=rs;mt.r=0;
+}
+function mtLoad(){var rd=mt.rounds[mt.r];mt.L=shuf(rd.slice());mt.R=shuf(rd.slice());mt.sl=null;mt.sr=null;mt.okL={};mt.okR={};mt.fl=null;mt.rdone=false;}
+function mtTap(side,idx){
+  if(!mt||mt.over||mt.fl||mt.rdone)return 2;
+  var arr=side==='l'?mt.L:mt.R,w=arr[idx];
+  if(!w||(side==='l'?mt.okL:mt.okR)[w.id])return 2;
+  if(side==='l')mt.sl=(mt.sl===idx)?null:idx;else mt.sr=(mt.sr===idx)?null:idx;
+  if(mt.sl!==null&&mt.sr!==null){
+    var A=mt.L[mt.sl],B=mt.R[mt.sr];
+    if(A.id===B.id||mtn(A.mean)===mtn(B.mean)){
+      mt.okL[A.id]=1;mt.okR[B.id]=1;mt.pairs++;mt.sl=null;mt.sr=null;
+      if(Object.keys(mt.okL).length>=mt.L.length){
+        mt.rdone=true;
+        mt.tm=setTimeout(function(){if(!mt||view!=='match')return;mt.r++;if(mt.r>=mt.rounds.length){mt.over=true;mt.t1=Date.now();}else mtLoad();render();window.scrollTo(0,0);},650);
+      }
+    }else{
+      mt.wrong++;mt.miss[A.id]=(mt.miss[A.id]||0)+1;mt.fl={l:mt.sl,r:mt.sr};
+      mt.tm=setTimeout(function(){if(!mt)return;mt.fl=null;mt.sl=null;mt.sr=null;if(view==='match')render();},520);
+    }
+  }
+  return 1;
+}
+function mtAgain(onlyMissed){
+  if(!mt)return 2;
+  var ws=mt.all;
+  if(onlyMissed){
+    var ms=mt.all.filter(function(w){return mt.miss[w.id];});
+    if(ms.length<2){var extra=shuf(mt.all.filter(function(w){return !mt.miss[w.id];}));ms=ms.concat(extra.slice(0,Math.max(0,4-ms.length)));}
+    if(ms.length>=2)ws=ms;
+  }
+  var lb=mt.label;matchStart(ws,lb);window.scrollTo(0,0);return 1;
+}
+function mtFmt(ms){var sc=Math.max(0,Math.round(ms/1000));return Math.floor(sc/60)+':'+String(sc%60).padStart(2,'0');}
+function matchView(){
+  if(!mt){view='cats';return categoryView();}
+  var h='<div class="v6-slide mt-wrap"><button class="back" data-a="mtx">← Kembali</button><section class="fc-head"><div class="study-kicker">MATCH · 合わせ</div><h1>Match Kotoba</h1><p class="mute" style="margin:6px 2px 0;font-size:12.5px">'+esc(mt.label)+'</p></section>';
+  if(mt.over){
+    var tot=mt.pairs+mt.wrong,acc=tot?Math.round(mt.pairs/tot*100):100,ms=mt.all.filter(function(w){return mt.miss[w.id];}).sort(function(a,b){return mt.miss[b.id]-mt.miss[a.id];});
+    h+='<div class="panel mt-res"><div class="big">'+acc+'%</div><div class="mute">akurasi</div><div class="mt-stats"><div><b>'+mt.all.length+'</b><span>pasangan</span></div><div><b>'+mt.wrong+'</b><span>salah</span></div><div><b>'+mtFmt(mt.t1-mt.t0)+'</b><span>waktu</span></div></div>';
+    if(ms.length){h+='<div class="mute" style="text-align:left;font-size:12.5px">Yang masih sering salah:</div><ul class="mt-miss">';ms.slice(0,10).forEach(function(w){h+='<li><b>'+esc(w.jp)+'</b>'+(w.read!==w.jp?' <span class="mute">'+esc(w.read)+'</span>':'')+' — '+esc(w.mean)+' <span class="mute">×'+mt.miss[w.id]+'</span></li>';});h+='</ul>';}
+    else h+='<p style="font-weight:700;margin:6px 0 0">Sempurna, tanpa salah! 🎉</p>';
+    h+='<div class="mt-btns">'+(ms.length?'<button class="pri" data-a="mtretry">Ulangi yang salah ('+ms.length+')</button>':'')+'<button class="'+(ms.length?'sec':'pri')+'" data-a="mtagain">Main lagi (acak)</button><button class="sec" data-a="mtx">Selesai</button></div></div>';
+    return h+'</div>';
+  }
+  var nr=mt.rounds.length,done=Object.keys(mt.okL).length;
+  h+='<div class="mt-prog"><span>Ronde <b>'+(mt.r+1)+'</b> / '+nr+'</span><span>Benar <b>'+done+'</b> / '+mt.L.length+' · Salah <b>'+mt.wrong+'</b></span></div><div class="mt-bar"><i style="width:'+Math.round((mt.pairs/mt.all.length)*100)+'%"></i></div>';
+  h+='<div class="mt-grid"><div class="mt-col">';
+  mt.L.forEach(function(w,ix){
+    var c='mt-tile mt-l'+(mt.sl===ix?' sel':'')+(mt.okL[w.id]?' ok':'')+(mt.fl&&mt.fl.l===ix?' bad':'');
+    h+='<button class="'+c+'" data-a="mtl" data-i="'+ix+'"><b>'+esc(w.jp)+'</b>'+(w.read!==w.jp?'<small>'+esc(w.read)+'</small>':'')+'</button>';
+  });
+  h+='</div><div class="mt-col">';
+  mt.R.forEach(function(w,ix){
+    var c='mt-tile mt-r'+(mt.sr===ix?' sel':'')+(mt.okR[w.id]?' ok':'')+(mt.fl&&mt.fl.r===ix?' bad':'');
+    h+='<button class="'+c+'" data-a="mtr" data-i="'+ix+'"><span>'+esc(w.mean)+'</span></button>';
+  });
+  h+='</div></div><p class="cat-note">Ketuk satu kotoba di kiri, lalu artinya di kanan.</p></div>';
+  return h;
+}
+setInterval(function(){if((view==='fc'||view==='match')&&!document.hidden){var t=today();S.log[t]=(S.log[t]||0)+1;if(++fcT%10===0)save();}},1000);
 
 /* ===== Quiz Ketik Kanji =====
    Mode mandiri: soal dari JI (D.J), jawaban dicek dengan field read.
@@ -2592,7 +2892,7 @@ setInterval(function(){if(view==='kt'&&ktPage==='play'&&!document.hidden){var t=
 var kqT=0;setInterval(function(){if(view==='kq'&&kqPage==='play'&&!document.hidden){var t=today();S.log[t]=(S.log[t]||0)+1;if(++kqT%10===0)save();}},1000);
 
 function render(){
-  var h=view==='kq'?kqView():view==='kt'?ktView():view==='tk'?tkView():view==='setf'?fontView():view==='setd'?setdView():view==='set'?setView():view==='setn'?nameView():view==='seta'?aboutView():view==='fc'?fcView():view==='bun'?bunView():view==='vf'?vfView():view==='splash'?splash():view==='menu'?menu():view==='list'?listView():view==='day'?dayView():(sess&&sess.brk?breakView():sessView());
+  var h=view==='kq'?kqView():view==='kt'?ktView():view==='tk'?tkView():view==='setf'?fontView():view==='setd'?setdView():view==='set'?setView():view==='setn'?nameView():view==='seta'?aboutView():view==='fc'?fcView():view==='bun'?bunView():view==='vf'?vfView():view==='splash'?splash():view==='menu'?menu():view==='cats'?categoryView():view==='catdetail'?categoryDetailView():view==='match'?matchView():view==='list'?listView():view==='day'?dayView():(sess&&sess.brk?breakView():sessView());
   var nv=view==='menu'?'home':view==='list'?cty:'';
   if(nv)h+=navb(nv);
   var ks=smKeys(),sk=ks[0],kind='',ghost=null,rg=null,rdir=1,still=!!_sk&&sk===_sk&&view!=='menu'&&view!=='splash';
@@ -2601,6 +2901,7 @@ function render(){
     else if(ks[1]!==null&&ks[1]!==_ck)kind=(view==='fc'||view==='sess')?'card':'swap';
   }
   _tab=false;
+  if(fcQuiet){if(view==='fc')kind='';fcQuiet=false;} /* ketuk Bab/kelompok = ganti isi saja, tanpa fade kartu */
   if(swNoAnim&&(kind==='push'||kind==='pop'||kind==='swap'))kind='';
   if(kind==='push'||kind==='pop'){ghost=null;}
   else if(kind==='card'){
@@ -2646,14 +2947,14 @@ function smKeys(){
     if(view==='sess'&&sess&&!sess.brk)ck=sess.cur;
     else if(view==='kq'&&kqPage==='play'&&KQ&&KQ.run)ck='k'+(kqFb?kqFb.id:KQ.run.queue[0]);
     else if(view==='kt'&&ktPage==='play'&&KT&&KT.run)ck='t'+(ktFb?ktFb.id:KT.run.queue[0]);
-    else if(view==='fc')ck=fcI+'|'+fcDay+'|'+fcTy+'|'+fcList.length;
+    else if(view==='fc')ck=fcI+'|'+fcTy;
   }catch(e){}
   return [sk,ck];
 }
 /* kedalaman layar: lebih dalam = slide masuk dari kanan, lebih dangkal = kembali */
 function smDepth(k){
   if(k==='menu')return 0;
-  if(k==='day'||k==='fc'||k==='kqsetup'||k==='ktsetup'||k==='tkweak'||k==='setup'||k==='bund')return 2;
+  if(k==='catdetail'||k==='match'||k==='day'||k==='fc'||k==='kqsetup'||k==='ktsetup'||k==='tkweak'||k==='setup'||k==='bund')return 2;
   if(k==='kqweak')return 3;
   if(k.indexOf('sess')===0||k==='kqplay'||k==='kqres'||k==='ktplay'||k==='ktres')return 4;
   return 1;
@@ -2729,6 +3030,7 @@ function onClick(e){
   render();
 }
 document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='catSearch'){var cq=e.target.value.trim().toLocaleLowerCase(),crow=app.querySelectorAll('.cat-row'),cshown=0;crow.forEach(function(r){var ok=!cq||r.textContent.toLocaleLowerCase().indexOf(cq)!==-1;r.style.display=ok?'':'none';if(ok)cshown++;});app.querySelectorAll('.cat-group').forEach(function(g){var vis=g.querySelector('.cat-row:not([style*="display: none"])');g.style.display=vis?'':'none';});var ce=$('catEmpty');if(ce)ce.style.display=cshown?'none':'block';return;}
   if(e.target&&e.target.id==='edSearch'){edSearch=e.target.value;var q=edSearch.trim().toLocaleLowerCase(),list=document.getElementById('edList'),empty=document.getElementById('edEmpty');if(list){var rows=list.querySelectorAll('li'),shown=0;rows.forEach(function(li){var hay=(li.textContent+' '+Array.from(li.querySelectorAll('input')).map(function(x){return x.value;}).join(' ')).toLocaleLowerCase();var ok=!q||hay.indexOf(q)!==-1;li.style.display=ok?'':'none';if(ok)shown++;});if(empty)empty.style.display=shown?'none':'block';}return;}
   var t=e.target;if(!t||!t.hasAttribute('data-ed-id'))return;
   var id=t.getAttribute('data-ed-id'),field=t.getAttribute('data-ed-field');
