@@ -618,6 +618,7 @@ body.kq-viewport-active.kq-kb .kq-hint{display:none}
 .kq-stat-metric.ok b{color:#5be0c4}
 .kq-stat-metric.no b{color:#ff7aa2}
 .kq-stat-metric.skip b{color:#a9c4ff}
+.kq-stat-metric.total b{color:#a9c4ff}
 .kq-stat-break{margin-top:15px}
 .kq-stat-break-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#d8ccfb;font-size:10px}
 .kq-stat-bars{display:grid;gap:9px}
@@ -1684,6 +1685,8 @@ function nextCard(){
   s.cur=s.queue.splice(j,1)[0]||null;
   while(s.cur&&!BY[s.cur.id])s.cur=s.queue.shift()||null;
   if(!s.cur){finishChunk('end');return;}
+  /* Giliran rotasi dicatat saat kotoba benar-benar tampil, bukan saat sesi baru dimulai. */
+  if(s.from==='kotest'&&TK&&TK.rot&&TK.rot.pool.indexOf(s.cur.id)>=0&&TK.rot.seen.indexOf(s.cur.id)<0){TK.rot.seen.push(s.cur.id);tkSave();}
   var it=BY[s.cur.id];
   s.f=form(it);
   s.opts=mkOpts(it,s.f,s.cur.dir);
@@ -2635,8 +2638,9 @@ function kqNormK(s){s=String(s==null?'':s);try{s=s.normalize('NFKC');}catch(e){}
 var TKK='manabi-test-kotoba-v1',TK=null,tkSelected={},tkMsg='',tkPage='setup',tkLastSession=null,tkInitialized=false;
 function tkFix(d){
   d=d&&typeof d==='object'?d:{};
-  var o={v:1,st:{ok:0,no:0,sess:0,fin:0},words:{},last:[],w:true},k,x;
+  var o={v:1,st:{ok:0,no:0,sess:0,fin:0},words:{},last:[],w:true,rot:{pool:[],seen:[]}},k,x;
   if(d.w!=null)o.w=!!d.w;
+  if(d.rot&&typeof d.rot==='object')o.rot={pool:Array.isArray(d.rot.pool)?d.rot.pool.filter(function(id){return typeof id==='string'&&BY[id]&&BY[id].ty==='k';}):[],seen:Array.isArray(d.rot.seen)?d.rot.seen.filter(function(id){return typeof id==='string'&&BY[id]&&BY[id].ty==='k';}):[]};
   if(d.st)o.st={ok:+d.st.ok||0,no:+d.st.no||0,sess:+d.st.sess||0,fin:+d.st.fin||0};
   if(d.words&&typeof d.words==='object')for(k in d.words){
     if(BY[k]&&BY[k].ty==='k'){x=d.words[k]||{};o.words[k]={ok:+x.ok||0,no:+x.no||0,streak:+x.streak||0,weakErrors:(x.weakErrors==null?(x.weak?3:0):(+x.weakErrors||0)),weak:!!x.weak,attempts:+x.attempts||0,dirs:{}};if(x.dirs&&typeof x.dirs==='object')Object.keys(x.dirs).forEach(function(d){var z=x.dirs[d]||{};o.words[k].dirs[d]={ok:+z.ok||0,no:+z.no||0,streak:+z.streak||0,weakErrors:+z.weakErrors||0,weak:!!z.weak,attempts:+z.attempts||0};});if(o.words[k].weakErrors>=3)o.words[k].weak=true;if(o.words[k].streak>=3){o.words[k].weak=false;o.words[k].weakErrors=0;}}
@@ -2667,13 +2671,28 @@ function tkChoose(pool,n,weighted){
   return a.slice(0,n).map(function(x){return x.w;});
 }
 function tkStart(weakOnly){
-  var pool=[],days=weakOnly?[]:tkUnlocked(),seen={};
+  var pool=[],days=weakOnly?[]:tkUnlocked(),seen={},i;
   if(weakOnly)tkWeakIds().forEach(function(id){if(BY[id]&&!seen[id]){seen[id]=1;pool.push(BY[id]);}});
   else days.forEach(function(d){if(tkSelected[d])items('k',d).forEach(function(w){if(!seen[w.id]){seen[w.id]=1;pool.push(w);}});});
   if(!pool.length){tkMsg=weakOnly?'Belum ada kotoba lemah. Latih beberapa bab terlebih dahulu.':'Pilih minimal satu Bab yang sudah terbuka.';return false;}
-  var maxWords=Math.ceil(200/Math.max(1,REP));var n=Math.min(maxWords,pool.length);
-  var chosen=tkChoose(pool,n,!weakOnly&&TK.w);
-  if(!startSession(chosen,'acak',weakOnly?'Latih Kotoba Lemah':'Test Kotoba · '+(days.filter(function(d){return tkSelected[d];}).length===days.length?'Semua bab terpilih':'Bab pilihan'),'kotest','k',0))return false;
+  var maxWords=Math.ceil(200/Math.max(1,REP)),chosen=[],normal=[],weakExtra=[],ids=pool.map(function(w){return w.id;}),weakIds=tkWeakIds(),rot=TK.rot||{pool:[],seen:[]};
+  if(weakOnly){chosen=tkChoose(pool,Math.min(maxWords,pool.length),false);}
+  else{
+    /* Pertahankan riwayat untuk kata yang masih dipilih; kata baru masuk ke siklus yang sedang berjalan. */
+    var oldSeen={};(rot.seen||[]).forEach(function(id){oldSeen[id]=1;});
+    var nextPool=ids.slice(),nextSeen=(rot.seen||[]).filter(function(id){return ids.indexOf(id)>=0;});
+    /* Jika semua kata dalam pilihan sudah mendapat giliran, mulai siklus baru. */
+    if(nextPool.length&&nextPool.every(function(id){return nextSeen.indexOf(id)>=0;}))nextSeen=[];
+    var unseen=pool.filter(function(w){return nextSeen.indexOf(w.id)<0;});
+    if(!unseen.length){unseen=pool.slice();nextSeen=[];}
+    /* Kata lemah yang sudah mendapat giliran boleh menjadi pengulangan tambahan lebih awal. */
+    if(TK.w){var weakPool=pool.filter(function(w){return weakIds.indexOf(w.id)>=0&&nextSeen.indexOf(w.id)>=0;});weakExtra=tkChoose(weakPool,Math.min(Math.max(1,Math.floor(maxWords/10)),weakPool.length),false);}
+    var slots=Math.max(1,maxWords-weakExtra.length);
+    normal=tkChoose(unseen,Math.min(slots,unseen.length),TK.w);
+    chosen=normal.concat(weakExtra.filter(function(w){return normal.every(function(nw){return nw.id!==w.id;});}));
+    TK.rot={pool:nextPool,seen:nextSeen};
+  }
+  if(!startSession(chosen,weakOnly?'ha':'ha',weakOnly?'Latih Kotoba Lemah':'Test Kotoba · '+(days.filter(function(d){return tkSelected[d];}).length===days.length?'Semua bab terpilih':'Bab pilihan'),'kotest','k',0))return false;
   sess.from=weakOnly?'kotweak':'kotest';
   TK.st.sess++;tkLastSession={ok:0,no:0,words:chosen.length,weak:weakOnly?1:0};tkSave();
   return true;
@@ -2688,8 +2707,11 @@ function tkStatsH(){
   var chapterHtml='';for(var ch=1;ch<=ndays('k');ch++){var cWords=items('k',ch),cWeak=0,cSeen=0;cWords.forEach(function(w){var z=TK.words[w.id];if(z){cSeen++;if(z.weak||Object.keys(z.dirs||{}).some(function(k){return z.dirs[k].weak;}))cWeak++;}});if(cSeen)chapterHtml+='<div class="kq-stat-barrow"><span>Bab '+ch+'</span><div class="kq-stat-track"><div class="kq-stat-fill no" style="width:'+(cWords.length?cWeak/cWords.length*100:0)+'%"></div></div><b>'+cWeak+'</b></div>'; }
   var h='<section class="panel kq-stat"><div class="kq-stat-head"><div><div class="kq-stat-kicker">Performance / Kotoba</div><h2>Statistik Test Kotoba</h2></div><span class="kq-stat-live">● PERSONAL DATA</span></div>'+
     '<div class="kq-stat-main"><div class="kq-stat-ring" style="--kq-pct:'+acc+'%"><div class="kq-stat-ring-in"><b>'+acc+'%</b><small>akurasi</small></div></div><div class="kq-stat-summary"><small>Kotoba sudah dikuasai</small><strong>'+strong.length+' <span>/ '+total+' pernah dilatih</span></strong><p>'+(t||total?'Dikuasai setelah 3 jawaban benar berturut-turut.':'Belum ada data. Mulai Test Kotoba pertamamu untuk melihat progres di sini.')+'</p></div></div>'+
-    '<div class="kq-stat-grid"><div class="kq-stat-metric ok"><span>✓ BENAR</span><b>'+s.ok+'</b></div><div class="kq-stat-metric no"><span>✕ SALAH</span><b>'+s.no+'</b></div><div class="kq-stat-metric skip"><span>∑ JAWABAN</span><b>'+t+'</b></div></div>'+
-    '<div class="kq-stat-break"><div class="kq-stat-break-title"><span>PETA PENGUASAAN KOTOBA</span><span>'+total+' kotoba</span></div><div class="kq-stat-bars">'+
+    '<div class="kq-stat-grid"><div class="kq-stat-metric ok"><span>✓ BENAR</span><b>'+s.ok+'</b></div><div class="kq-stat-metric no"><span>✕ SALAH</span><b>'+s.no+'</b></div><div class="kq-stat-metric total"><span>∑ TOTAL DIJAWAB</span><b>'+t+'</b></div></div>'+
+    '<div class="kq-stat-break"><div class="kq-stat-break-title"><span>RINGKASAN JAWABAN</span><span>'+t+' respons</span></div><div class="kq-stat-bars">'+
+    '<div class="kq-stat-barrow"><span>Benar</span><div class="kq-stat-track"><div class="kq-stat-fill" style="width:'+(t?s.ok/t*100:0)+'%"></div></div><b>'+s.ok+'</b></div>'+
+    '<div class="kq-stat-barrow"><span>Salah</span><div class="kq-stat-track"><div class="kq-stat-fill no" style="width:'+(t?s.no/t*100:0)+'%"></div></div><b>'+s.no+'</b></div></div></div>'+
+    '<div class="kq-stat-break"><div class="kq-stat-break-title"><span>PETA PENGUASAAN KOTOBA</span><span>'+total+' kotoba</span></div><div class="kq-stat-bars">'
     '<div class="kq-stat-barrow"><span>Kuat</span><div class="kq-stat-track"><div class="kq-stat-fill" style="width:'+(strong.length/mx*100)+'%"></div></div><b>'+strong.length+'</b></div>'+
     '<div class="kq-stat-barrow"><span>Sedang</span><div class="kq-stat-track"><div class="kq-stat-fill skip" style="width:'+(mid/mx*100)+'%"></div></div><b>'+mid+'</b></div>'+
     '<div class="kq-stat-barrow"><span>Lemah</span><div class="kq-stat-track"><div class="kq-stat-fill no" style="width:'+(weak.length/mx*100)+'%"></div></div><b>'+weak.length+'</b></div></div></div>'+
@@ -2825,7 +2847,7 @@ function ktStart(){
   var pl=ktPool(),ids=KT.w?ktWeigh(pl):shuf(pl.slice()),n=Math.min(ktCnt||KTMAX,KTMAX),dir={};
   ids=ids.slice(0,n);
   if(!ids.length){ktMsg='Belum ada Bab kotoba yang selesai 100%. Selesaikan sebuah Bab di Hafalin kotoba dulu.';return false;}
-  ids.forEach(function(id){dir[id]=Math.random()<.5?'id':'ja';});
+  ids.forEach(function(id){dir[id]='id';}); /* arti → Hiragana, sesuai arah latihan yang ditetapkan */
   KT.run={sc:ktSc,ids:ids.slice(),queue:shuf(ids.slice()),dir:dir,ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
   KT.st.sess++;ktFb=null;ktMsg='';ktPage='play';kqKeyboardWanted=true;kqFocusPending=true;ktSave();return true;
 }
@@ -2852,8 +2874,17 @@ function ktNext(){ktFb=null;ktMsg='';kqFocusPending=kqKeyboardWanted;}
 function ktTitle(r){return 'Test Ketik Kotoba · '+(r.sc?'Bab '+r.sc:'Semua');}
 function ktAnsH(id){var w=BY[id];return '<b>'+esc(w.jp)+'</b>'+(w.read!==w.jp?' · '+esc(w.read):'')+'<br>'+esc(w.mean);}
 function ktStatsH(){
-  var s=KT.st,got=Object.keys(KT.got).length,t=s.ok+s.no,acc=t?Math.round(s.ok/t*100):0;
-  return '<div class="panel"><h2 style="margin-top:0">Statistik Test Ketik Kotoba</h2><div class="chips"><span class="chip">✓ Benar '+s.ok+'</span><span class="chip">✗ Salah '+s.no+'</span><span class="chip">⇢ Swipe '+s.skip+'</span><span class="chip">Akurasi '+acc+'%</span></div><p class="mute" style="margin:6px 0 0">'+got+' kotoba pernah dijawab benar · '+s.sess+' sesi dimulai · '+s.fin+' sesi selesai. Statistik ini terpisah dari kuis lain.</p></div>';
+  var s=KT.st,got=Object.keys(KT.got).length,t=s.ok+s.no,acc=t?Math.round(s.ok/t*100):0,
+    mx=Math.max(1,s.ok,s.no,s.skip),pool=ktPool().length,pct=pool?Math.min(100,Math.round(got/pool*100)):0;
+  return '<section class="panel kq-stat"><div class="kq-stat-head"><div><div class="kq-stat-kicker">Performance / Kotoba</div><h2>Statistik Test Ketik Kotoba</h2></div><span class="kq-stat-live">● PERSONAL DATA</span></div>'+
+    '<div class="kq-stat-main"><div class="kq-stat-ring" style="--kq-pct:'+pct+'%"><div class="kq-stat-ring-in"><b>'+pct+'%</b><small>mastery</small></div></div><div class="kq-stat-summary"><small>Kotoba pernah dijawab benar</small><strong>'+got+' <span>/ '+pool+'</span></strong><p>Progres penguasaan dari seluruh kotoba yang tersedia untuk Test Ketik Kotoba.</p></div></div>'+
+    '<div class="kq-stat-grid"><div class="kq-stat-metric ok"><span>✓ BENAR</span><b>'+s.ok+'</b></div><div class="kq-stat-metric no"><span>✕ SALAH</span><b>'+s.no+'</b></div><div class="kq-stat-metric skip"><span>↷ SWIPE</span><b>'+s.skip+'</b></div></div>'+
+    '<div class="kq-stat-break"><div class="kq-stat-break-title"><span>RINGKASAN JAWABAN</span><span>'+t+' respons</span></div><div class="kq-stat-bars">'+
+    '<div class="kq-stat-barrow"><span>Benar</span><div class="kq-stat-track"><div class="kq-stat-fill" style="width:'+(s.ok/mx*100)+'%"></div></div><b>'+s.ok+'</b></div>'+
+    '<div class="kq-stat-barrow"><span>Salah</span><div class="kq-stat-track"><div class="kq-stat-fill no" style="width:'+(s.no/mx*100)+'%"></div></div><b>'+s.no+'</b></div>'+
+    '<div class="kq-stat-barrow"><span>Swipe</span><div class="kq-stat-track"><div class="kq-stat-fill skip" style="width:'+(s.skip/mx*100)+'%"></div></div><b>'+s.skip+'</b></div></div></div>'+
+    '<div class="kq-stat-foot"><span>Akurasi jawaban <strong>'+acc+'%</strong></span><span><strong>'+s.sess+'</strong> sesi dimulai · <strong>'+s.fin+'</strong> selesai</span></div>'+
+    '<p class="tk-rule">Statistik Test Ketik Kotoba disimpan terpisah dari statistik latihan lainnya.</p></section>';
 }
 function ktSetup(){
   var r=KT.run,nd=ndays('k'),d,op={},no=0;
@@ -2861,7 +2892,7 @@ function ktSetup(){
   if(ktSc&&!op[ktSc])ktSc=0;
   var pool=ktPool().length,take=Math.min(ktCnt||KTMAX,KTMAX,pool);
   var h='<div class="v6-slide"><div class="page-top"><button class="back" data-a="ktb">← Kembali</button><span class="eyebrow">TYPING TEST</span><h1>Test Ketik Kotoba</h1></div>';
-  h+='<p class="mute">Soal diacak dua arah: lihat arti lalu ketik Hirakata, atau lihat bacaan Hirakata lalu ketik artinya. Benar: soal selesai. Salah atau digeser: soal kembali lagi sampai kamu menjawab benar.</p>';
+  h+='<p class="mute">Lihat arti kotoba, lalu ketik Hiragana-nya. Benar: soal selesai. Salah atau digeser: soal kembali lagi sampai kamu menjawab benar.</p>';
   if(ktMsg){h+='<div class="v6-toast">'+esc(ktMsg)+'</div>';ktMsg='';}
   if(r&&!r.fin){
     var dn=r.ids.length-r.queue.length;
