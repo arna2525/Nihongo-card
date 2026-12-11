@@ -775,6 +775,26 @@ html.sb-on::before{opacity:1}
 .bpc-ro{margin-top:6px !important;font-size:13.5px;line-height:1.5;font-style:italic;color:#cbbff2}
 .bpc-id{margin-top:6px !important;font-size:15px;line-height:1.5;font-weight:600;color:#ffd6ea}
 .fc3.fc-bp .flash-hint{margin-top:12px;text-align:center}
+
+/* Flashcard: bintang, tombol ikon */
+.fc3-box{position:relative}
+.fc-star{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;margin:0;background:rgba(14,8,50,.55);border:1px solid rgba(190,170,255,.45);color:#cfc4fa;z-index:4;-webkit-tap-highlight-color:transparent}
+.fc-star svg path{fill:none}
+.fc-star.on{color:#ffd24a;border-color:#ffd24a;background:rgba(255,210,74,.16);box-shadow:0 0 14px rgba(255,210,74,.35)}
+.fc-star.on svg path{fill:currentColor}
+.fc-tools{display:flex;gap:8px;align-items:center}
+.fc-ico{position:relative;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;padding:0;margin:0;background:rgba(104,82,214,.38);border:1px solid rgba(160,140,255,.45);color:#fff;flex:none}
+.fc-ico.on{background:linear-gradient(135deg,#d3b8ff,#8d6cf5);color:#1c1250;border-color:#e4d5ff}
+.fc-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ffd24a;color:#2a1a00;font-size:11px;font-weight:800;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.fc-msg{margin:-2px 2px 8px;min-height:0;max-height:0;overflow:hidden;opacity:0;font-size:12.5px;color:#ffe08a;transition:opacity .2s,max-height .2s}
+.fc-msg.show{opacity:1;max-height:40px;margin-bottom:10px}
+.fc3.fc-bp .fcard.fc3-b{padding-bottom:68px}
+
+.fc-bstar svg{width:24px;height:24px}
+.fc-bstar svg path{fill:none}
+.fc-bstar.on{background:linear-gradient(135deg,#ffe58a,#ffb82e);color:#3a2400;border-color:#ffe58a;box-shadow:0 0 16px rgba(255,200,60,.35)}
+.fc-bstar.on svg path{fill:currentColor}
+.fc-bstar.on .fc-badge{background:#2a1a00;color:#ffd24a}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#7a5cf0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b2dcff"/><stop offset="1" stop-color="#4d7df0"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4e8"/><stop offset="1" stop-color="#e070c0"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a62e0"/><stop offset="1" stop-color="#2e2080"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff0e0"/><stop offset="1" stop-color="#1fa9a0"/></linearGradient></defs></svg>
 <div id="v6w" class="v6w" aria-hidden="true"></div>
@@ -1001,7 +1021,7 @@ function bakPush(why){
   try{
     var a=bakRead(),t=today();
     if(why==='auto'&&(a.some(function(x){return x.d===t&&x.why==='auto';})||!(Object.keys(S.p).length||Object.keys(S.log).length)))return;
-    var list=[{d:t,at:new Date().toISOString(),why:why,main:S,kq:KQ,kt:KT,tk:TK,eng:ENG,ov:OV}].concat(a).slice(0,4);
+    var list=[{d:t,at:new Date().toISOString(),why:why,main:S,kq:KQ,kt:KT,tk:TK,eng:ENG,ov:OV,star:STAR}].concat(a).slice(0,4);
     while(list.length){try{localStorage.setItem(BAK,JSON.stringify(list));return;}catch(e){list.pop();}}
   }catch(e){}
 }
@@ -1215,7 +1235,7 @@ function aboutView(){
 var dMsg='',dErr=false,dPend=null,KQK2='jft-a2-kq-v1';
 function dExport(){
   try{
-    var o={app:'manabi',fmt:1,at:new Date().toISOString(),main:S,kq:KQ,kt:KT,tk:TK,eng:ENG,ov:OV};
+    var o={app:'manabi',fmt:1,at:new Date().toISOString(),main:S,kq:KQ,kt:KT,tk:TK,eng:ENG,ov:OV,star:STAR};
     var b=new Blob([JSON.stringify(o)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
     a.href=u;a.download='manabi-progres-'+today()+'.json';document.body.appendChild(a);a.click();
     setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},400);
@@ -1229,7 +1249,7 @@ function bakBtn(){
 function dExportBak(){
   try{
     var a=bakRead();if(!a.length){dMsg='Belum ada cadangan otomatis.';dErr=true;return;}
-    var x=a[0],o={app:'manabi',fmt:1,at:x.at,main:x.main,kq:x.kq,kt:x.kt,tk:x.tk,eng:x.eng,ov:x.ov};
+    var x=a[0],o={app:'manabi',fmt:1,at:x.at,main:x.main,kq:x.kq,kt:x.kt,tk:x.tk,eng:x.eng,ov:x.ov,star:x.star};
     var b=new Blob([JSON.stringify(o)],{type:'application/json'}),u=URL.createObjectURL(b),el=document.createElement('a');
     el.href=u;el.download='manabi-cadangan-'+x.d+'.json';document.body.appendChild(el);el.click();
     setTimeout(function(){document.body.removeChild(el);URL.revokeObjectURL(u);},400);
@@ -1240,11 +1260,12 @@ function dParse(txt){
   var o=JSON.parse(txt),m=o&&o.main?o.main:o;
   if(!m||typeof m!=='object'||Array.isArray(m)||!m.log||typeof m.log!=='object')throw new Error('Isi file bukan cadangan progres Manabi.');
   if(m.dv!==DV)throw new Error('Versi data file ini berbeda dari aplikasi, jadi tidak bisa diimpor.');
-  return {main:m,kq:(o&&o.main&&o.kq&&typeof o.kq==='object')?o.kq:null,kt:(o&&o.main&&o.kt&&typeof o.kt==='object')?o.kt:null,tk:(o&&o.main&&o.tk&&typeof o.tk==='object')?o.tk:null,eng:(o&&o.main&&o.eng&&typeof o.eng==='object')?o.eng:null,ov:(o&&o.main&&o.ov&&typeof o.ov==='object')?o.ov:null};
+  return {main:m,kq:(o&&o.main&&o.kq&&typeof o.kq==='object')?o.kq:null,kt:(o&&o.main&&o.kt&&typeof o.kt==='object')?o.kt:null,tk:(o&&o.main&&o.tk&&typeof o.tk==='object')?o.tk:null,eng:(o&&o.main&&o.eng&&typeof o.eng==='object')?o.eng:null,ov:(o&&o.main&&o.ov&&typeof o.ov==='object')?o.ov:null,star:(o&&o.main&&o.star&&typeof o.star==='object')?o.star:null};
 }
 function dApply(){
   bakPush('pra-impor');
   if(dPend.ov){OV=ovFix(dPend.ov);svPut(OVK,OV);ovBuild();kqBuild();} /* kata tambahan/edit ikut dipulihkan sebelum progres dibersihkan */
+  if(dPend.star){STAR=starFix(dPend.star);starSave();}
   var nm0=S.nm;S=hydrate(dPend.main);if(!S.nm)S.nm=nm0;S.lq=qi;save();
   KQ=kqFix(dPend.kq||{});kqFb=null;kqPage='setup';kqLock=false;kqSave();
   KT=ktFix(dPend.kt||{});ktFb=null;ktPage='setup';ktSave();
@@ -1638,9 +1659,9 @@ function build(ids,mode,weakOnly){
 function startSession(its,mode,title,from,ty,dayNo){
   var pool=its.filter(function(w){var v=validDirs(w);return mode==='acak'||mode==='tes'?v.length>0:v.indexOf(mode)>=0;});
   if(!pool.length){flash='Tidak ada item di sini yang cocok untuk cara itu. Coba Hiragana → Arti atau Acak.';return false;}
-  var q,rem={},rp=(from==='test'||from==='rev')?1:REP;
+  var q,rem={},rp=(from==='test'||from==='rev'||from==='star')?1:REP;
   pool.forEach(function(w){rem[w.id]=rp;});
-  if(from==='test'||from==='rev')q=shuf(pool.map(function(w){var v=validDirs(w);return{id:w.id,dir:v[Math.floor(Math.random()*v.length)]};}));
+  if(from==='test'||from==='rev'||from==='star')q=shuf(pool.map(function(w){var v=validDirs(w);return{id:w.id,dir:v[Math.floor(Math.random()*v.length)]};}));
   else q=build(pool.map(function(w){return w.id;}),mode,from==='kotweak');
   sess={queue:q,mode:mode,title:title,from:from,ty:ty,day:dayNo||0,doneDay:0,ok:0,no:0,total:q.length,done:0,rem:rem,bad:{},chunk:[],n:0,brk:null,cur:null,f:null,pick:null,opts:[],used:{},t0:0,tp:0,lastExp:0,skipped:its.length-pool.length,ans:0};
   view='sess';det='';dstack=[];flash='';
@@ -1700,9 +1721,9 @@ function answer(i){
   var cur=s.cur,w=BY[cur.id],good=!!s.opts[i].c,sec=(Date.now()-s.t0)/1000;
   s.pick=i;s.ans++;s.chunk.push({id:w.id,ok:good,t:sec,jp:s.f.jp,read:s.f.read,mean:s.f.mean,hl:s.f.hl,r:cur.r?1:0,d:cur.dir});
   S.tsum=(S.tsum||0)+Math.min(sec,20);S.tcnt=(S.tcnt||0)+1;
-  engRec(w.id,s.from==='day'?'d':s.from==='test'?'t':'r',good,sec);
+  engRec(w.id,s.from==='day'?'d':(s.from==='test'||s.from==='star')?'t':'r',good,sec);
   if(s.from==='kotest'||s.from==='kotweak')tkRecord(w.id,good,true,cur.dir);
-  else if((s.from==='day'&&s.ty==='k')||(s.from==='test'&&w.ty==='k')||(s.from==='rev'&&w.ty==='k'))tkRecord(w.id,good,false,cur.dir);
+  else if((s.from==='day'&&s.ty==='k')||((s.from==='test'||s.from==='star')&&w.ty==='k')||(s.from==='rev'&&w.ty==='k'))tkRecord(w.id,good,false,cur.dir);
   if(w.ty==='j')kqWeakRecord(w.id,good,cur.dir);
   if(s.from==='day'){
     var q=stat(w.id,cur.dir);q[2]++;if(good){q[1]++;q[0]++;}else q[0]=0;setStat(w.id,cur.dir,q);
@@ -1833,7 +1854,7 @@ function bMk(n){var dir=Math.random()<.5?0:1,b=BUN[n],cor=b[dir?0:2],ds=[],seen=
   shuf(BUN.map(function(_,k){return k;})).forEach(function(k){var t=BUN[k][dir?0:2];if(k!==n&&BUN[k][2]!==b[2]&&!seen[t]&&ds.length<3){seen[t]=1;ds.push(t);}});
   var o=shuf([cor].concat(ds));
   return{big:dir?esc(b[2]):esc(b[0]),hint:dir?'Pilih pola yang cocok':'Pilih arti pola ini',opts:o.map(esc),ai:o.indexOf(cor),note:'<b>'+esc(b[0])+'</b><br>'+esc(b[1])+'<br><span class="mute">'+esc(b[2])+'</span>'};}
-function bStart(){return{i:0,ok:0,pick:null,items:shuf(BUN.map(function(_,n){return n;})).slice(0,10).map(bMk)};}
+function bStart(list){return{i:0,ok:0,pick:null,items:shuf((list||BUN.map(function(_,n){return n;})).slice()).slice(0,10).map(bMk)};}
 function vMk(v,k){var c=vform(v,k),pool=[],E=k==='te'?['って','んで','いて','いで','して']:['った','んだ','いた','いだ','した'];
   var oth=[];FORMS.forEach(function(f){if(f[0]!==k){var x=vform(v,f[0]);if(x.r!==c.r&&oth.every(function(p){return p.r!==x.r;}))oth.push(x);}});
   if((k==='te'||k==='ta')&&v.g===1){var ce=c.r.slice(v.r.length-1);shuf(E.filter(function(e){return e!==ce;})).slice(0,2).forEach(function(e){pool.push({w:v.w.slice(0,-1)+e,r:v.r.slice(0,-1)+e});});}
@@ -1950,6 +1971,25 @@ function xClick(a,t){
   if(a==='fcd'){fcQuiet=true;var dv=+v;if(!dv)fcSel=[];else{if(fcTy!=='b'&&!isDone(fcTy,dv))return 1;var ix=fcSel.indexOf(dv);if(ix>=0)fcSel.splice(ix,1);else fcSel.push(dv);}fcBuild();return 1;}
   if(a==='fcg'){fcQuiet=true;var gv=+v;if(!gv)catSel={};else{if(catSel[gv-1])delete catSel[gv-1];else catSel[gv-1]=1;}fcBuild();return 1;}
   if(a==='fcr'){fcQuiet=true;fcRand=!fcRand;fcBuild();return 1;}
+  if(a==='fcs'){
+    var cw=fcList[fcI];if(!cw)return 2;
+    if(STAR[cw.id])delete STAR[cw.id];else STAR[cw.id]=1;
+    starSave();
+    if(fcOnly&&!STAR[cw.id]){ /* dilepas di mode bintang = sudah hafal: kartu keluar dari putaran */
+      fcList.splice(fcI,1);fcBack=false;
+      if(!fcList.length){fcOnly=false;fcBuild();fcNote='Semua bintang sudah dilepas 🎉 Kembali ke semua kartu.';}
+      else if(fcI>=fcList.length)fcI=0;
+      fcQuiet=true;return 1;
+    }
+    starSync();return 2;
+  }
+  if(a==='fcb'){
+    fcQuiet=true;
+    if(fcOnly){fcOnly=false;fcBuild();return 1;}
+    if(!fcStarN()){fcMsg('Belum ada kartu berbintang. Ketuk ☆ di kartu untuk menandai.');fcQuiet=false;return 2;}
+    fcOnly=true;fcBuild();return 1;
+  }
+  if(a==='fct')return fcTest();
   if(a==='cats'){view='cats';window.scrollTo(0,0);return 1;}
   if(a==='catopen'){catSelected=+(t.getAttribute('data-cat')||0);catSel={};view='catdetail';window.scrollTo(0,0);return 1;}
   if(a==='catback'){view='cats';window.scrollTo(0,0);return 1;}
@@ -1961,7 +2001,7 @@ function xClick(a,t){
     if(!gsel.length)return 2;
     var ws=catWordsOf(gsel);
     if(t.hasAttribute('data-g')){catSel={};catSel[gsel[0]]=1;}
-    if(a==='catfc'){fcTy='c';fcSel=[];fcBuild();view='fc';window.scrollTo(0,0);return 1;}
+    if(a==='catfc'){fcTy='c';fcSel=[];fcRand=false;fcOnly=false;fcNote='';fcBuild();view='fc';window.scrollTo(0,0);return 1;}
     if(ws.length<2)return 2;
     matchStart(ws,catName()+' · '+(gsel.length===1?'Kelompok '+(gsel[0]+1):gsel.length+' kelompok')+' · '+ws.length+' kotoba');view='match';window.scrollTo(0,0);return 1;
   }
@@ -1984,7 +2024,32 @@ function romaji(t){t=t.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCo
     else if(k>=0){r=RR[k];if(o.length&&o[o.length-1]==='*')o[o.length-1]=r.charAt(0)==='c'?'t':r.charAt(0);o.push(r);}
     else o.push(c==='／'?' / ':c);}
   return o.join('').replace(/\*/g,'');}
-var fcTy='j',fcSel=[],fcList=[],fcI=0,fcBack=false,fcRand=false,fcT=0,fcQuiet=false;
+var fcTy='j',fcSel=[],fcList=[],fcI=0,fcBack=false,fcRand=false,fcT=0,fcQuiet=false,fcOnly=false,fcNote='';
+/* ===== Bintang: tandai kartu yang kurang hafal (flashcard Kotoba, Kanji, Hyougen, Bunpou) ===== */
+var STARK='manabi-star-v1',STAR={};
+function starFix(o){var r={};if(o&&typeof o==='object')Object.keys(o).forEach(function(k){if(o[k]&&(/^[kjh]x?\d+$/.test(k)||/^b\d+$/.test(k)))r[k]=1;});return r;}
+try{STAR=starFix(JSON.parse(localStorage.getItem(STARK)));}catch(x){}
+function starSave(){svPut(STARK,STAR);}
+function starPool(ty){ty=ty==='c'?'k':ty;return ty==='k'?KI:ty==='j'?JI:ty==='h'?HI:ty==='b'?BCARDS:[];}
+function starList(ty){return starPool(ty).filter(function(w){return STAR[w.id];});}
+function starSync(){
+  var b=app.querySelector('.fc-star'),cw=fcList[fcI],on=!!(cw&&STAR[cw.id]),bd=app.querySelector('.fc-badge'),n=fcStarN();
+  if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Hapus bintang':'Tandai kurang hafal');}
+  if(bd){bd.textContent=n;bd.style.display=n?'':'none';}
+}
+var fcMsgT=0;
+function fcMsg(t){var m=$('fcMsg');if(!m)return;m.textContent=t;m.classList.add('show');clearTimeout(fcMsgT);fcMsgT=setTimeout(function(){var m2=$('fcMsg');if(m2)m2.classList.remove('show');},2600);}
+function fcTest(){
+  var ty=fcTy==='c'?'k':fcTy,ls=starList(ty);
+  if(!ls.length){fcMsg('Belum ada kartu berbintang. Ketuk ☆ di kartu untuk menandai.');return 2;}
+  if(ty==='b'){bMode='quiz';bQ=bStart(ls.map(function(c){return c.n;}));bD=-1;bAnim='mode';view='bun';window.scrollTo(0,0);return 1;}
+  if(!startSession(ls,'acak','Test bintang','star',ty,0))return 1;
+  window.scrollTo(0,0);return 1;
+}
+var SVG_STAR='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.8l2.78 5.83 6.42.84-4.7 4.45 1.2 6.36L12 17.13 6.3 20.28l1.2-6.36-4.7-4.45 6.42-.84z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+var SVG_SHUF='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>';
+var SVG_TEST='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>';
+
 /* fcTy: 'k' kotoba, 'j' kanji, 'h' hyougen, 'c' kategori kotoba. fcSel = Bab/Day yang dipilih (kosong = semua yang sudah selesai) */
 function fcSrc(){
   var src=[],d;
@@ -1995,8 +2060,9 @@ function fcSrc(){
   else{for(d=1;d<=nd;d++)if(isDone(fcTy,d))src=src.concat(items(fcTy,d));} /* Semua = hanya Bab/Day yang sudah terbuka */
   return src;
 }
-function fcBuild(){var src=fcSrc();fcList=fcRand?shuf(src.slice()):src;fcI=0;fcBack=false;}
-function fcStart(ty,day){fcTy=ty;fcSel=(day&&ty!=='c'&&isDone(ty,day))?[day]:[];fcBuild();}
+function fcStarN(){return fcSrc().filter(function(w){return STAR[w.id];}).length;}
+function fcBuild(){var src=fcSrc();if(fcOnly)src=src.filter(function(w){return STAR[w.id];});fcList=fcRand?shuf(src.slice()):src;fcI=0;fcBack=false;}
+function fcStart(ty,day){fcTy=ty;fcRand=false;fcOnly=false;fcNote='';fcSel=(day&&ty!=='c'&&isDone(ty,day))?[day]:[];fcBuild();}
 function fcFront(it){
   if(fcTy==='b'){var Lb=it.jp.length;return '<div style="font-size:'+(Lb>11?27:Lb>8?33:Lb>6?39:48)+'px;font-weight:800;line-height:1.3">'+esc(it.jp)+'</div><div class="bpc-frm">'+esc(BUN[it.n][1])+'</div>';}
   var L0=it.jp.length;return '<div style="font-size:'+(fcTy==='h'?(L0>14?28:L0>8?34:L0>5?42:60):(L0>5?38:60))+'px;font-weight:700;line-height:1.3">'+esc(it.jp)+'</div>';}
@@ -2016,6 +2082,7 @@ function fcBackH(it){
       +'<div class="mute" style="margin-top:'+(rd?'6':'18')+'px;font-size:19px;letter-spacing:.5px">'+esc(ro)+'</div>';}
   return '<div class="mute" style="font-size:13px">Arti</div><div style="font-size:32px;font-weight:700;color:var(--gold);line-height:1.3">'+esc(it.mean)+'</div><div class="mute" style="font-size:13px;margin-top:16px">Cara baca</div><div style="font-size:30px;font-weight:700">'+esc(it.read)+'</div><div class="mute" style="font-size:16px">'+esc(ro)+'</div>';}
 function fcView(){
+  var _n=fcNote;fcNote='';
   var c=fcTy==='c',bp=fcTy==='b',k=fcTy==='k'||c,nd=(c||bp)?0:ndays(fcTy),op={},no=0,d,h,U=k?'Bab':'Day',hf=k?'kotoba':fcTy==='h'?'hyougen':'kanji';
   if(!c&&!bp){
     for(d=1;d<=nd;d++){op[d]=isDone(fcTy,d);if(op[d])no++;}
@@ -2025,11 +2092,13 @@ function fcView(){
   var n=fcList.length,it=fcList[fcI];
   h='<div class="fc-wrap"><button class="back" data-a="fcx">← Kembali</button><section class="fc-head"><div class="study-kicker">ACTIVE RECALL · 暗記</div><h1>'+(c?'Flashcard · '+esc(catName()):bp?'Flashcard Bunpou':'Flashcard '+(k?'Kotoba':fcTy==='h'?'Hyougen':'Kanji'))+'</h1></section>';
   if(n&&it){
-    h+='<div class="fc-bar"><div class="fc-count"><b>'+String(fcI+1).padStart(2,'0')+'</b><span>/ '+n+' kartu</span></div><button class="vc fc-rand'+(fcRand?' on':'')+'" data-a="fcr">↝ Acak</button></div>';
-    h+='<div class="fc3'+(fcBack?' flipped':'')+(bp?' fc-bp':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(k?'arti':bp?'arti & contoh':fcTy==='h'?'arti & kegunaan':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div>';
+    var ns=fcStarN();
+    if(_n)setTimeout(function(){var m=$('fcMsg');if(m&&m.textContent===_n)m.classList.remove('show');},2600);
+    h+='<div class="fc-bar"><div class="fc-count"><b>'+String(fcI+1).padStart(2,'0')+'</b><span>/ '+n+' kartu'+(fcOnly?' ★':'')+'</span></div><div class="fc-tools"><button class="fc-ico fc-bstar'+(fcOnly?' on':'')+'" data-a="fcb" aria-label="Putar ulang kartu berbintang" aria-pressed="'+(fcOnly?'true':'false')+'">'+SVG_STAR+'<i class="fc-badge"'+(ns?'':' style="display:none"')+'>'+ns+'</i></button><button class="fc-ico fc-shuf'+(fcRand?' on':'')+'" data-a="fcr" aria-label="Acak urutan" aria-pressed="'+(fcRand?'true':'false')+'">'+SVG_SHUF+'</button></div></div><p class="fc-msg'+(_n?' show':'')+'" id="fcMsg" role="status">'+esc(_n)+'</p>';
+    h+='<div class="fc3-box"><div class="fc3'+(fcBack?' flipped':'')+(bp?' fc-bp':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(k?'arti':bp?'arti & contoh':fcTy==='h'?'arti & kegunaan':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div><button class="fc-star'+(STAR[it.id]?' on':'')+'" data-a="fcs" aria-pressed="'+(STAR[it.id]?'true':'false')+'" aria-label="'+(STAR[it.id]?'Hapus bintang':'Tandai kurang hafal')+'">'+SVG_STAR+'</button></div>';
     h+='<div class="fc-nav"><button class="sec" data-a="fcp">‹ Sebelumnya</button><button class="pri" data-a="fcn">Berikutnya ›</button></div>';
   }else{
-    h+='<div class="panel fc-empty">'+(c||bp?'Belum ada kartu.':'Selesaikan sebuah '+U+' di Hafalin '+hf+' dulu')+'</div>';
+    h+='<div class="panel fc-empty">'+(fcOnly?'Belum ada kartu berbintang di pilihan ini. Ketuk tombol ★ untuk kembali ke semua kartu.':c||bp?'Belum ada kartu.':'Selesaikan sebuah '+U+' di Hafalin '+hf+' dulu')+'</div>';
   }
   if(bp){
     var nb=Math.ceil(BCARDS.length/10),gb;
@@ -3020,7 +3089,7 @@ function onClick(e){
   else if(a==='p'){answer(+t.getAttribute('data-i'));return;}
   else if(a==='nx'){if(sess&&sess.pick!==null&&!sess.brk)advance();}
   else if(a==='go'){if(sess&&sess.brk==='rest'){sess.chunk=[];sess.doneDay=0;nextCard();}}
-  else if(a==='x'){save();view=sess&&(sess.from==='kotest'||sess.from==='kotweak')?'tk':sess&&sess.from==='test'?'test':sess&&sess.from==='rev'?'menu':'day';sess=null;det='';dstack=[];document.body.style.overflow='';window.scrollTo(0,0);}
+  else if(a==='x'){save();view=sess&&(sess.from==='kotest'||sess.from==='kotweak')?'tk':sess&&sess.from==='star'?'fc':sess&&sess.from==='rev'?'menu':'day';sess=null;det='';dstack=[];document.body.style.overflow='';window.scrollTo(0,0);}
   else if(a==='inf'){openInfo(t.getAttribute('data-id'));}
   else if(a==='ib'){det=dstack.pop()||'';if(!det)closeInfo();}
   else if(a==='cl'){closeInfo();}
