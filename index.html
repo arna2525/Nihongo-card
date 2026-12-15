@@ -926,6 +926,7 @@ var DIRS_J={kh:['jp','read','Kanji → Hiragana'],hk:['read','jp','Hiragana → 
 var TY={k:{name:'Kotoba',per:30},j:{name:'Kanji',per:10},h:{name:'Hyougen',per:0}};
 /* Hyougen (ungkapan): arah soal sendiri. Kunci sama dengan DIRS supaya statistik/progres memakai mesin yang sama. */
 var DIRS_H={hya:['read','mean','Hirakata → Arti'],hyb:['mean','read','Arti → Hirakata']};
+var DIRS_KK={kh:['jp','read','Kanji → Hiragana']}; /* hanya dipakai Test Kotoba berkanji, tidak masuk menu Day/statistik */
 function dirs(ty){return ty==='h'?DIRS_H:ty==='j'?DIRS_J:DIRS;}
 function modeKeys(ty){return Object.keys(dirs(ty));}
 function hyoT(d){var t=HYO.T[d-1]||['',''];return t[0]+(t[1]?' · '+t[1]:'');}
@@ -1105,7 +1106,7 @@ function baseDays(ty){return ty==='k'?50:ty==='h'?HYO.T.length:Math.ceil(D.J.len
 function ndays(ty){return baseDays(ty)+(ty==='k'?OV.xd.k:ty==='j'?OV.xd.j:0);}
 function dl(ty,d){return (ty==='k'?'BAB ':'DAY ')+d;}
 function items(ty,d){if(ty==='k')return KB[d]||[];if(ty==='h')return HI.filter(function(x){return x.th===d;});var n=TY[ty].per,a=(d-1)*n,b=d*n;return JI.filter(function(x){return x.cu?x.th===d:(x.pos>=a&&x.pos<b);});}
-function stat(id,k){var a=S.p[id];if(!a)return[0,0,0];var i=KS.indexOf(k)*3;return[a[i],a[i+1],a[i+2]];}
+function stat(id,k){var a=S.p[id];if(!a)return[0,0,0];var i=KS.indexOf(k)*3;return[a[i]|0,a[i+1]|0,a[i+2]|0];}
 function setStat(id,k,q){var a=S.p[id]||(S.p[id]=[0,0,0,0,0,0,0,0,0,0,0,0]),i=KS.indexOf(k)*3;a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2];}
 function mastered(q){return q[0]>=1&&q[1]>=2;}
 function elig(it,k){
@@ -1368,7 +1369,7 @@ function listView(){
   var ty=cty,nd=ndays(ty),h='<div class="page-top"><button class="back" data-a="bm">← Menu</button><span class="eyebrow">LEARNING LIBRARY</span><h1>Hafalin '+TY[ty].name.toLowerCase()+'</h1></div>';
   var f=0;for(var q=1;q<=nd&&!f;q++){if(!isDone(ty,q))f=q;}
   h+='<div class="library-actions">';
-  if(f)h+='<button class="pri" data-a="d" data-d="'+f+'">Lanjut ke '+dl(ty,f)+'　↗</button>';
+  if(f&&ty!=='h')h+='<button class="pri" data-a="d" data-d="'+f+'">Lanjut ke '+dl(ty,f)+'　↗</button>';
   h+='<button class="sec" data-a="fc" data-t="'+ty+'">🃏 Flashcard '+(ty==='k'?'kotoba · '+KI.length:ty==='h'?'ungkapan · '+HI.length:'kanji · '+JI.length)+'</button>'+(ty==='j'?'<button class="sec" data-a="kq" style="grid-column:1/-1">⌨ Quiz Ketik Kanji · ketik bacaan Hiragana</button>':'')+(ty==='k'?'<button class="sec" data-a="tk" style="grid-column:1/-1">🧠 Test Kotoba · Acak semua cara</button><button class="sec" data-a="kt" style="grid-column:1/-1">⌨ Test Ketik Kotoba · arti ⇄ Jepang</button>':'')+'</div>';
   if(adMsg){h+='<p class="ed-err" style="margin:0 0 10px">'+esc(adMsg)+'</p>';adMsg='';}
   h+='<div class="chapter-grid">';
@@ -1378,7 +1379,7 @@ function listView(){
     modeKeys(ty).forEach(function(k){sm+=st[k].m;sn+=st[k].n;});
     var pc=sn?Math.floor(sm/sn*100):0,dn=isDone(ty,d);
     sub=ty==='h'?w.slice(0,3).map(function(x){return x.jp;}).join(' ')+' …':(ty==='k'?(d>50?'Tambahan · ':'Minna no Nihongo · '):(d<=baseDays('j')&&!w.some(function(x){return x.cu;})?'No. '+((d-1)*TY[ty].per+1)+'–'+((d-1)*TY[ty].per+w.length)+' · ':w.length?'':'Kosong · '))+(w.length?w.slice(0,4).map(function(x){return x.jp;}).join(' ')+' …':'ketuk untuk menambah');
-    h+='<button class="chapter-tile'+(ty==='j'?' kanji-tile':ty==='h'?' hy-tile':'')+'" data-a="d" data-d="'+d+'"><span class="chapter-number">'+('0'+d).slice(-2)+'</span><span class="chapter-main"><b>'+(dn?'✓ ':'')+dl(ty,d)+(ty==='h'&&HYO.T[d-1][1]?' · bagian '+HYO.T[d-1][1]:'')+'</b><em>'+esc(sub)+'</em><small>'+w.length+' '+(ty==='k'?'kotoba':ty==='h'?'ungkapan':'kanji')+' · '+(dn?'selesai':pc+'% dikuasai')+'</small><span class="chapter-progress"><i style="width:'+(dn?100:pc)+'%"></i></span></span><span class="chapter-arrow">↗</span></button>';
+    h+='<button class="chapter-tile'+(ty==='j'?' kanji-tile':ty==='h'?' hy-tile':'')+'" data-a="d" data-d="'+d+'"><span class="chapter-number">'+('0'+d).slice(-2)+'</span><span class="chapter-main"><b>'+(dn&&ty!=='h'?'✓ ':'')+dl(ty,d)+(ty==='h'&&HYO.T[d-1][1]?' · bagian '+HYO.T[d-1][1]:'')+'</b><em>'+esc(sub)+'</em><small>'+w.length+' '+(ty==='k'?'kotoba':ty==='h'?'ungkapan':'kanji')+' · '+(ty==='h'?'flashcard':(dn?'selesai':pc+'% dikuasai'))+'</small>'+(ty==='h'?'':'<span class="chapter-progress"><i style="width:'+(dn?100:pc)+'%"></i></span>')+'</span><span class="chapter-arrow">↗</span></button>';
   }
   if(ty==='k'||ty==='j')h+='<button class="sec ad-newday" data-a="adday">＋ Tambah '+(ty==='k'?'Bab':'Day')+' '+(nd+1)+'</button>';
   h+='</div>';
@@ -1608,21 +1609,25 @@ function dayView(){
   var h='<button class="back" data-a="bl">← Kembali</button><h1>'+dl(ty,day)+' · '+(ty==='h'?hyoT(day):TY[ty].name)+'</h1>';
   if(flash)h+='<p class="mute">'+esc(flash)+'</p>';
   var sv=S.sv[ty+day];
-  if(sv){h+='<div class="panel" style="border-left:6px solid #6C63FF"><b>▶ Sesi belum selesai</b><p class="mute" style="margin:4px 0 10px">'+(DR[sv.mode]?DR[sv.mode][2]:'Acak')+' · '+Math.min(100,Math.round(sv.done/sv.total*100))+'% · sisa '+sv.queue.length+' soal</p><button class="pri" data-a="rs">Lanjutkan sesi</button><button class="link" data-a="rd">Buang sesi ini</button></div>';}
+  if(sv&&ty!=='h'){h+='<div class="panel" style="border-left:6px solid #6C63FF"><b>▶ Sesi belum selesai</b><p class="mute" style="margin:4px 0 10px">'+(DR[sv.mode]?DR[sv.mode][2]:'Acak')+' · '+Math.min(100,Math.round(sv.done/sv.total*100))+'% · sisa '+sv.queue.length+' soal</p><button class="pri" data-a="rs">Lanjutkan sesi</button><button class="link" data-a="rd">Buang sesi ini</button></div>';}
   if(!w.length&&(ty==='k'||ty==='j')){
     h+='<div class="panel"><b>'+dl(ty,day)+' masih kosong</b><p class="mute" style="margin:6px 0 0">Tambahkan '+nm+' dulu supaya bisa dihafalkan.</p></div><button class="pri" data-a="ada">+ Tambah '+nm+'</button>';
     if(day===ndays(ty)&&day>baseDays(ty))h+='<button class="link" data-a="addel" style="display:block;margin:12px auto 0">Hapus '+(ty==='k'?'bab':'day')+' kosong ini</button>';
     return h+edSheetH();
   }
   var st=dayStats(ty,day),dn=isDone(ty,day);
+  if(ty!=='h'){
   h+='<div class="panel"><h2 style="margin-top:0">Penguasaan '+dl(ty,day)+'</h2>';
   modeKeys(ty).forEach(function(k){var r=st[k];if(!r.n)return;h+='<div class="mr"><span>'+DR[k][2]+'</span><div class="mv"><b>'+fp(r.pct)+'% dikuasai</b>'+(r.m===r.n&&r.tot?'<small>akurasi '+Math.round(r.acc)+'%</small>':'')+'</div></div>';});
   if(dn)h+='<p class="okt">✅ '+dl(ty,day)+' selesai 100%</p>';
   else{var e=estimate(ty,day);h+='<p class="mute" style="margin:10px 0 0">⏱ Waktu yang harus diluangkan: '+e.lo+'–'+e.hi+' menit</p>';}
   h+='<p class="tm">⌛ Total waktu belajar (sampai 100%): '+fdur(S.dt[ty+day]||0)+'</p></div>';
+  }
+  if(ty==='h')h+='<button class="pri" data-a="fcday">🃏 Flashcard Day '+day+'</button><div style="height:12px"></div>';else{
   h+='<p class="mute">Pilih cara menghafal. Tiap '+nm+' muncul '+REP+' kali.'+(ty==='k'?' Fokus latihan: kana dan arti.':ty==='h'?' Fokus latihan: hiragana dan arti.':'')+'</p><div class="modes">';
   for(var k in DR)h+='<button class="sec" data-a="s" data-m="'+k+'">'+DR[k][2]+'</button>';
-  h+='</div><button class="pri" data-a="s" data-m="acak">Acak semua cara</button><div class="ed-search"><input id="edSearch" type="search" placeholder="Cari '+nm+' di '+(ty==='k'?'bab':'Day')+' ini..." aria-label="Cari '+nm+' di '+(ty==='k'?'bab':'Day')+' ini" value="'+esc(edSearch)+'"></div>'+edBar(nm)+'<ul id="edList">';
+  h+='</div><button class="pri" data-a="s" data-m="acak">Acak semua cara</button>';}
+  h+='<div class="ed-search"><input id="edSearch" type="search" placeholder="Cari '+nm+' di '+(ty==='k'?'bab':'Day')+' ini..." aria-label="Cari '+nm+' di '+(ty==='k'?'bab':'Day')+' ini" value="'+esc(edSearch)+'"></div>'+edBar(nm)+'<ul id="edList">';
   w.forEach(function(x){h+=rowOf(x);});
   h+='</ul><p class="ed-empty" id="edEmpty">'+nm.charAt(0).toUpperCase()+nm.slice(1)+' tidak ditemukan di '+(ty==='k'?'bab':'Day')+' ini.</p>';
   return h+edSheetH();
@@ -1633,9 +1638,10 @@ function form(it){return{jp:it.jp,read:it.read,mean:it.mean,use:it.use||'',hl:''
 function meanClash(a,b){var pa=String(a).toLowerCase().split('/').map(function(x){return x.replace(/[\s.!?]+$/,'').trim();}),pb=String(b).toLowerCase().split('/').map(function(x){return x.replace(/[\s.!?]+$/,'').trim();});return pa.some(function(x){return x&&pb.indexOf(x)>=0;});}
 function nmz(t){return String(t).toLowerCase().replace(/[\s,\/、，\-‐]+/g,'');}
 function mkOpts(it,f,dir){
-  var DD=dirs(it.ty),qf=DD[dir][0],af=DD[dir][1],pool=it.ty==='k'?KI:it.ty==='h'?HI:JI;
+  var DD=dirs(it.ty);if(!DD[dir])DD=DIRS_KK;var qf=DD[dir][0],af=DD[dir][1],pool=it.ty==='k'?KI:it.ty==='h'?HI:JI;
   var base=pool.filter(function(x){return x.id!==it.id&&nmz(x[af])!==nmz(f[af])&&x[qf]!==f[qf]&&!(it.ty==='h'&&(af==='mean'||qf==='mean')&&meanClash(x.mean,it.mean));});
   var same=base.filter(function(x){return x.th===it.th;});if(same.length>=3)base=same;
+  if(dir==='kh'&&it.ty==='k'){var kb=base.filter(function(x){return CJK.test(x.jp);});if(kb.length>=3)base=kb;} /* tes Kanji → Hiragana: pengecoh juga kata berkanji */
   if(af==='jp'&&it.ty!=='h'){var kj=base.filter(function(x){return CJK.test(x.jp);});if(kj.length>=3)base=kj;}
   if(af==='jp'||af==='read'){var L=f[af].length,cl=base.filter(function(x){return Math.abs(x[af].length-L)<=2;});if(cl.length>=3)base=cl;}
   var arr=shuf(base.slice()),seen={},out=[];seen[nmz(f[af])]=1;
@@ -1663,11 +1669,12 @@ function build(ids,mode,weakOnly){
   return shuf(passes[0]).concat(shuf(passes[1]),shuf(passes[2]));
 }
 function startSession(its,mode,title,from,ty,dayNo){
-  var pool=its.filter(function(w){var v=validDirs(w);return mode==='acak'||mode==='tes'?v.length>0:v.indexOf(mode)>=0;});
+  var pool=from==='kk'?its.slice():its.filter(function(w){var v=validDirs(w);return mode==='acak'||mode==='tes'?v.length>0:v.indexOf(mode)>=0;});
   if(!pool.length){flash='Tidak ada item di sini yang cocok untuk cara itu. Coba Hirakata → Arti atau Acak.';return false;}
-  var q,rem={},rp=(from==='test'||from==='rev'||from==='star')?1:REP;
+  var q,rem={},rp=(from==='test'||from==='rev'||from==='star'||from==='kk')?1:REP;
   pool.forEach(function(w){rem[w.id]=rp;});
-  if(from==='test'||from==='rev'||from==='star')q=shuf(pool.map(function(w){var v=validDirs(w);return{id:w.id,dir:v[Math.floor(Math.random()*v.length)]};}));
+  if(from==='kk')q=shuf(pool.map(function(w){return{id:w.id,dir:'kh'};}));
+  else if(from==='test'||from==='rev'||from==='star')q=shuf(pool.map(function(w){var v=validDirs(w);return{id:w.id,dir:v[Math.floor(Math.random()*v.length)]};}));
   else q=build(pool.map(function(w){return w.id;}),mode,from==='kotweak');
   sess={queue:q,mode:mode,title:title,from:from,ty:ty,day:dayNo||0,doneDay:0,ok:0,no:0,total:q.length,done:0,rem:rem,bad:{},chunk:[],n:0,brk:null,cur:null,f:null,pick:null,opts:[],used:{},t0:0,tp:0,lastExp:0,skipped:its.length-pool.length,ans:0};
   view='sess';det='';dstack=[];flash='';
@@ -1734,6 +1741,7 @@ function answer(i){
   engRec(w.id,s.from==='day'?'d':(s.from==='test'||s.from==='star')?'t':'r',good,sec);
   if(s.from==='kotest'||s.from==='kotweak')tkRecord(w.id,good,true,cur.dir);
   else if((s.from==='day'&&s.ty==='k')||((s.from==='test'||s.from==='star')&&w.ty==='k')||(s.from==='rev'&&w.ty==='k'))tkRecord(w.id,good,false,cur.dir);
+  if(s.from==='kk')tkKjRec(w.id,good);
   if(w.ty==='j')kqWeakRecord(w.id,good,cur.dir);
   if(s.from==='day'){
     var q=stat(w.id,cur.dir);q[2]++;if(good){q[1]++;q[0]++;}else q[0]=0;setStat(w.id,cur.dir,q);
@@ -1752,7 +1760,7 @@ function answer(i){
 
 /* ---------- tampilan sesi ---------- */
 function sessView(){
-  var s=sess,it=s.cur,f=s.f,ity=BY[it.id].ty,d=dirs(ity)[it.dir],af=d[1],q=f[d[0]],pct=Math.min(100,Math.round(s.done/s.total*100));
+  var s=sess,it=s.cur,f=s.f,ity=BY[it.id].ty,d=dirs(ity)[it.dir]||DIRS_KK[it.dir],af=d[1],q=f[d[0]],pct=Math.min(100,Math.round(s.done/s.total*100));
   var hint=af==='read'?'Pilih '+(ity==='h'?'bacaan':'Hiragana'):af==='jp'?'Pilih '+(ity==='h'?'ungkapan':'Kanji'):'Pilih Arti';
   var fs=ity==='h'?(q.length>44?17:q.length>26?20:q.length>14?26:q.length>8?32:q.length>5?40:52):(q.length>8?30:q.length>5?40:52);
   var h='<div class="session-page"><header class="session-top"><button class="back" data-a="x">✕ Keluar</button><span class="session-mode">'+esc(s.title)+'</span></header>';
@@ -1977,8 +1985,9 @@ function xClick(a,t){
   if(a==='vqp'){xPick(vQ,i);return 1;}
   if(a==='vqn'){vQ.i++;vQ.pick=null;window.scrollTo(0,0);return 1;}
   if(a==='fc'){fcStart(t.getAttribute('data-t'),0);view='fc';window.scrollTo(0,0);return 1;}
+  if(a==='fcday'){fcStart('h',day);view='fc';window.scrollTo(0,0);return 1;}
   if(a==='fcx'){if(fcTy==='b'){view='bun';bMode='list';bD=-1;}else view=fcTy==='c'?'catdetail':'list';window.scrollTo(0,0);return 1;}
-  if(a==='fcd'){fcQuiet=true;var dv=+v;if(!dv)fcSel=[];else{if(fcTy!=='b'&&!isDone(fcTy,dv))return 1;var ix=fcSel.indexOf(dv);if(ix>=0)fcSel.splice(ix,1);else fcSel.push(dv);}fcBuild();return 1;}
+  if(a==='fcd'){fcQuiet=true;var dv=+v;if(!dv)fcSel=[];else{if(fcTy!=='b'&&!fcOpen(fcTy,dv))return 1;var ix=fcSel.indexOf(dv);if(ix>=0)fcSel.splice(ix,1);else fcSel.push(dv);}fcBuild();return 1;}
   if(a==='fcg'){fcQuiet=true;var gv=+v;if(!gv)catSel={};else{if(catSel[gv-1])delete catSel[gv-1];else catSel[gv-1]=1;}fcBuild();return 1;}
   if(a==='fcr'){fcQuiet=true;fcRand=!fcRand;fcBuild();return 1;}
   if(a==='fcs'){
@@ -2066,13 +2075,14 @@ function fcSrc(){
   if(fcTy==='b'){var bsel=fcSel.length?fcSel.slice().sort(function(x,y){return x-y;}):[1,2,3,4,5,6,7,8],bo=[];bsel.forEach(function(g){bo=bo.concat(BCARDS.slice((g-1)*10,g*10));});return bo;}
   if(fcTy==='c'){var G=catGroups(),sel=catSelList();(sel.length?sel:G.map(function(x,i){return i;})).forEach(function(g){if(G[g])src=src.concat(G[g]);});return src;}
   var nd=ndays(fcTy);
-  if(fcSel.length){fcSel.slice().sort(function(x,y){return x-y;}).forEach(function(x){if(isDone(fcTy,x))src=src.concat(items(fcTy,x));});}
-  else{for(d=1;d<=nd;d++)if(isDone(fcTy,d))src=src.concat(items(fcTy,d));} /* Semua = hanya Bab/Day yang sudah terbuka */
+  if(fcSel.length){fcSel.slice().sort(function(x,y){return x-y;}).forEach(function(x){if(fcOpen(fcTy,x))src=src.concat(items(fcTy,x));});}
+  else{for(d=1;d<=nd;d++)if(fcOpen(fcTy,d))src=src.concat(items(fcTy,d));} /* Semua = hanya Bab/Day yang sudah terbuka */
   return src;
 }
 function fcStarN(){return fcSrc().filter(function(w){return STAR[w.id];}).length;}
 function fcBuild(){var src=fcSrc();if(fcOnly)src=src.filter(function(w){return STAR[w.id];});fcList=fcRand?shuf(src.slice()):src;fcI=0;fcBack=false;}
-function fcStart(ty,day){fcTy=ty;fcRand=false;fcOnly=false;fcNote='';fcSel=(day&&ty!=='c'&&isDone(ty,day))?[day]:[];fcBuild();}
+function fcOpen(ty,d){return ty==='h'||isDone(ty,d);} /* Hyougen: flashcard saja, semua Day langsung terbuka */
+function fcStart(ty,day){fcTy=ty;fcRand=false;fcOnly=false;fcNote='';fcSel=(day&&ty!=='c'&&fcOpen(ty,day))?[day]:[];fcBuild();}
 function fcFront(it){
   if(fcTy==='b'){var Lb=it.jp.length;return '<div style="font-size:'+(Lb>11?27:Lb>8?33:Lb>6?39:48)+'px;font-weight:800;line-height:1.3">'+esc(it.jp)+'</div><div class="bpc-frm">'+esc(BUN[it.n][1])+'</div>';}
   var frontText=(fcTy==='k'||fcTy==='c')?it.read:it.jp,L0=frontText.length;return '<div style="font-size:'+(fcTy==='h'?(L0>14?28:L0>8?34:L0>5?42:60):(L0>5?38:60))+'px;font-weight:700;line-height:1.3">'+esc(frontText)+'</div>';}
@@ -2093,7 +2103,7 @@ function fcView(){
   var _n=fcNote;fcNote='';
   var c=fcTy==='c',bp=fcTy==='b',k=fcTy==='k'||c,nd=(c||bp)?0:ndays(fcTy),op={},no=0,d,h,U=k?'Bab':'Day',hf=k?'kotoba':fcTy==='h'?'hyougen':'kanji';
   if(!c&&!bp){
-    for(d=1;d<=nd;d++){op[d]=isDone(fcTy,d);if(op[d])no++;}
+    for(d=1;d<=nd;d++){op[d]=fcOpen(fcTy,d);if(op[d])no++;}
     var keep=fcSel.filter(function(x){return op[x];});
     if(keep.length!==fcSel.length){fcSel=keep;fcBuild();}
   }
@@ -2122,7 +2132,7 @@ function fcView(){
     h+='<div class="flash-filter fc-days'+(k?' fc-bab':'')+'"><small>PILIH '+U.toUpperCase()+' · '+(fcSel.length?fcSel.length+' DIPILIH · ':'')+no+' / '+nd+' TERBUKA</small><div class="kq-days">';
     h+=no?'<button class="vc kq-all'+(!fcSel.length?' on':'')+'" data-a="fcd" data-v="0">Semua '+U+' yang sudah selesai</button>':'<button class="vc kq-all kq-lock" disabled>Semua '+U+' yang sudah selesai</button>';
     for(d=1;d<=nd;d++)h+=op[d]?'<button class="vc'+(fcSel.indexOf(d)>=0?' on':'')+'" data-a="fcd" data-v="'+d+'">'+d+'</button>':'<button class="vc kq-lock" disabled aria-label="'+U+' '+d+' terkunci">🔒<small>'+d+'</small></button>';
-    h+='</div><p class="mute">Ketuk beberapa '+U+' untuk digabung. '+U+' terbuka setelah kamu menyelesaikannya 100% di Hafalin '+hf+'.</p></div>';
+    h+='</div><p class="mute">Ketuk beberapa '+U+' untuk digabung. '+(fcTy==='h'?'Semua Day Hyougen langsung bisa dibuka.':U+' terbuka setelah kamu menyelesaikannya 100% di Hafalin '+hf+'.')+'</p></div>';
   }
   return h+'</div>';
 }
@@ -2339,7 +2349,7 @@ function kqFix(d){
     if(ids.length){
       if(r.rt&&typeof r.rt==='object')for(k in r.rt)if(sq[k])rt[k]=1;
       if(Array.isArray(r.history))r.history.forEach(function(x){if(x&&seen[x.id]&&(x.skip||typeof x.good==='boolean'))hist.push({id:x.id,good:!!x.good,skip:!!x.skip,typed:String(x.typed||''),sec:Math.max(0,Math.min(3600,+x.sec||0))});});
-      o.run={sc:+r.sc||0,weakOnly:!!r.weakOnly,ids:ids,queue:q,ok:+r.ok||0,no:+r.no||0,skip:+r.skip||0,rt:rt,ans:+r.ans||0,fin:q.length?0:1,history:hist,qid:null,qAt:0,rewarded:!!r.rewarded,lastExp:+r.lastExp||0};
+      o.run={sc:+r.sc||0,weakOnly:!!r.weakOnly,star:r.star?1:0,ids:ids,queue:q,ok:+r.ok||0,no:+r.no||0,skip:+r.skip||0,rt:rt,ans:+r.ans||0,fin:q.length?0:1,history:hist,qid:null,qAt:0,rewarded:!!r.rewarded,lastExp:+r.lastExp||0};
     }
   }
   return o;
@@ -2350,9 +2360,12 @@ function kqReset(){try{localStorage.removeItem(KQK);}catch(e){}KQ=kqFix({});kqFb
 KQ=kqLoad();
 
 function kqOpen(d){return isDone('j',d);}
+var kqStarOnly=false; /* mode bintang Ketik Kanji: tidak disimpan, mati lagi tiap masuk */
+function kqStarN(){var src=[],seen={},n=0,d;for(d=1;d<=ndays('j');d++)if(kqOpen(d))src=src.concat(items('j',d));src.forEach(function(w){if(STAR[w.id]&&KQB[w.id]&&!seen[w.jp]){seen[w.jp]=1;n++;}});return n;}
 function kqPool(){
   var src=[],seen={},out=[],d;
-  if(kqMode==='pick'){kqSel.forEach(function(x){if(kqOpen(x))src=src.concat(items('j',x));});}
+  if(kqStarOnly){for(d=1;d<=ndays('j');d++)if(kqOpen(d))src=src.concat(items('j',d));src=src.filter(function(w){return STAR[w.id];});}
+  else if(kqMode==='pick'){kqSel.forEach(function(x){if(kqOpen(x))src=src.concat(items('j',x));});}
   else for(d=1;d<=ndays('j');d++)if(kqOpen(d))src=src.concat(items('j',d));
   src.forEach(function(w){if(KQB[w.id]&&!seen[w.jp]){seen[w.jp]=1;out.push(w.id);}});
   return out;
@@ -2361,8 +2374,8 @@ function kqWeakRecord(id,good,dir){if(!KQB[id])return;var z=KQ.weak[id]||(KQ.wea
 function kqWeakIds(){var seen={},out=[];JI.forEach(function(w){var z=KQ.weak[w.id],bad=z&&(z.weak||Object.keys(z.dirs||{}).some(function(k){return z.dirs[k].weak;}));if(KQB[w.id]&&bad&&!seen[w.jp]){seen[w.jp]=1;out.push(w.id);}});return out;}
 function kqStart(weakOnly){
   var pl=kqPool(),ids=weakOnly?shuf(kqWeakIds()):ENG.set.kqw?kqWeigh(pl):shuf(pl);if(kqCnt&&!weakOnly)ids=ids.slice(0,kqCnt);
-  if(!ids.length){kqMsg=weakOnly?'Belum ada Kanji lemah. Lakukan beberapa sesi Ketik Kanji terlebih dahulu.':'Belum ada Day yang selesai 100%. Selesaikan sebuah Day di Hafalin kanji dulu.';return false;}
-  KQ.run={sc:kqMode==='pick'?kqSel.filter(kqOpen).sort(function(a,b){return a-b;}):0,weakOnly:!!weakOnly,ids:ids.slice(),queue:ids.slice(),ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
+  if(!ids.length){kqMsg=weakOnly?'Belum ada Kanji lemah. Lakukan beberapa sesi Ketik Kanji terlebih dahulu.':kqStarOnly?'Belum ada kanji berbintang.':'Belum ada Day yang selesai 100%. Selesaikan sebuah Day di Hafalin kanji dulu.';return false;}
+  KQ.run={sc:kqStarOnly&&!weakOnly?0:kqMode==='pick'?kqSel.filter(kqOpen).sort(function(a,b){return a-b;}):0,weakOnly:!!weakOnly,star:kqStarOnly&&!weakOnly?1:0,ids:ids.slice(),queue:ids.slice(),ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
   KQ.st.sess++;kqFb=null;kqMsg='';kqPage='play';kqKeyboardWanted=true;kqFocusPending=true;kqSave();return true;
 }
 function kqRetryN(r){return r.queue.filter(function(id){return r.rt[id];}).length;}
@@ -2386,7 +2399,7 @@ function kqSkip(){
 }
 function kqNext(){kqFb=null;kqMsg='';kqFocusPending=kqKeyboardWanted;}
 
-function kqTitle(r){return (r.weakOnly?'Latih Kanji Lemah · ':'Quiz Ketik Kanji · ')+(Array.isArray(r.sc)?(r.sc.length?(r.sc.length>3?r.sc.length+' Day':'Day '+r.sc.join(', ')):'Semua'):(r.sc?'Day '+r.sc:'Semua'));}
+function kqTitle(r){return (r.weakOnly?'Latih Kanji Lemah · ':r.star?'Quiz Ketik Kanji ★ · Berbintang · ':'Quiz Ketik Kanji · ')+(r.star?'':Array.isArray(r.sc)?(r.sc.length?(r.sc.length>3?r.sc.length+' Day':'Day '+r.sc.join(', ')):'Semua'):(r.sc?'Day '+r.sc:'Semua'));}
 function kqAnsH(id){
   var a=KQA[BY[id].jp];
   return a.it.map(function(w){return '<b>'+esc(w.read)+'</b> · '+esc(w.mean);}).join('<br>');
@@ -2409,6 +2422,8 @@ function kqStatsH(){
 }
 function kqSetup(){
   var r=KQ.run,pool=kqPool().length,h='<div class="v6-slide"><div class="page-top"><button class="back" data-a="kqb">← Kembali</button><span class="eyebrow">TYPING PRACTICE</span><h1>Quiz Ketik Kanji</h1></div>';
+  var kqsn=kqStarN();
+  h+='<div class="fc-tools" style="justify-content:flex-end;margin:-4px 0 10px"><button class="fc-ico fc-bstar'+(kqStarOnly?' on':'')+'" data-a="kqst" aria-label="Hanya kanji berbintang" aria-pressed="'+(kqStarOnly?'true':'false')+'">'+SVG_STAR+'<i class="fc-badge"'+(kqsn?'':' style="display:none"')+'>'+kqsn+'</i></button></div>';
   h+='<p class="mute">Lihat kanji, lalu ketik bacaan Hiragana-nya. Benar: soal selesai. Salah atau digeser: soal kembali lagi sampai kamu menjawab benar.</p>';
   if(kqMsg){h+='<div class="v6-toast">'+esc(kqMsg)+'</div>';kqMsg='';}
   if(r&&!r.fin){
@@ -2425,7 +2440,7 @@ function kqSetup(){
   h+='</div><p class="mute" style="margin:8px 0 0">'+(pk?(kqSel.length?kqSel.length+' Day dipilih.':'Pilih minimal satu Day.'):'Semua Day yang sudah selesai dipakai.')+' Day terbuka setelah kamu menyelesaikannya 100% di Hafalin kanji.</p></div>';
   h+='<h2>Jumlah soal</h2><div class="row2" style="grid-template-columns:repeat(4,1fr)">';
   [[10,'10'],[20,'20'],[30,'30'],[0,'Semua']].forEach(function(x){h+='<button class="sec" data-a="kqm" data-v="'+x[0]+'" aria-pressed="'+(kqCnt===x[0])+'">'+x[1]+'</button>';});
-  h+='</div><p class="mute">'+pool+' kanji tersedia'+(kqCnt&&pool>kqCnt?' · diambil '+kqCnt+' secara acak':'')+'.</p><button class="v6-row kq-weak" data-a="kqw" role="switch" aria-checked="'+(ENG.set.kqw?'true':'false')+'"><span class="rt"><b>Prioritaskan yang lemah</b><span>Kanji lemah lebih sering muncul</span></span><span class="sw'+(ENG.set.kqw?' on':'')+'"><i></i></span></button><div style="height:12px"></div><button class="pri" data-a="kqgo"'+(pool?'':' disabled style="opacity:.5"')+'>'+(r&&!r.fin?'Mulai sesi baru':'Mulai')+'</button>';
+  h+='</div><p class="mute">'+pool+(kqStarOnly?' kanji berbintang (semua Day terbuka, pilihan Day diabaikan)':' kanji tersedia')+(kqCnt&&pool>kqCnt?' · diambil '+kqCnt+' secara acak':'')+'.</p><button class="v6-row kq-weak" data-a="kqw" role="switch" aria-checked="'+(ENG.set.kqw?'true':'false')+'"><span class="rt"><b>Prioritaskan yang lemah</b><span>Kanji lemah lebih sering muncul</span></span><span class="sw'+(ENG.set.kqw?' on':'')+'"><i></i></span></button><div style="height:12px"></div><button class="pri" data-a="kqgo"'+(pool?'':' disabled style="opacity:.5"')+'>'+(r&&!r.fin?'Mulai sesi baru':'Mulai')+'</button>';
   h+='<div style="height:10px"></div>'+kqWeakH()+'<div style="height:14px"></div>'+kqStatsH()+'</div>';
   return h;
 }
@@ -2562,10 +2577,11 @@ if(window.visualViewport){
 }
 function kqClick(a,t){
   if(a.slice(0,2)!=='kq')return 0;
-  if(a==='kq'){kqPage='setup';kqMsg='';kqFb=null;kqLock=false;view='kq';window.scrollTo(0,0);return 1;}
+  if(a==='kq'){kqStarOnly=false;kqPage='setup';kqMsg='';kqFb=null;kqLock=false;view='kq';window.scrollTo(0,0);return 1;}
   if(a==='kqb'){view='list';cty='j';window.scrollTo(0,0);return 1;}
   if(a==='kqmode'){kqMode=t.getAttribute('data-v')==='pick'?'pick':'all';return 1;}
   if(a==='kqs'){var dv=+t.getAttribute('data-v')||0,ix=kqSel.indexOf(dv);if(dv&&kqOpen(dv)){if(ix>-1)kqSel.splice(ix,1);else kqSel.push(dv);}return 1;}
+  if(a==='kqst'){if(!kqStarOnly&&!kqStarN()){kqMsg='Belum ada kanji berbintang. Bintangi kartu di Flashcard Kanji dulu.';return 1;}kqStarOnly=!kqStarOnly;kqMsg='';return 1;}
   if(a==='kqw'){ENG.set.kqw=ENG.set.kqw?0:1;engSave();var qb=document.querySelector('[data-a="kqw"]');if(qb){qb.setAttribute('aria-checked',ENG.set.kqw?'true':'false');var qs=qb.querySelector('.sw');if(qs)qs.classList.toggle('on',!!ENG.set.kqw);return 2;}return 1;}
   if(a==='kqm'){kqCnt=+t.getAttribute('data-v')||0;return 1;}
   if(a==='kqgo'){kqStart(false);window.scrollTo(0,0);return 1;}
@@ -2638,10 +2654,11 @@ function kqNormK(s){s=String(s==null?'':s);try{s=s.normalize('NFKC');}catch(e){}
 var TKK='manabi-test-kotoba-v1',TK=null,tkSelected={},tkMsg='',tkPage='setup',tkLastSession=null,tkInitialized=false;
 function tkFix(d){
   d=d&&typeof d==='object'?d:{};
-  var o={v:1,st:{ok:0,no:0,sess:0,fin:0},words:{},last:[],w:true,rot:{pool:[],seen:[]}},k,x;
+  var o={v:1,st:{ok:0,no:0,sess:0,fin:0},words:{},kj:{},last:[],w:true,rot:{pool:[],seen:[]}},k,x;
   if(d.w!=null)o.w=!!d.w;
   if(d.rot&&typeof d.rot==='object')o.rot={pool:Array.isArray(d.rot.pool)?d.rot.pool.filter(function(id){return typeof id==='string'&&BY[id]&&BY[id].ty==='k';}):[],seen:Array.isArray(d.rot.seen)?d.rot.seen.filter(function(id){return typeof id==='string'&&BY[id]&&BY[id].ty==='k';}):[]};
   if(d.st)o.st={ok:+d.st.ok||0,no:+d.st.no||0,sess:+d.st.sess||0,fin:+d.st.fin||0};
+  if(d.kj&&typeof d.kj==='object')for(k in d.kj)if(BY[k]&&BY[k].ty==='k'){x=d.kj[k]||{};o.kj[k]={no:+x.no||0,streak:+x.streak||0,errs:+x.errs||0,weak:!!x.weak};}
   if(d.words&&typeof d.words==='object')for(k in d.words){
     if(BY[k]&&BY[k].ty==='k'){x=d.words[k]||{};o.words[k]={ok:+x.ok||0,no:+x.no||0,streak:+x.streak||0,weakErrors:(x.weakErrors==null?(x.weak?3:0):(+x.weakErrors||0)),weak:!!x.weak,attempts:+x.attempts||0,dirs:{}};if(x.dirs&&typeof x.dirs==='object')Object.keys(x.dirs).forEach(function(d){var z=x.dirs[d]||{};o.words[k].dirs[d]={ok:+z.ok||0,no:+z.no||0,streak:+z.streak||0,weakErrors:+z.weakErrors||0,weak:!!z.weak,attempts:+z.attempts||0};});if(o.words[k].weakErrors>=3)o.words[k].weak=true;if(o.words[k].streak>=3){o.words[k].weak=false;o.words[k].weakErrors=0;}}
   }
@@ -2654,7 +2671,7 @@ TK=tkLoad();
 function tkOpen(d){return isDone('k',d);}
 function tkUnlocked(){var a=[];for(var d=1;d<=ndays('k');d++)if(tkOpen(d))a.push(d);return a;}
 function tkWord(id){return TK.words[id]||(TK.words[id]={ok:0,no:0,streak:0,weakErrors:0,weak:false,attempts:0,dirs:{}});}
-function tkWeakIds(){return Object.keys(TK.words).filter(function(id){var w=TK.words[id],d=w&&w.dirs||{},bad=Object.keys(d).some(function(k){return !!d[k].weak;});return BY[id]&&BY[id].ty==='k'&&(w.weak||bad);});}
+function tkWeakIds(){return Object.keys(TK.words).filter(function(id){var w=TK.words[id],d=w&&w.dirs||{},bad=Object.keys(d).some(function(k){return k.indexOf('ketik_')!==0&&!!d[k].weak;});return BY[id]&&BY[id].ty==='k'&&(w.weak||bad);});}
 function tkRecord(id,good,countStats,dir){
   if(!BY[id]||BY[id].ty!=='k')return;
   var w=tkWord(id),d=String(dir||'gabungan'),z=w.dirs[d]||(w.dirs[d]={ok:0,no:0,streak:0,weakErrors:0,weak:false,attempts:0});w.attempts++;z.attempts++;
@@ -2669,6 +2686,47 @@ function tkChoose(pool,n,weighted){
   });
   a.sort(function(x,y){return y.key-x.key;});
   return a.slice(0,n).map(function(x){return x.w;});
+}
+var KJ_MAX=40;
+function tkKjPool(){var pool=[],seen={};tkUnlocked().forEach(function(d){if(tkSelected[d])items('k',d).forEach(function(w){if(!seen[w.id]&&CJK.test(w.jp)&&w.read&&w.jp!==w.read){seen[w.id]=1;pool.push(w);}});});return pool;}
+function tkKjWeakIds(){return Object.keys(TK.kj||{}).filter(function(id){return BY[id]&&BY[id].ty==='k'&&TK.kj[id].weak;});}
+function tkKjRec(id,good){
+  if(!BY[id]||BY[id].ty!=='k')return;
+  var z=TK.kj[id]||(TK.kj[id]={no:0,streak:0,errs:0,weak:false});
+  if(good){z.streak++;if(z.streak>=3){z.weak=false;z.errs=0;}}
+  else{z.no++;z.errs++;z.streak=0;if(z.errs>=3)z.weak=true;}
+  tkSave();
+}
+function tkStartKj(){
+  var pool=tkKjPool();
+  if(!pool.length){tkMsg='Tidak ada kotoba berkanji di bab yang dipilih.';return false;}
+  var wk=pool.filter(function(w){return TK.kj[w.id]&&TK.kj[w.id].weak;}),rest=pool.filter(function(w){return !(TK.kj[w.id]&&TK.kj[w.id].weak);});
+  var pick=shuf(wk).slice(0,10).concat(shuf(rest)).slice(0,KJ_MAX);
+  return startSession(shuf(pick),'kh','Kanji → Hiragana','kk','k',0);
+}
+function tkStartKjWeak(){
+  var l=tkKjWeakIds().map(function(id){return BY[id];});
+  if(!l.length){tkMsg='Belum ada kotoba lemah di Kanji → Hiragana.';return false;}
+  return startSession(shuf(l).slice(0,KJ_MAX),'kh','Kanji → Hiragana · Lemah','kk','k',0);
+}
+function tkKjWeakH(){
+  var n=tkKjWeakIds().length;
+  return '<section class="tk-wk"><button class="tk-wk-head" data-a="tkkwp"><span class="ri">⚠</span><span class="rt"><b>Kotoba Lemah (Kanji → Hiragana)</b><span>'+(n?n+' kotoba perlu diulang':'Belum ada kotoba lemah')+'</span></span><span class="tk-wk-count">'+n+'</span><span class="tk-wk-chev">'+ARR+'</span></button></section>';
+}
+function tkKjWeakPage(){
+  var ids=tkKjWeakIds().sort(function(a,b){return TK.kj[b].no-TK.kj[a].no;}),n=ids.length,take=Math.min(KJ_MAX,n);
+  var h='<div class="v6-slide"><div class="page-top"><button class="back" data-a="tkkwb">← Kembali</button><span class="eyebrow">WEAK WORDS</span><h1>Lemah · Kanji → Hiragana</h1></div>';
+  h+='<p class="mute">Daftar ini khusus tes Kanji → Hiragana dan terpisah dari daftar lemah Test Kotoba dan Ketik. Kotoba masuk setelah salah 3 kali di tes ini, dan keluar setelah 3 jawaban benar berturut-turut di tes ini.</p>';
+  if(tkMsg){h+='<div class="v6-toast">'+esc(tkMsg)+'</div>';tkMsg='';}
+  h+='<div class="kq-stat-grid" style="margin-top:0"><div class="kq-stat-metric no"><span>KOTOBA LEMAH</span><b>'+n+'</b></div><div class="kq-stat-metric"><span>SOAL SESI INI</span><b>'+take+'</b></div></div><div style="height:12px"></div>';
+  h+='<button class="pri" data-a="tkkwgo"'+(n?'':' disabled style="opacity:.5"')+'>'+(n?'Mulai Latihan · '+take+' kotoba':'Belum ada kotoba lemah')+'</button><div style="height:14px"></div>';
+  if(n){
+    h+='<section class="panel tk-weak-box"><div class="tk-weak-head"><div><div class="kq-stat-kicker">Needs review</div><h2>Daftar Kotoba Lemah</h2></div><span class="tk-weak-count">'+n+'</span></div><div class="tk-weak-list">';
+    ids.slice(0,50).forEach(function(id,i){var w=BY[id],x=TK.kj[id];
+      h+='<div class="tk-weak-row"><span class="tk-weak-rank">'+(i+1)+'</span><div class="tk-weak-txt"><b>'+esc(w.jp)+'</b><span>'+(w.read&&w.read!==w.jp?esc(w.read)+' · ':'')+esc(w.mean)+'</span></div><div class="tk-weak-meta"><b>✕ '+x.no+'×</b><small>Bab '+w.th+'</small></div></div>';});
+    h+='</div>'+(n>50?'<p class="tk-rule">+ '+(n-50)+' kotoba lemah lainnya</p>':'')+'</section>';
+  }
+  return h+'</div>';
 }
 function tkStart(weakOnly){
   var pool=[],days=weakOnly?[]:tkUnlocked(),seen={},i;
@@ -2692,7 +2750,7 @@ function tkStart(weakOnly){
     chosen=normal.concat(weakExtra.filter(function(w){return normal.every(function(nw){return nw.id!==w.id;});}));
     TK.rot={pool:nextPool,seen:nextSeen};
   }
-  if(!startSession(chosen,weakOnly?'ha':'ha',weakOnly?'Latih Kotoba Lemah':'Test Kotoba · '+(days.filter(function(d){return tkSelected[d];}).length===days.length?'Semua bab terpilih':'Bab pilihan'),'kotest','k',0))return false;
+  if(!startSession(chosen,'ha',weakOnly?'Latih Kotoba Lemah':'Test Kotoba · '+(days.filter(function(d){return tkSelected[d];}).length===days.length?'Semua bab terpilih':'Bab pilihan'),'kotest','k',0))return false;
   sess.from=weakOnly?'kotweak':'kotest';
   TK.st.sess++;tkLastSession={ok:0,no:0,words:chosen.length,weak:weakOnly?1:0};tkSave();
   return true;
@@ -2729,7 +2787,7 @@ function tkWeakPage(){
   var ids=tkWeakIds().sort(function(a,b){return TK.words[b].no-TK.words[a].no;}),n=ids.length;
   var take=Math.min(Math.ceil(200/Math.max(1,REP)),n),planned=take*REP;
   var h='<div class="v6-slide"><div class="page-top"><button class="back" data-a="tkwb">← Kembali</button><span class="eyebrow">WEAK WORDS</span><h1>Kotoba Lemah</h1></div>';
-  h+='<p class="mute">Latihan khusus dari kosakata yang berulang kali salah di seluruh latihan Kotoba: Hafalin Kotoba, Test Kotoba, dan Test Ketik Kotoba. Catatan dikumpulkan lintas bab dan sesi. Kotoba keluar dari daftar setelah 3 jawaban benar berturut-turut.</p>';
+  h+='<p class="mute">Latihan khusus dari kosakata yang berulang kali salah di latihan Hafalin Kotoba dan Test Kotoba. Test Ketik Kotoba punya daftar lemah sendiri. Catatan dikumpulkan lintas bab dan sesi. Kotoba keluar dari daftar setelah 3 jawaban benar berturut-turut.</p>';
   if(tkMsg){h+='<div class="v6-toast">'+esc(tkMsg)+'</div>';tkMsg='';}
   h+='<h2>Ringkasan latihan</h2><div class="kq-stat-grid" style="margin-top:0"><div class="kq-stat-metric no"><span>KOTOBA LEMAH</span><b>'+n+'</b></div><div class="kq-stat-metric"><span>LATIHAN / KATA</span><b>'+REP+'×</b></div><div class="kq-stat-metric"><span>SOAL AWAL</span><b>'+planned+'</b></div></div>';
   h+='<div style="height:12px"></div><button class="pri" data-a="tkwgo"'+(n?'':' disabled style="opacity:.5"')+'>'+(n?'Mulai Latihan · '+take+' kotoba':'Belum ada kotoba lemah')+'</button><div style="height:14px"></div>';
@@ -2747,7 +2805,7 @@ function tkSetup(){
   var nd=ndays('k'),d,op={},no=0,sel=0,total=0;
   for(d=1;d<=nd;d++){op[d]=tkOpen(d);if(op[d]){no++;if(tkSelected[d]){sel++;total+=items('k',d).length;}}}
   var h='<div class="v6-slide"><div class="page-top"><button class="back" data-a="tkb">← Kembali</button><span class="eyebrow">MULTIPLE CHOICE</span><h1>Test Kotoba</h1></div>';
-  h+='<p class="mute">Latihan pilihan ganda dengan dua arah: Hirakata → Arti dan Arti → Hirakata. Pilih bab, lalu jawab soal yang diacak. Salah atau ragu: soal muncul lagi sampai kamu menjawab benar.</p>';
+  h+='<p class="mute">Latihan pilihan ganda satu arah: Hirakata → Arti. Pilih bab, lalu jawab soal yang diacak. Salah atau ragu: soal muncul lagi sampai kamu menjawab benar.</p>';
   if(tkMsg){h+='<div class="v6-toast">'+esc(tkMsg)+'</div>';tkMsg='';}
   h+='<div class="flash-filter"><small>PILIH BAB · '+sel+' / '+no+' DIPILIH</small><div class="kq-days">';
   h+=no?'<button class="vc kq-all'+(sel===no?' on':'')+'" data-a="tkall">Semua Bab yang sudah selesai</button>':'<button class="vc kq-all kq-lock" disabled>Semua Bab yang sudah selesai</button>';
@@ -2757,11 +2815,13 @@ function tkSetup(){
   h+='<h2>Jumlah soal</h2><div class="kq-stat-grid" style="margin-top:0"><div class="kq-stat-metric"><span>KOTOBA</span><b>'+take+'</b></div><div class="kq-stat-metric"><span>LATIHAN / KATA</span><b>'+REP+'×</b></div><div class="kq-stat-metric"><span>SOAL AWAL</span><b>'+planned+'</b></div></div>';
   h+='<p class="mute">'+total+' kotoba tersedia'+(total>take?' · diambil '+take+' secara acak':'')+'. Jumlah soal diatur otomatis (target sekitar 200 soal awal (67 kotoba × 3 latihan = 201 soal bila tersedia)).</p>';
   h+='<button class="v6-row kq-weak" data-a="tkw" role="switch" aria-checked="'+(TK.w?'true':'false')+'"><span class="rt"><b>Prioritaskan yang lemah</b><span>Kotoba yang sering salah lebih sering muncul</span></span><span class="sw'+(TK.w?' on':'')+'"><i></i></span></button><div style="height:12px"></div>';
-  h+='<button class="pri" data-a="tkgo"'+(total?'':' disabled style="opacity:.5"')+'>Mulai Quiz Kotoba · 2 Arah</button><div style="height:10px"></div>';
+  h+='<button class="pri" data-a="tkgo"'+(total?'':' disabled style="opacity:.5"')+'>Mulai Quiz Kotoba · Hirakata → Arti</button><div style="height:10px"></div>';
+  var kjN=tkKjPool().length;
+  h+='<button class="sec" data-a="tkkj" style="width:100%"'+(kjN?'':' disabled style="opacity:.5;width:100%"')+'>Kanji → Hiragana · kotoba berkanji</button><p class="mute" style="margin:6px 0 0">'+kjN+' kotoba berkanji di bab terpilih'+(kjN>KJ_MAX?' · diambil '+KJ_MAX+' secara acak':'')+'. Pilihan ganda, terpisah dari Test Hirakata → Arti.</p><div style="height:10px"></div>'+tkKjWeakH()+'<div style="height:12px"></div>';
   h+=tkWeakH();
   h+='<div style="height:14px"></div>'+tkStatsH()+'</div>';return h;
 }
-function tkView(){return tkPage==='weak'?tkWeakPage():tkSetup();}
+function tkView(){return tkPage==='weak'?tkWeakPage():tkPage==='kjweak'?tkKjWeakPage():tkSetup();}
 function tkClick(a,t){
   if(a.slice(0,2)!=='tk')return 0;
   if(a==='tk'){tkPage='setup';tkMsg='';var ds=tkUnlocked();if(!tkInitialized){ds.forEach(function(d){tkSelected[d]=1;});tkInitialized=true;}view='tk';window.scrollTo(0,0);return 1;}
@@ -2772,6 +2832,10 @@ function tkClick(a,t){
   if(a==='tkwb'){tkPage='setup';tkMsg='';window.scrollTo(0,0);return 1;}
   if(a==='tkw'){TK.w=!TK.w;tkSave();var sb=document.querySelector('[data-a="tkw"]');if(sb){sb.setAttribute('aria-checked',TK.w?'true':'false');var sw=sb.querySelector('.sw');if(sw)sw.classList.toggle('on',TK.w);return 2;}return 1;}
   if(a==='tkgo'){tkMsg='';tkStart(false);window.scrollTo(0,0);return 1;}
+  if(a==='tkkj'){tkMsg='';tkStartKj();window.scrollTo(0,0);return 1;}
+  if(a==='tkkwp'){tkPage='kjweak';tkMsg='';window.scrollTo(0,0);return 1;}
+  if(a==='tkkwb'){tkPage='setup';tkMsg='';window.scrollTo(0,0);return 1;}
+  if(a==='tkkwgo'){tkMsg='';tkStartKjWeak();window.scrollTo(0,0);return 1;}
   if(a==='tkwgo'){tkMsg='';tkStart(true);window.scrollTo(0,0);return 1;}
   return 0;
 }
@@ -2803,9 +2867,10 @@ function ktOk(typed,id,dir){
 }
 function ktFix(d){
   d=d&&typeof d==='object'?d:{};
-  var st=d.st||{},o={v:1,w:d.w?1:0,st:{ok:+st.ok||0,no:+st.no||0,skip:+st.skip||0,sess:+st.sess||0,fin:+st.fin||0},got:{},run:null},k,r=d.run;
+  var st=d.st||{},o={v:1,w:d.w?1:0,mig:d.mig?1:0,st:{ok:+st.ok||0,no:+st.no||0,skip:+st.skip||0,sess:+st.sess||0,fin:+st.fin||0},got:{},weak:{},run:null},k,r=d.run;
   var good=function(id){return BY[id]&&BY[id].ty==='k';};
   if(d.got&&typeof d.got==='object')for(k in d.got)if(good(k))o.got[k]=1;
+  if(d.weak&&typeof d.weak==='object')for(k in d.weak)if(good(k)){var zw=d.weak[k]||{};o.weak[k]={no:+zw.no||0,streak:+zw.streak||0,errs:+zw.errs||0,weak:!!zw.weak};}
   if(r&&Array.isArray(r.ids)&&Array.isArray(r.queue)){
     var seen={},ids=[],q=[],sq={},rt={},dir={},hist=[];
     r.ids.forEach(function(id){if(good(id)&&!seen[id]&&ids.length<KTMAX){seen[id]=1;ids.push(id);dir[id]=(r.dir&&r.dir[id]==='ja')?'ja':'id';}});
@@ -2813,15 +2878,37 @@ function ktFix(d){
     if(ids.length){
       if(r.rt&&typeof r.rt==='object')for(k in r.rt)if(sq[k])rt[k]=1;
       if(Array.isArray(r.history))r.history.forEach(function(x){if(x&&seen[x.id]&&(x.skip||typeof x.good==='boolean'))hist.push({id:x.id,good:!!x.good,skip:!!x.skip,typed:String(x.typed||''),sec:Math.max(0,Math.min(3600,+x.sec||0))});});
-      o.run={sc:+r.sc||0,ids:ids,queue:q,dir:dir,ok:+r.ok||0,no:+r.no||0,skip:+r.skip||0,rt:rt,ans:+r.ans||0,fin:q.length?0:1,history:hist,qid:null,qAt:0,rewarded:!!r.rewarded,lastExp:+r.lastExp||0};
+      o.run={sc:+r.sc||0,wk:+r.wk?1:0,ids:ids,queue:q,dir:dir,ok:+r.ok||0,no:+r.no||0,skip:+r.skip||0,rt:rt,ans:+r.ans||0,fin:q.length?0:1,history:hist,qid:null,qAt:0,rewarded:!!r.rewarded,lastExp:+r.lastExp||0};
     }
   }
   return o;
 }
 function ktLoad(){try{return ktFix(JSON.parse(localStorage.getItem(KTK)));}catch(e){}return ktFix({});}
 function ktSave(){return svPut(KTK,KT);}
-function ktReset(){try{localStorage.removeItem(KTK);}catch(e){}KT=ktFix({});ktFb=null;ktPage='setup';kqLock=false;}
+function ktReset(){try{localStorage.removeItem(KTK);}catch(e){}KT=ktFix({});KT.mig=1;ktFb=null;ktPage='setup';kqLock=false;}
 KT=ktLoad();
+/* Daftar lemah Ketik terpisah dari daftar lemah Test Kotoba. */
+function ktWeakIds(){return Object.keys(KT.weak||{}).filter(function(id){return BY[id]&&BY[id].ty==='k'&&KT.weak[id].weak;});}
+function ktWeakRec(id,good){
+  if(!BY[id]||BY[id].ty!=='k')return;
+  var z=KT.weak[id]||(KT.weak[id]={no:0,streak:0,errs:0,weak:false});
+  if(good){z.streak++;if(z.streak>=3){z.weak=false;z.errs=0;}}
+  else{z.no++;z.errs++;z.streak=0;if(z.errs>=3)z.weak=true;}
+}
+function ktMigrate(){
+  if(KT.mig)return;
+  var fixed=0;
+  Object.keys(TK.words).forEach(function(id){
+    var w=TK.words[id],ds=(w&&w.dirs)||{},kw=null,other=false;
+    Object.keys(ds).forEach(function(k){if(k.indexOf('ketik_')===0){if(ds[k]&&ds[k].weak)kw=ds[k];}else if(ds[k]&&ds[k].weak)other=true;});
+    if(kw&&BY[id]&&BY[id].ty==='k'){
+      if(!KT.weak[id])KT.weak[id]={no:+kw.no||0,streak:0,errs:3,weak:true};
+      if(!other&&w.weak){w.weak=false;w.weakErrors=0;fixed++;}
+    }
+  });
+  KT.mig=1;ktSave();if(fixed)tkSave();
+}
+ktMigrate();
 
 function ktOpen(d){return isDone('k',d);}
 function ktPool(){
@@ -2835,6 +2922,7 @@ function ktWeigh(ids){
   var t=today(),t3=plus(t,-3),ks=[];
   ids.forEach(function(id){
     var w=1,a=ENG.an[id],e=ENG.sr[id],ok=a?a[3]:0,no=a?a[4]:0;
+    if(KT.weak&&KT.weak[id]&&KT.weak[id].weak)w+=3;             /* lemah di Test Ketik */
     if(!KT.got[id])w+=2;                                   /* belum pernah benar di Test Ketik Kotoba */
     if(ok+no>0&&no/(ok+no)>=.34)w+=2;                       /* sering salah di test */
     if(e&&e[1]<=t)w+=e[1]<=t3?3:2;                          /* jatuh tempo pengulangan */
@@ -2858,7 +2946,7 @@ function ktCheckNow(){
   if(!typed.trim()){ktMsg='Ketik jawabanmu dulu. Belum tahu? Geser kartunya untuk menunda.';kqFocusPending=kqKeyboardWanted;return;}
   var id=r.queue[0],good=ktOk(typed,id,r.dir[id]),elapsed=Math.max(0,(Date.now()-(r.qAt||Date.now()))/1000);
   engRec(id,'t',good,elapsed);
-  tkRecord(id,good,false,'ketik_'+r.dir[id]);
+  ktWeakRec(id,good);
   r.history=r.history||[];r.history.push({id:id,good:good,typed:typed,sec:elapsed});
   r.queue.shift();r.ans++;
   if(good){r.ok++;KT.st.ok++;KT.got[id]=1;delete r.rt[id];if(!r.queue.length){r.fin=1;KT.st.fin++;if(!r.rewarded){r.lastExp=r.ok*4+(r.ids.length&&r.ok===r.ids.length?2:0);r.rewarded=true;S.exp=(S.exp||0)+r.lastExp;save();}}}
@@ -2871,7 +2959,7 @@ function ktSkip(){
   var id=r.queue.shift();engSkip(id);r.history=r.history||[];r.history.push({id:id,skip:true,sec:Math.max(0,(Date.now()-(r.qAt||Date.now()))/1000)});r.skip++;KT.st.skip++;r.ans++;r.rt[id]=1;r.queue.push(id);r.qid=null;r.qAt=0;ktMsg='';kqFocusPending=kqKeyboardWanted;ktSave();
 }
 function ktNext(){ktFb=null;ktMsg='';kqFocusPending=kqKeyboardWanted;}
-function ktTitle(r){return 'Test Ketik Kotoba · '+(r.sc?'Bab '+r.sc:'Semua');}
+function ktTitle(r){return r.wk?'Latih Ketik Kotoba Lemah':'Test Ketik Kotoba · '+(r.sc?'Bab '+r.sc:'Semua');}
 function ktAnsH(id){var w=BY[id];return '<b>'+esc(w.jp)+'</b>'+(w.read!==w.jp?' · '+esc(w.read):'')+'<br>'+esc(w.mean);}
 function ktStatsH(){
   var s=KT.st,got=Object.keys(KT.got).length,t=s.ok+s.no,acc=t?Math.round(s.ok/t*100):0,
@@ -2885,6 +2973,32 @@ function ktStatsH(){
     '<div class="kq-stat-barrow"><span>Swipe</span><div class="kq-stat-track"><div class="kq-stat-fill skip" style="width:'+(s.skip/mx*100)+'%"></div></div><b>'+s.skip+'</b></div></div></div>'+
     '<div class="kq-stat-foot"><span>Akurasi jawaban <strong>'+acc+'%</strong></span><span><strong>'+s.sess+'</strong> sesi dimulai · <strong>'+s.fin+'</strong> selesai</span></div>'+
     '<p class="tk-rule">Statistik Test Ketik Kotoba disimpan terpisah dari statistik latihan lainnya.</p></section>';
+}
+function ktStartWeak(){
+  var ids=shuf(ktWeakIds()).slice(0,Math.min(ktCnt||KTMAX,KTMAX)),dir={};
+  if(!ids.length){ktMsg='Belum ada kotoba lemah di Test Ketik.';return false;}
+  ids.forEach(function(id){dir[id]='id';});
+  KT.run={sc:0,wk:1,ids:ids.slice(),queue:shuf(ids.slice()),dir:dir,ok:0,no:0,skip:0,rt:{},ans:0,fin:0,history:[],qid:null,qAt:0};
+  KT.st.sess++;ktFb=null;ktMsg='';ktPage='play';kqKeyboardWanted=true;kqFocusPending=true;ktSave();return true;
+}
+function ktWeakH(){
+  var n=ktWeakIds().length;
+  return '<section class="tk-wk"><button class="tk-wk-head" data-a="ktwp"><span class="ri">⚠</span><span class="rt"><b>Kotoba Lemah (Ketik)</b><span>'+(n?n+' kotoba perlu diulang':'Belum ada kotoba lemah')+'</span></span><span class="tk-wk-count">'+n+'</span><span class="tk-wk-chev">'+ARR+'</span></button></section>';
+}
+function ktWeakPage(){
+  var ids=ktWeakIds().sort(function(a,b){return KT.weak[b].no-KT.weak[a].no;}),n=ids.length,take=Math.min(ktCnt||KTMAX,KTMAX,n);
+  var h='<div class="v6-slide"><div class="page-top"><button class="back" data-a="ktwb">← Kembali</button><span class="eyebrow">WEAK WORDS</span><h1>Kotoba Lemah (Ketik)</h1></div>';
+  h+='<p class="mute">Daftar ini khusus Test Ketik Kotoba dan terpisah dari daftar lemah Test Kotoba. Kotoba masuk setelah salah 3 kali saat mengetik, dan keluar setelah 3 jawaban benar berturut-turut saat mengetik.</p>';
+  if(ktMsg){h+='<div class="v6-toast">'+esc(ktMsg)+'</div>';ktMsg='';}
+  h+='<div class="kq-stat-grid" style="margin-top:0"><div class="kq-stat-metric no"><span>KOTOBA LEMAH</span><b>'+n+'</b></div><div class="kq-stat-metric"><span>SOAL SESI INI</span><b>'+take+'</b></div></div><div style="height:12px"></div>';
+  h+='<button class="pri" data-a="ktwgo"'+(n?'':' disabled style="opacity:.5"')+'>'+(n?'Mulai Latihan · '+take+' kotoba':'Belum ada kotoba lemah')+'</button><div style="height:14px"></div>';
+  if(n){
+    h+='<section class="panel tk-weak-box"><div class="tk-weak-head"><div><div class="kq-stat-kicker">Needs review</div><h2>Daftar Kotoba Lemah</h2></div><span class="tk-weak-count">'+n+'</span></div><div class="tk-weak-list">';
+    ids.slice(0,50).forEach(function(id,i){var w=BY[id],x=KT.weak[id];
+      h+='<div class="tk-weak-row"><span class="tk-weak-rank">'+(i+1)+'</span><div class="tk-weak-txt"><b>'+esc(w.jp)+'</b><span>'+(w.read&&w.read!==w.jp?esc(w.read)+' · ':'')+esc(w.mean)+'</span></div><div class="tk-weak-meta"><b>✕ '+x.no+'×</b><small>Bab '+w.th+'</small></div></div>';});
+    h+='</div>'+(n>50?'<p class="tk-rule">+ '+(n-50)+' kotoba lemah lainnya</p>':'')+'</section>';
+  }
+  return h+'</div>';
 }
 function ktSetup(){
   var r=KT.run,nd=ndays('k'),d,op={},no=0;
@@ -2906,7 +3020,7 @@ function ktSetup(){
   [10,20,50,100].forEach(function(n){h+='<button class="sec" data-a="ktm" data-v="'+n+'" aria-pressed="'+(ktCnt===n)+'">'+n+'</button>';});
   h+='</div><p class="mute">'+pool+' kotoba tersedia'+(pool>take?' · diambil '+take+' secara acak':'')+'. Maksimal 100 soal per sesi.</p>';
   h+='<button class="v6-row kq-weak" data-a="ktw" role="switch" aria-checked="'+(KT.w?'true':'false')+'"><span class="rt"><b>Prioritaskan yang lemah</b><span>Kotoba yang sering salah lebih sering muncul</span></span><span class="sw'+(KT.w?' on':'')+'"><i></i></span></button><div style="height:12px"></div>';
-  h+='<button class="pri" data-a="ktgo"'+(pool?'':' disabled style="opacity:.5"')+'>'+(r&&!r.fin?'Mulai sesi baru':'Mulai')+'</button><div style="height:14px"></div>'+ktStatsH()+'</div>';
+  h+='<button class="pri" data-a="ktgo"'+(pool?'':' disabled style="opacity:.5"')+'>'+(r&&!r.fin?'Mulai sesi baru':'Mulai')+'</button><div style="height:10px"></div>'+ktWeakH()+'<div style="height:14px"></div>'+ktStatsH()+'</div>';
   return h;
 }
 function ktPlay(){
@@ -2953,6 +3067,7 @@ function ktView(){
   var r=KT.run;
   if(ktPage==='play'&&(!r||(r.fin&&!ktFb)))ktPage=r&&r.fin?'res':'setup';
   if(ktPage==='res'&&!(r&&r.fin))ktPage='setup';
+  if(ktPage==='weak')return ktWeakPage();
   return ktPage==='play'?ktPlay():ktPage==='res'?ktRes():ktSetup();
 }
 function ktAfter(){
@@ -2969,6 +3084,9 @@ function ktClick(a,t){
   if(a==='ktw'){KT.w=KT.w?0:1;ktSave();var tb=document.querySelector('[data-a="ktw"]');if(tb){tb.setAttribute('aria-checked',KT.w?'true':'false');var ts=tb.querySelector('.sw');if(ts)ts.classList.toggle('on',!!KT.w);return 2;}return 1;}
   if(a==='ktm'){var n=+t.getAttribute('data-v')||20;ktCnt=Math.min(n,KTMAX);return 1;}
   if(a==='ktgo'){ktStart();window.scrollTo(0,0);return 1;}
+  if(a==='ktwp'){ktPage='weak';ktMsg='';window.scrollTo(0,0);return 1;}
+  if(a==='ktwb'){ktPage='setup';ktMsg='';window.scrollTo(0,0);return 1;}
+  if(a==='ktwgo'){ktStartWeak();window.scrollTo(0,0);return 1;}
   if(a==='ktrs'){if(KT.run&&!KT.run.fin){ktFb=null;ktMsg='';kqLock=false;ktPage='play';kqKeyboardWanted=true;kqFocusPending=true;}window.scrollTo(0,0);return 1;}
   if(a==='ktr'){if(KT.run&&KT.run.fin)ktPage='res';window.scrollTo(0,0);return 1;}
   if(a==='ktc'){kqFocusPending=kqKeyboardWanted;kqPreserveFocusOnRender=true;ktCheckNow();return 1;}
@@ -3097,7 +3215,7 @@ function onClick(e){
   if(a==='dim'){if(dPend)dApply();window.scrollTo(0,0);render();return;}
   if(a==='dcx'){dPend=null;render();return;}
   var xr=xClick(a,t);if(xr){if(xr===1)render();return;}
-  if(a==='bl'||a==='bm'||a==='ty'||a==='rev'||a==='s'||a==='d'||a==='fc'||a==='kq'||a==='kt'||a==='tk')edReset();
+  if(a==='bl'||a==='bm'||a==='ty'||a==='rev'||a==='s'||a==='d'||a==='fc'||a==='fcday'||a==='kq'||a==='kt'||a==='tk')edReset();
   if(edClick(a,t)){render();if(adFocus){adFocus=false;var fe=$('adjp');if(fe)try{fe.focus();}catch(x){}}return;}
   var kqr=kqClick(a,t);if(kqr){if(kqr===1)render();return;}
   var ktr=ktClick(a,t);if(ktr){if(ktr===1)render();return;}
@@ -3115,7 +3233,7 @@ function onClick(e){
   else if(a==='p'){answer(+t.getAttribute('data-i'));return;}
   else if(a==='nx'){if(sess&&sess.pick!==null&&!sess.brk)advance();}
   else if(a==='go'){if(sess&&sess.brk==='rest'){sess.chunk=[];sess.doneDay=0;nextCard();}}
-  else if(a==='x'){save();view=sess&&(sess.from==='kotest'||sess.from==='kotweak')?'tk':sess&&sess.from==='star'?'fc':sess&&sess.from==='rev'?'menu':'day';sess=null;det='';dstack=[];document.body.style.overflow='';window.scrollTo(0,0);}
+  else if(a==='x'){save();view=sess&&(sess.from==='kotest'||sess.from==='kotweak'||sess.from==='kk')?'tk':sess&&sess.from==='star'?'fc':sess&&sess.from==='rev'?'menu':'day';sess=null;det='';dstack=[];document.body.style.overflow='';window.scrollTo(0,0);}
   else if(a==='inf'){openInfo(t.getAttribute('data-id'));}
   else if(a==='ib'){det=dstack.pop()||'';if(!det)closeInfo();}
   else if(a==='cl'){closeInfo();}
