@@ -1209,7 +1209,7 @@ function menu(){
   h+='<button class="v6-c j" data-a="ty" data-t="j">'+ic('j')+'<span class="t"><b>Hafalin kanji</b><span>'+ndays('j')+' Day · '+JI.length+' kanji</span></span><span class="a">'+ARR+'</span></button>';
   h+='<button class="v6-c b" data-a="bun">'+ic('b')+'<span class="t"><b>Belajar bunpou</b><span>'+BUN.length+' pola JFT · daftar &amp; kuis</span></span><span class="a">'+ARR+'</span></button>';
   h+='<button class="v6-c v" data-a="vf">'+ic('v')+'<span class="t"><b>Perubahan kata kerja</b><span>て・た・ない dll · '+VERBS.length+' kata kerja</span></span><span class="a">'+ARR+'</span></button>';
-  h+='<button class="v6-c w" data-a="ty" data-t="h">'+ic('h')+'<span class="t"><b>Hyougen</b><span>'+ndays('h')+' Day · '+HI.length+' ungkapan</span></span><span class="a">'+ARR+'</span></button>'+(SHOW_CATS?'<button class="v6-c cat" data-a="cats">\'+ic(\'k\')+\'<span class="t"><b>Kategori Kotoba</b><span>Kelompok kosakata, flashcard &amp; match</span></span><span class="a">\'+ARR+\'</span></button>':'')+'</div>';
+  h+='<button class="v6-c w" data-a="ty" data-t="h">'+ic('h')+'<span class="t"><b>Hyougen</b><span>'+ndays('h')+' Day · '+HI.length+' ungkapan</span></span><span class="a">'+ARR+'</span></button><button class="v6-c cat" data-a="jf">'+ic('k')+'<span class="t"><b>Kotoba JFT</b><span>'+jfTotal()+' kata &amp; pola · dari kisi-kisi JFT</span></span><span class="a">'+ARR+'</span></button>'+(SHOW_CATS?'<button class="v6-c cat" data-a="cats">\'+ic(\'k\')+\'<span class="t"><b>Kategori Kotoba</b><span>Kelompok kosakata, flashcard &amp; match</span></span><span class="a">\'+ARR+\'</span></button>':'')+'</div>';
   h+='<section class="v6-cal"><div class="v6-sec"><div><span class="eyebrow">YOUR HISTORY</span><h2>Jejak perjalanan</h2></div><span class="j">暦</span></div><div class="panel">'+calendar()+'</div></section>';
   return h;
 }
@@ -1669,11 +1669,13 @@ function build(ids,mode,weakOnly){
   return shuf(passes[0]).concat(shuf(passes[1]),shuf(passes[2]));
 }
 function startSession(its,mode,title,from,ty,dayNo){
-  var pool=from==='kk'?its.slice():its.filter(function(w){var v=validDirs(w);return mode==='acak'||mode==='tes'?v.length>0:v.indexOf(mode)>=0;});
+  var jk=function(w){return CJK.test(w.jp)&&w.read&&w.jp!==w.read;};
+  var pool=from==='kk'?its.slice():(from==='jfq'&&mode==='kh')?its.filter(jk):its.filter(function(w){var v=validDirs(w);return mode==='acak'||mode==='tes'?v.length>0:v.indexOf(mode)>=0;});
   if(!pool.length){flash='Tidak ada item di sini yang cocok untuk cara itu. Coba Hirakata → Arti atau Acak.';return false;}
-  var q,rem={},rp=(from==='test'||from==='rev'||from==='star'||from==='kk')?1:REP;
+  var q,rem={},rp=(from==='test'||from==='rev'||from==='star'||from==='kk'||from==='jfq')?1:REP;
   pool.forEach(function(w){rem[w.id]=rp;});
   if(from==='kk')q=shuf(pool.map(function(w){return{id:w.id,dir:'kh'};}));
+  else if(from==='jfq')q=shuf(pool.map(function(w){var d=mode;if(mode==='acak'){var v=validDirs(w).slice();if(jk(w))v.push('kh');d=v[Math.floor(Math.random()*v.length)];}return{id:w.id,dir:d};}));
   else if(from==='test'||from==='rev'||from==='star')q=shuf(pool.map(function(w){var v=validDirs(w);return{id:w.id,dir:v[Math.floor(Math.random()*v.length)]};}));
   else q=build(pool.map(function(w){return w.id;}),mode,from==='kotweak');
   sess={queue:q,mode:mode,title:title,from:from,ty:ty,day:dayNo||0,doneDay:0,ok:0,no:0,total:q.length,done:0,rem:rem,bad:{},chunk:[],n:0,brk:null,cur:null,f:null,pick:null,opts:[],used:{},t0:0,tp:0,lastExp:0,skipped:its.length-pool.length,ans:0};
@@ -1986,7 +1988,7 @@ function xClick(a,t){
   if(a==='vqn'){vQ.i++;vQ.pick=null;window.scrollTo(0,0);return 1;}
   if(a==='fc'){fcStart(t.getAttribute('data-t'),0);view='fc';window.scrollTo(0,0);return 1;}
   if(a==='fcday'){fcStart('h',day);view='fc';window.scrollTo(0,0);return 1;}
-  if(a==='fcx'){if(fcTy==='b'){view='bun';bMode='list';bD=-1;}else view=fcTy==='c'?'catdetail':'list';window.scrollTo(0,0);return 1;}
+  if(a==='fcx'){if(fcTy==='b'){view='bun';bMode='list';bD=-1;}else view=fcTy==='c'?(jfOn?'jfd':'catdetail'):'list';window.scrollTo(0,0);return 1;}
   if(a==='fcd'){fcQuiet=true;var dv=+v;if(!dv)fcSel=[];else{if(fcTy!=='b'&&!fcOpen(fcTy,dv))return 1;var ix=fcSel.indexOf(dv);if(ix>=0)fcSel.splice(ix,1);else fcSel.push(dv);}fcBuild();return 1;}
   if(a==='fcg'){fcQuiet=true;var gv=+v;if(!gv)catSel={};else{if(catSel[gv-1])delete catSel[gv-1];else catSel[gv-1]=1;}fcBuild();return 1;}
   if(a==='fcr'){fcQuiet=true;fcRand=!fcRand;fcBuild();return 1;}
@@ -2009,8 +2011,25 @@ function xClick(a,t){
     fcOnly=true;fcBuild();return 1;
   }
   if(a==='fct')return fcTest();
-  if(a==='cats'){view='cats';window.scrollTo(0,0);return 1;}
-  if(a==='catopen'){catSelected=+(t.getAttribute('data-cat')||0);catSel={};view='catdetail';window.scrollTo(0,0);return 1;}
+  if(a==='jf'){jfOn=true;view='jf';window.scrollTo(0,0);return 1;}
+  if(a==='jfopen'){jfOn=true;jfCat=+(t.getAttribute('data-c')||0);catSel={};jfFocus=0;view='jfd';window.scrollTo(0,0);return 1;}
+  if(a==='jfdir'){jfDir=t.getAttribute('data-v')||'ha';return 1;}
+  if(a==='jfg'){var g1=+t.getAttribute('data-g');if(catSel[g1])delete catSel[g1];else catSel[g1]=1;jfFocus=g1;return 1;}
+  if(a==='jfall'){jfGroups().forEach(function(x,i){catSel[i]=1;});return 1;}
+  if(a==='jfnone'){catSel={};return 1;}
+  if(a==='jfq'){
+    var qg=t.hasAttribute('data-g')?[+t.getAttribute('data-g')]:catSelList();
+    if(!qg.length)return 2;
+    var qw=catWordsOf(qg).filter(function(w){return w.ty==='k'&&BY[w.id];}).map(function(w){return BY[w.id];});
+    if(qw.length<2){return 2;}
+    if(t.hasAttribute('data-g')){catSel={};catSel[qg[0]]=1;}
+    var qd=jfDir,qn=(JF_DIRS.filter(function(d){return d[0]===qd;})[0]||[0,''])[1];
+    if(startSession(shuf(qw.slice()),qd,'Quiz JFT · '+qn+' · '+JFT.cats[jfCat][0]+' · '+(qg.length===1?'Kelompok '+(qg[0]+1):qg.length+' kelompok'),'jfq','k',0))window.scrollTo(0,0);
+    return 1;
+  }
+  if(a==='jfback'){view='jf';window.scrollTo(0,0);return 1;}
+  if(a==='cats'){jfOn=false;view='cats';window.scrollTo(0,0);return 1;}
+  if(a==='catopen'){jfOn=false;catSelected=+(t.getAttribute('data-cat')||0);catSel={};view='catdetail';window.scrollTo(0,0);return 1;}
   if(a==='catback'){view='cats';window.scrollTo(0,0);return 1;}
   if(a==='catg'){var g0=+t.getAttribute('data-g');if(catSel[g0])delete catSel[g0];else catSel[g0]=1;catSync();return 2;}
   if(a==='catall'){catGroups().forEach(function(x,i){catSel[i]=1;});catSync();return 2;}
@@ -2084,10 +2103,10 @@ function fcBuild(){var src=fcSrc();if(fcOnly)src=src.filter(function(w){return S
 function fcOpen(ty,d){return ty==='h'||isDone(ty,d);} /* Hyougen: flashcard saja, semua Day langsung terbuka */
 function fcStart(ty,day){fcTy=ty;fcRand=false;fcOnly=false;fcNote='';fcSel=(day&&ty!=='c'&&fcOpen(ty,day))?[day]:[];fcBuild();}
 function fcFront(it){
-  if(fcTy==='b'){var Lb=it.jp.length;return '<div style="font-size:'+(Lb>11?27:Lb>8?33:Lb>6?39:48)+'px;font-weight:800;line-height:1.3">'+esc(it.jp)+'</div><div class="bpc-frm">'+esc(BUN[it.n][1])+'</div>';}
+  if(fcTy==='b'||it.ty==='b'){var Lb=it.jp.length;return '<div style="font-size:'+(Lb>11?27:Lb>8?33:Lb>6?39:48)+'px;font-weight:800;line-height:1.3">'+esc(it.jp)+'</div><div class="bpc-frm">'+esc(BUN[it.n][1])+'</div>';}
   var frontText=(fcTy==='k'||fcTy==='c')?it.read:it.jp,L0=frontText.length;return '<div style="font-size:'+(fcTy==='h'?(L0>14?28:L0>8?34:L0>5?42:60):(L0>5?38:60))+'px;font-weight:700;line-height:1.3">'+esc(frontText)+'</div>';}
 function fcBackH(it){
-  if(fcTy==='b')return fcBackB(it);
+  if(fcTy==='b'||it.ty==='b')return fcBackB(it);
   var ro=romaji(it.read);
   if(fcTy==='h'){ /* Belakang: arti + bacaan (kalau pakai kanji) + romaji + kapan dipakai */
     var rdh=it.read!==it.jp;
@@ -2113,7 +2132,7 @@ function fcView(){
     var ns=fcStarN();
     if(_n)setTimeout(function(){var m=$('fcMsg');if(m&&m.textContent===_n)m.classList.remove('show');},2600);
     h+='<div class="fc-bar"><div class="fc-count"><b>'+String(fcI+1).padStart(2,'0')+'</b><span>/ '+n+' kartu'+(fcOnly?' ★':'')+'</span></div><div class="fc-tools"><button class="fc-ico fc-bstar'+(fcOnly?' on':'')+'" data-a="fcb" aria-label="Putar ulang kartu berbintang" aria-pressed="'+(fcOnly?'true':'false')+'">'+SVG_STAR+'<i class="fc-badge"'+(ns?'':' style="display:none"')+'>'+ns+'</i></button><button class="fc-ico fc-shuf'+(fcRand?' on':'')+'" data-a="fcr" aria-label="Acak urutan" aria-pressed="'+(fcRand?'true':'false')+'">'+SVG_SHUF+'</button></div></div><p class="fc-msg'+(_n?' show':'')+'" id="fcMsg" role="status">'+esc(_n)+'</p>';
-    h+='<div class="fc3-box"><div class="fc3'+(fcBack?' flipped':'')+(bp?' fc-bp':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(k?'kanji & arti':bp?'arti & contoh':fcTy==='h'?'arti & kegunaan':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div><button class="fc-star'+(STAR[it.id]?' on':'')+'" data-a="fcs" aria-pressed="'+(STAR[it.id]?'true':'false')+'" aria-label="'+(STAR[it.id]?'Hapus bintang':'Tandai kurang hafal')+'">'+SVG_STAR+'</button></div>';
+    h+='<div class="fc3-box"><div class="fc3'+(fcBack?' flipped':'')+((bp||it.ty==='b')?' fc-bp':'')+'" data-a="fcf" role="button" tabindex="0"><div class="fc3-in"><div class="fcard fc3-f">'+fcFront(it)+'<div class="flash-hint">ketuk untuk melihat '+(it.ty==='b'?'arti & contoh':k?'kanji & arti':bp?'arti & contoh':fcTy==='h'?'arti & kegunaan':'arti & cara baca')+'</div></div><div class="fcard fc3-b">'+fcBackH(it)+'<div class="flash-hint">ketuk untuk kembali</div></div></div></div><button class="fc-star'+(STAR[it.id]?' on':'')+'" data-a="fcs" aria-pressed="'+(STAR[it.id]?'true':'false')+'" aria-label="'+(STAR[it.id]?'Hapus bintang':'Tandai kurang hafal')+'">'+SVG_STAR+'</button></div>';
     h+='<div class="fc-nav"><button class="sec" data-a="fcp">‹ Sebelumnya</button><button class="pri" data-a="fcn">Berikutnya ›</button></div>';
   }else{
     h+='<div class="panel fc-empty">'+(fcOnly?'Belum ada kartu berbintang di pilihan ini. Ketuk tombol ★ untuk kembali ke semua kartu.':c||bp?'Belum ada kartu.':'Selesaikan sebuah '+U+' di Hafalin '+hf+' dulu')+'</div>';
@@ -2138,6 +2157,56 @@ function fcView(){
 }
 var CAT_INDEX=[11,11,11,16,16,16,3,3,3,3,3,3,3,3,4,4,13,16,13,17,17,12,12,12,12,12,12,8,8,8,8,8,8,10,10,10,10,10,10,10,10,10,10,10,10,10,6,10,10,5,5,10,8,8,8,13,15,12,12,12,13,12,12,12,13,4,4,4,4,3,4,4,4,10,10,10,10,10,4,4,4,10,10,4,4,0,0,0,0,0,0,4,4,4,4,4,14,14,14,14,13,13,14,14,14,14,14,14,14,14,14,14,14,14,9,14,8,8,9,14,14,14,13,16,16,0,0,0,4,4,4,6,6,6,6,6,6,6,6,0,3,3,11,11,3,15,14,14,14,14,14,14,14,14,14,13,13,13,13,13,14,17,0,17,15,6,0,0,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,8,8,10,10,4,4,8,9,9,9,13,15,15,15,0,15,0,0,0,0,0,0,0,0,0,7,10,10,10,10,10,10,10,10,10,10,10,10,10,10,7,10,10,10,10,10,10,3,3,3,3,15,15,15,17,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,4,5,4,4,9,13,13,15,15,0,0,2,2,2,2,5,5,9,9,9,9,9,9,9,9,9,9,9,9,8,10,14,9,9,8,3,3,3,3,3,15,15,15,15,15,17,17,0,13,0,0,2,3,3,3,3,7,7,7,7,7,10,10,10,10,10,10,10,10,10,10,4,4,4,4,4,4,4,10,10,10,10,10,10,10,10,10,10,10,15,0,0,0,0,14,14,14,14,14,14,14,14,14,14,13,14,14,16,16,16,16,5,5,5,5,5,10,10,10,3,3,3,3,3,3,3,3,3,3,4,3,11,15,2,1,1,1,1,1,1,1,1,1,1,1,1,17,14,14,14,14,14,7,7,7,7,4,4,7,4,9,9,5,5,5,9,14,13,15,15,15,15,17,17,17,0,0,0,0,0,0,0,0,0,2,1,1,1,4,7,8,9,9,14,14,16,15,12,0,0,10,9,5,5,17,16,15,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,10,10,10,5,5,8,8,8,15,15,15,15,15,15,17,10,0,0,0,0,0,0,8,8,10,10,10,10,8,8,4,4,3,3,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,10,13,12,13,17,17,17,15,15,10,9,10,16,10,9,10,10,0,0,0,0,0,0,0,0,0,0,0,0,2,2,1,10,10,10,10,10,10,10,10,16,16,17,10,17,10,16,17,0,0,0,0,0,0,0,0,0,9,14,10,9,10,9,3,3,3,7,7,10,15,17,17,15,17,15,4,0,0,0,0,0,0,1,1,1,17,17,10,9,9,9,5,14,14,15,15,15,17,17,15,9,15,16,2,17,5,0,0,0,0,10,11,11,16,17,17,3,8,9,10,10,14,14,12,12,12,13,14,15,16,17,17,17,17,10,0,0,0,0,0,10,0,2,2,2,1,3,3,9,9,8,9,8,8,9,10,10,10,9,14,15,15,15,15,15,16,17,17,17,17,15,0,0,0,0,0,10,10,10,10,10,15,0,12,10,17,4,4,10,10,10,0,0,0,0,0,0,0,0,0,0,0,4,16,10,10,10,10,10,4,10,10,10,10,4,10,14,0,4,10,0,0,0,0,0,0,0,0,3,3,9,9,5,15,15,15,6,5,0,0,0,0,4,10,10,9,14,16,13,9,10,17,17,0,0,17,0,0,0,0,0,0,0,17,17,9,4,10,10,4,14,14,16,15,15,15,15,15,16,15,15,7,0,0,0,0,0,0,2,2,1,7,7,10,10,7,10,10,10,8,4,16,16,15,15,0,0,0,0,0,0,2,2,10,7,4,4,9,10,9,10,10,10,5,9,9,9,3,8,3,11,15,15,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,10,10,10,10,10,3,10,10,0,0,0,0,0,0,0,0,0,0,0,8,8,8,10,8,10,10,10,4,10,10,10,10,4,4,10,10,4,16,16,16,15,0,0,0,0,0,0,14,8,8,8,16,4,4,4,10,4,10,4,15,3,3,3,15,14,4,4,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,3,9,9,9,10,7,7,7,7,10,10,10,10,16,10,14,14,16,14,10,0,0,0,0,0,0,0,0,0,0,0,2,10,3,10,9,9,10,10,10,9,10,10,10,16,13,15,15,0,0,0,0,0,0,0,0,4,10,9,10,10,10,10,10,10,10,10,10,5,5,16,14,14,17,1,1,0,0,0,0,0,0,1,12,4,4,4,4,4,9,9,9,9,10,10,10,10,10,10,7,14,6,1,2,0,0,0,0,0,0,0,1,9,6,6,14,14,14,14,15,15,15,15,15,11,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,16,5,5,10,10,9,3,3,16,16,11,17,0,0,0,0,0,0,0,17,17,15,15,2,3,4,4,10,4,4,4,4,10,10,9,10,14,14,16,0,0,0,0,0,0,0,0,0,0,0,2,2,1,1,1,1,1,1,10,7,7,7,7,9,9,4,16,10,10,15,0,0,0,0,0,0,0,0,2,7,9,9,9,10,10,9,10,10,10,10,10,10,10,16,16,16,16,16,16,8,3,0,0,0,0,0,0,0,1,10,9,9,17,9,8,8,7,7,10,8,10,10,10,10,4,10,10,10,3,3,3,3,3,0,0,0,0,0,0,2,3,3,3,7,8,9,9,10,9,9,9,9,8,9,10,10,10,10,10,5,10,10,10,10,10,15,13,14,10,10,0,0,0,0,0,0,0,0,2,2,2,1,1,1,1,10,7,7,9,9,0,0,0,0,0,0,0,0,2,2,2,1,1,1,1,1,7,5,5,5,5,9,16,10,16,0,0,0,0,0,8,8,9,16,7,14,14,15,15,17,10,0,0,0,0,0,0,0,9,10,9,16,14,15,15,0,0,0,0,0,0,1,1,1,8,8,9,10,10,8,8,8,6,6,9,9,10,16,3,3,3,9,0,0,0,0,2,8,3,3,10,16,17,0,0,0,0,0,0,0,0,0,0,0,4,4,3,16,15,4,17,0,0,0,0,0,0,0,0,0,0,0,0,0,11,3,10,10,14,14,14,15,3,17,0,17,17,0,17,17,17,10,10,17,0,5,13,17,14,14,14,14,14,14,14,14,14,14,14,14,14,16,16,16];
 var CAT_DEFS=["Kata kerja","Kata sifat-i","Kata sifat-na","Kata benda: orang & keluarga","Kata benda: tempat & fasilitas","Kata benda: makanan & minuman","Kata benda: transportasi","Kata benda: alam & makhluk hidup","Kata benda: sekolah & pekerjaan","Kata benda: kegiatan & konsep","Kata benda: benda & lainnya","Kata ganti","Kata tunjuk","Kata tanya","Waktu & angka","Kata keterangan","Kata sambung & partikel","Ungkapan & frasa","Kosakata tambahan"];
+var JFT={"cats":[["Kata Benda",[["k114",20],["k53",18],["k109",17],["k110",17],["k296",17],["k118",16],["k432",16],["x1",16],["k108",15],["k103",14],["k353",14],["x8",14],["k187",13],["k199",13],["k440",13],["k50",13],["k121",12],["k354",12],["k77",12],["x2",12],["k15",11],["k224",11],["k300",11],["k6",11],["k766",11],["k79",11],["x3",11],["k141",10],["k152",10],["k394",10],["k71",10],["k800",10],["k856",10],["k138",9],["k1510",9],["k160",9],["k295",9],["k301",9],["k646",9],["k69",9],["k94",9],["k117",8],["k129",8],["k233",8],["k36",8],["k52",8],["k602",8],["k68",8],["k7",8],["k74",8],["x49",8],["x9",8],["k116",7],["k133",7],["k147",7],["k182",7],["k186",7],["k198",7],["k218",7],["k281",7],["k311",7],["k42",7],["k44",7],["k473",7],["k49",7],["k520",7],["k649",7],["k73",7],["k740",7],["k902",7],["x10",7],["x11",7],["x12",7],["x13",7],["x33",7],["x48",7],["k1236",6],["k1242",6],["k128",6],["k134",6],["k1397",6],["k367",6],["k437",6],["k517",6],["k518",6],["k627",6],["k694",6],["k793",6],["k8",6],["k84",6],["k92",6],["x15",6],["x4",6],["k1071",5],["k1099",5],["k1146",5],["k12",5],["k1206",5],["k1262",5],["k146",5],["k181",5],["k184",5],["k189",5],["k193",5],["k232",5],["k306",5],["k39",5],["k495",5],["k655",5],["k752",5],["k855",5],["k919",5],["x14",5],["x16",5],["x47",5],["x50",5],["x6",5],["k14",4],["k1438",4],["k144",4],["k148",4],["k235",4],["k305",4],["k405",4],["k436",4],["k654",4],["k75",4],["k767",4],["k945",4],["x17",4],["x18",4],["x19",4],["x20",4],["x21",4],["x22",4],["x23",4],["x27",4],["x28",4],["x30",4],["x38",4],["x45",4],["x5",4],["k102",3],["k1046",3],["k112",3],["k1120",3],["k1256",3],["k1285",3],["k149",3],["k153",3],["k222",3],["k28",3],["k297",3],["k345",3],["k407",3],["k409",3],["k441",3],["k442",3],["k444",3],["k529",3],["k624",3],["k711",3],["k799",3],["k826",3],["k880",3],["k886",3],["k93",3],["k948",3],["x24",3],["x25",3],["x26",3],["x29",3],["x31",3],["x34",3],["x37",3],["x39",3],["x51",3],["x52",3],["x7",3],["k1049",2],["k1072",2],["k1116",2],["k1128",2],["k119",2],["k1207",2],["k1234",2],["k1239",2],["k1287",2],["k1289",2],["k1297",2],["k1302",2],["k131",2],["k1318",2],["k1320",2],["k1444",2],["k150",2],["k151",2],["k154",2],["k164",2],["k191",2],["k284",2],["k299",2],["k333",2],["k338",2],["k34",2],["k346",2],["k347",2],["k399",2],["k443",2],["k468",2],["k470",2],["k528",2],["k533",2],["k599",2],["k634",2],["k636",2],["k65",2],["k651",2],["k66",2],["k67",2],["k738",2],["k742",2],["k747",2],["k774",2],["k818",2],["k819",2],["k820",2],["k904",2],["k906",2],["k91",2],["k920",2],["k95",2],["k970",2],["k977",2],["x32",2],["x35",2],["x36",2],["x40",2],["x41",2],["x42",2],["x43",2],["x44",2],["x46",2],["k1003",1],["k1011",1],["k1029",1],["k1034",1],["k1063",1],["k1066",1],["k1103",1],["k1118",1],["k113",1],["k1148",1],["k1149",1],["k1153",1],["k1156",1],["k1184",1],["k1196",1],["k120",1],["k1205",1],["k1235",1],["k1238",1],["k1240",1],["k1264",1],["k1275",1],["k1293",1],["k1296",1],["k1304",1],["k1315",1],["k1319",1],["k1328",1],["k1340",1],["k1342",1],["k1360",1],["k1402",1],["k1415",1],["k1436",1],["k1445",1],["k1453",1],["k1458",1],["k1490",1],["k1513",1],["k1514",1],["k162",1],["k188",1],["k197",1],["k2",1],["k219",1],["k234",1],["k240",1],["k241",1],["k29",1],["k298",1],["k312",1],["k313",1],["k317",1],["k332",1],["k342",1],["k35",1],["k355",1],["k356",1],["k400",1],["k402",1],["k439",1],["k45",1],["k472",1],["k482",1],["k484",1],["k487",1],["k51",1],["k519",1],["k522",1],["k526",1],["k542",1],["k551",1],["k552",1],["k555",1],["k631",1],["k648",1],["k653",1],["k657",1],["k676",1],["k684",1],["k70",1],["k710",1],["k716",1],["k717",1],["k745",1],["k753",1],["k76",1],["k779",1],["k797",1],["k803",1],["k805",1],["k807",1],["k821",1],["k833",1],["k859",1],["k868",1],["k869",1],["k885",1],["k888",1],["k893",1],["k903",1],["k905",1],["k908",1],["k946",1],["k964",1],["k967",1],["k973",1],["k976",1],["k993",1]]],["Kata Kerja",[["k1424",20],["k126",19],["k125",18],["k172",16],["k166",14],["k210",14],["k167",13],["k170",13],["k809",13],["k89",13],["k1313",12],["k173",12],["k507",12],["k571",12],["k1167",11],["k169",11],["k502",11],["k845",11],["k668",10],["k1158",9],["k506",9],["k513",9],["k537",9],["k1108",8],["k127",8],["k1502",8],["k171",8],["k827",8],["k928",8],["k175",7],["k208",7],["k461",7],["k501",7],["k1013",6],["k1024",6],["k1058",6],["k1187",6],["k1218",6],["k1249",6],["k212",6],["k289",6],["k514",6],["k558",6],["k562",6],["k782",6],["k87",6],["k213",5],["k460",5],["k497",5],["k516",5],["k644",5],["k760",5],["k813",5],["k815",5],["k86",5],["k90",5],["k1106",4],["k1365",4],["k1393",4],["k207",4],["k459",4],["k462",4],["k515",4],["k536",4],["k540",4],["k559",4],["k567",4],["k610",4],["k727",4],["k762",4],["k771",4],["k88",4],["k960",4],["k1055",3],["k1082",3],["k1136",3],["k1159",3],["k1499",3],["k211",3],["k214",3],["k503",3],["k539",3],["k570",3],["k607",3],["k615",3],["k639",3],["k667",3],["k929",3],["k932",3],["k937",3],["k1016",2],["k1019",2],["k1050",2],["k1057",2],["k1135",2],["k1138",2],["k1161",2],["k1165",2],["k1215",2],["k1216",2],["k1392",2],["k1409",2],["k1423",2],["k1466",2],["k1485",2],["k457",2],["k463",2],["k498",2],["k499",2],["k505",2],["k560",2],["k561",2],["k563",2],["k606",2],["k609",2],["k611",2],["k616",2],["k640",2],["k641",2],["k642",2],["k643",2],["k645",2],["k669",2],["k724",2],["k726",2],["k764",2],["k787",2],["k788",2],["k789",2],["k846",2],["k85",2],["k851",2],["k873",2],["k874",2],["k875",2],["k924",2],["k930",2],["k931",2],["k1015",1],["k1017",1],["k1018",1],["k1023",1],["k1060",1],["k1078",1],["k1107",1],["k1140",1],["k1157",1],["k1189",1],["k1190",1],["k1214",1],["k1217",1],["k1220",1],["k1223",1],["k1252",1],["k1277",1],["k1281",1],["k1309",1],["k1312",1],["k1345",1],["k1348",1],["k1366",1],["k1368",1],["k1372",1],["k1407",1],["k1411",1],["k1475",1],["k1481",1],["k1486",1],["k1487",1],["k456",1],["k479",1],["k504",1],["k508",1],["k511",1],["k512",1],["k538",1],["k541",1],["k556",1],["k569",1],["k614",1],["k638",1],["k665",1],["k725",1],["k730",1],["k786",1],["k790",1],["k814",1],["k829",1],["k843",1],["k847",1],["k872",1],["k894",1],["k897",1],["k899",1],["k935",1],["k938",1],["k953",1],["k955",1],["k986",1],["k991",1]]],["Kata Sifat",[["k271",18],["k619",13],["k291",12],["k251",11],["k268",9],["k249",8],["k250",7],["k252",7],["k1283",6],["k259",6],["k270",6],["k274",6],["k672",6],["k1230",5],["k258",5],["k272",5],["k273",5],["k275",5],["k415",5],["k419",5],["k423",5],["k424",5],["k464",5],["k879",5],["k254",4],["k263",4],["k267",4],["k293",4],["k618",4],["k732",4],["k1112",3],["k1133",3],["k1428",3],["k261",3],["k276",3],["k418",3],["k573",3],["k620",3],["k671",3],["k1358",2],["k1426",2],["k248",2],["k256",2],["k262",2],["k265",2],["k420",2],["k425",2],["k465",2],["k466",2],["k1105",1],["k1229",1],["k1378",1],["k257",1],["k264",1],["k277",1],["k292",1],["k294",1],["k413",1],["k414",1],["k416",1],["k421",1],["k467",1],["k575",1],["k576",1],["k692",1],["k878",1],["k921",1]]],["Ungkapan & Kata Lain",[["k1509",26],["k161",20],["k100",19],["k630",18],["k203",14],["k323",11],["k1500",10],["k686",10],["k1152",9],["k244",9],["k328",9],["k1047",8],["k722",8],["k1186",7],["k1272",7],["k1526",7],["k1527",7],["k476",7],["k862",6],["k1416",5],["k206",5],["k658",5],["k322",4],["k449",4],["k590",4],["k593",4],["k981",4],["k1009",3],["k1075",3],["k1154",3],["k1389",3],["k145",3],["k1505",3],["k1511",3],["k163",3],["k202",3],["k455",3],["k635",3],["k685",3],["k733",3],["k806",3],["k823",3],["k101",2],["k1155",2],["k1194",2],["k1195",2],["k122",2],["k156",2],["k158",2],["k205",2],["k594",2],["k633",2],["k662",2],["k754",2],["k1418",1],["k1498",1],["k1504",1],["k245",1],["k324",1],["k532",1],["k749",1],["k759",1]]],["Bunpou & Pola Kalimat",[["b44",37],["b1",34],["b22",31],["b33",31],["b0",30],["b65",21],["b19",14],["b66",13],["b11",11],["b5",10],["b6",10],["b10",10],["b59",10],["b3",9],["b15",9],["b25",8],["b55",8],["b23",7],["b57",7],["b2",6],["b7",6],["b21",6],["b46",6],["b64",5],["b9",4],["b14",4],["b36",3],["b45",3],["b4",2],["b12",2],["b26",2],["b28",2],["b30",2],["b31",2],["b34",2],["b52",2],["b58",2],["b24",1],["b32",1],["b40",1],["b49",1],["b67",1],["b8",0],["b13",0],["b16",0],["b17",0],["b18",0],["b20",0],["b27",0],["b29",0],["b35",0],["b37",0],["b38",0],["b39",0],["b41",0],["b42",0],["b43",0],["b47",0],["b48",0],["b50",0],["b51",0],["b53",0],["b54",0],["b56",0],["b60",0],["b61",0],["b62",0],["b63",0],["b68",0],["b69",0],["b70",0],["b71",0],["b72",0],["b73",0]]]],"ex":{"x1":["仕事","しごと","Pekerjaan"],"x2":["土曜日","どようび","Hari Sabtu"],"x3":["日曜日","にちようび","Hari Minggu"],"x4":["水曜日","すいようび","Hari Rabu"],"x5":["金曜日","きんようび","Hari Jumat"],"x6":["木曜日","もくようび","Hari Kamis"],"x7":["月曜日","げつようび","Hari Senin"],"x8":["レストラン","レストラン","Restoran"],"x9":["バナナ","バナナ","Pisang"],"x10":["ラーメン","ラーメン","Ramen (mi Jepang)"],"x11":["バッグ","バッグ","Tas"],"x12":["ボタン","ボタン","Kancing / tombol"],"x13":["イベント","イベント","Acara"],"x14":["クラス","クラス","Kelas"],"x15":["チェック","チェック","Pemeriksaan / cek"],"x16":["バドミントン","バドミントン","Bulu tangkis"],"x17":["アプリ","アプリ","Aplikasi"],"x18":["タバコ","タバコ","Rokok"],"x19":["ホール","ホール","Aula"],"x20":["バーベキュー","バーベキュー","Barbekyu"],"x21":["ステーキ","ステーキ","Steik"],"x22":["ルール","ルール","Aturan"],"x23":["アニメ","アニメ","Anime"],"x24":["サービス","サービス","Layanan"],"x25":["オートバイ","オートバイ","Sepeda motor"],"x26":["椅子","いす","Kursi"],"x27":["アレルギー","アレルギー","Alergi"],"x28":["トイレ","トイレ","Toilet"],"x29":["メッセージ","メッセージ","Pesan"],"x30":["ワンピース","ワンピース","Terusan / gaun"],"x31":["ネットショップ","ネットショップ","Toko online"],"x32":["割引","わりびき","Diskon"],"x33":["カップ","カップ","Cangkir"],"x34":["クーポン","クーポン","Kupon"],"x35":["メニュー","メニュー","Menu"],"x36":["風呂","ふろ","Bak mandi"],"x37":["マスク","マスク","Masker"],"x38":["ギター","ギター","Gitar"],"x39":["ボランティア","ボランティア","Sukarelawan"],"x40":["渋滞","じゅうたい","Kemacetan"],"x41":["本屋","ほんや","Toko buku"],"x42":["大人","おとな","Orang dewasa"],"x43":["広場","ひろば","Lapangan / plaza"],"x44":["会長","かいちょう","Ketua"],"x45":["読書","どくしょ","Membaca buku"],"x46":["文章","ぶんしょう","Kalimat / tulisan"],"x47":["挨拶","あいさつ","Salam / sapaan"],"x48":["観光地","かんこうち","Tempat wisata"],"x49":["東口","ひがしぐち","Pintu keluar timur"],"x50":["生産","せいさん","Produksi"],"x51":["グラス","グラス","Gelas"],"x52":["漢字","かんじ","Huruf kanji"]}};
+
+/* ===== Kotoba JFT: kosakata & bunpou yang muncul di kisi-kisi/bank soal JFT, dipisah per jenis kata ===== */
+var jfOn=false,jfCat=0;
+function jfItem(r){
+  var id=r[0],o,w;
+  if(id.charAt(0)==='x'){var e=JFT.ex[id];return e?{id:id,ty:'k',pos:-1,jp:e[0],read:e[1],mean:e[2],th:0,jf:r[1],nw:1}:null;}
+  if(id.charAt(0)==='b'){var b=BCARDS[+id.slice(1)];return b?{id:b.id,ty:'b',n:b.n,jp:b.jp,read:b.read,mean:b.mean,jf:r[1]}:null;}
+  w=BY[id];return w?{id:w.id,ty:'k',pos:w.pos,jp:w.jp,read:w.read,mean:w.mean,th:w.th,jf:r[1]}:null;
+}
+function jfItems(c){var out=[];JFT.cats[c][1].forEach(function(r){var x=jfItem(r);if(x)out.push(x);});return out;}
+function jfGroups(){
+  var its=jfItems(jfCat),gs=[],n=its.length,g=Math.ceil(n/12),i=0,k,sz;
+  for(k=0;k<g;k++){sz=Math.floor(n/g)+(k<n%g?1:0);gs.push(its.slice(i,i+sz));i+=sz;}
+  return gs;
+}
+function jfTotal(){var n=0,c;for(c=0;c<JFT.cats.length;c++)n+=jfItems(c).length;return n;}
+function jfView(){
+  var h='<div class="v6-slide cat-page"><div class="page-top"><button class="back" data-a="bm">← Menu</button><span class="eyebrow">JFT · KISI-KISI</span><h1>Kotoba JFT</h1><p class="cat-intro">Kosakata dan pola yang benar-benar muncul di kisi-kisi dan bank soal JFT, dipisah per jenis kata. Di tiap kategori, kata yang paling sering muncul ada di kelompok paling atas.</p></div>';
+  JFT.cats.forEach(function(c,i){
+    var n=jfItems(i).length;if(!n)return;
+    h+='<button class="cat-tile" data-a="jfopen" data-c="'+i+'"><span class="cat-num">'+String(n).padStart(2,'0')+'</span><span class="cat-txt"><b>'+esc(c[0])+'</b><small>'+n+(i===4?' pola':' kata')+' · '+Math.ceil(n/12)+' kelompok</small></span><span class="cat-arrow">›</span></button>';
+  });
+  h+='<p class="cat-note">Urutan mengikuti seberapa sering muncul. Kata bertanda "baru" belum ada di daftar Kotoba Bab 1–50 dan artinya ditambahkan dari kisi-kisi.</p></div>';
+  return h;
+}
+var jfDir='ha',jfFocus=0;
+var JF_DIRS=[['ha','Hirakata → Arti'],['anakana','Arti → Hirakata'],['kh','Kanji → Hiragana'],['acak','Campur']];
+function jfDetailView(){
+  var gs=jfGroups(),total=gs.reduce(function(n,g){return n+g.length;},0),sl=catSelList(),bun=jfCat===4,gi,h;
+  if(jfFocus>=gs.length)jfFocus=0;
+  h='<div class="v6-slide cat-page"><div class="page-top"><button class="back" data-a="jfback">← Kotoba JFT</button><span class="eyebrow">KOTOBA JFT</span><h1>'+esc(JFT.cats[jfCat][0])+'</h1><p class="cat-intro">'+total+(bun?' pola':' kata')+' · '+gs.length+' kelompok · nomor kecil = paling sering muncul</p></div>';
+  h+='<div class="cat-pick panel"><div class="cat-pick-top"><span id="catSum">'+esc(catSumText())+'</span><span class="cat-pick-links"><button class="link" data-a="jfall">Semua</button><button class="link" data-a="jfnone">Hapus</button></span></div>';
+  h+='<div class="kq-days" style="grid-template-columns:repeat(6,1fr);margin:8px 0">';
+  for(gi=0;gi<gs.length;gi++)h+='<button class="vc'+(catSel[gi]?' on':'')+(gi===jfFocus?' jf-focus':'')+'" data-a="jfg" data-g="'+gi+'" aria-pressed="'+(catSel[gi]?'true':'false')+'"'+(gi===jfFocus?' style="outline:2px solid var(--gold);outline-offset:1px"':'')+'>'+(gi+1)+'</button>';
+  h+='</div>';
+  if(!bun){
+    h+='<div class="kq-days" style="grid-template-columns:repeat(2,1fr);margin:0 0 8px">';
+    JF_DIRS.forEach(function(d){h+='<button class="vc'+(jfDir===d[0]?' on':'')+'" data-a="jfdir" data-v="'+d[0]+'">'+d[1]+'</button>';});
+    h+='</div>';
+  }
+  h+='<div class="cat-pick-btns"><button class="pri" id="catFcAll" data-a="catfc"'+(sl.length?'':' disabled')+'>🃏 Flashcard</button>'+(bun?'':'<button class="sec" id="catMtAll" data-a="jfq"'+(sl.length?'':' disabled')+'>🧩 Quiz</button>')+'</div></div>';
+  var part=gs[jfFocus]||[];
+  h+='<section class="cat-group"><div class="cat-group-head"><span class="cat-gsel on" style="pointer-events:none"><b>Kelompok '+(jfFocus+1)+'</b><span>'+part.length+(bun?' pola':' kata')+'</span></span><span class="cat-gact"><button class="cat-mini" data-a="catfc" data-g="'+jfFocus+'" aria-label="Flashcard kelompok '+(jfFocus+1)+'">🃏</button>'+(bun?'':'<button class="cat-mini" data-a="jfq" data-g="'+jfFocus+'" aria-label="Quiz kelompok '+(jfFocus+1)+'">🧩</button>')+'</span></div><div class="cat-rows">';
+  part.forEach(function(w,j){
+    var tag=w.jf>0?w.jf+'×':'–',inner='<span class="cat-row-no">'+String(jfFocus*12+j+1).padStart(2,'0')+'</span><span class="cat-row-main"><b>'+esc(w.jp)+(w.nw?' <small>baru</small>':'')+'</b>'+(w.ty==='b'?'':'<small>'+esc(w.read)+'</small>')+'<span>'+esc(w.mean)+'</span></span><span class="cat-row-bab">'+tag+'</span>';
+    h+=(w.ty==='k'&&BY[w.id])?'<button class="cat-row" data-a="inf" data-id="'+esc(w.id)+'">'+inner+'</button>':'<div class="cat-row">'+inner+'</div>';
+  });
+  return h+'</div></section></div>';
+}
 var SHOW_CATS=false; /* menu Kategori Kotoba disembunyikan dulu; ubah ke true untuk menampilkan lagi */
 var catSelected=0,catSel={};
 /* ===== Kategori Kotoba: indeks kategori terpisah, tidak mengubah data/progres Bab 1–50 ===== */
@@ -2152,8 +2221,9 @@ function catItems(){
   });
   return out;
 }
-function catName(){return catSelected===18?'Kosakata tambahan':(CAT_DEFS[catSelected]||'Kategori');}
+function catName(){if(jfOn)return JFT.cats[jfCat][0];return catSelected===18?'Kosakata tambahan':(CAT_DEFS[catSelected]||'Kategori');}
 function catGroups(){
+  if(jfOn)return jfGroups();
   var its=catItems().filter(function(w){return w.code===catSelected;}),gs=[],n=its.length,g=Math.ceil(n/12),i=0,k,sz;
   for(k=0;k<g;k++){sz=Math.floor(n/g)+(k<n%g?1:0);gs.push(its.slice(i,i+sz));i+=sz;} /* dibagi rata, maks. 12 per kelompok */
   return gs;
@@ -3105,7 +3175,7 @@ setInterval(function(){if(view==='kt'&&ktPage==='play'&&!document.hidden){var t=
 var kqT=0;setInterval(function(){if(view==='kq'&&kqPage==='play'&&!document.hidden){var t=today();S.log[t]=(S.log[t]||0)+1;if(++kqT%10===0)save();}},1000);
 
 function render(){
-  var h=view==='kq'?kqView():view==='kt'?ktView():view==='tk'?tkView():view==='setf'?fontView():view==='setd'?setdView():view==='set'?setView():view==='setn'?nameView():view==='seta'?aboutView():view==='fc'?fcView():view==='bun'?bunView():view==='vf'?vfView():view==='splash'?splash():view==='menu'?menu():view==='cats'?categoryView():view==='catdetail'?categoryDetailView():view==='match'?matchView():view==='list'?listView():view==='day'?dayView():(sess&&sess.brk?breakView():sessView());
+  var h=view==='kq'?kqView():view==='kt'?ktView():view==='tk'?tkView():view==='setf'?fontView():view==='setd'?setdView():view==='set'?setView():view==='setn'?nameView():view==='seta'?aboutView():view==='fc'?fcView():view==='bun'?bunView():view==='jf'?jfView():view==='jfd'?jfDetailView():view==='vf'?vfView():view==='splash'?splash():view==='menu'?menu():view==='cats'?categoryView():view==='catdetail'?categoryDetailView():view==='match'?matchView():view==='list'?listView():view==='day'?dayView():(sess&&sess.brk?breakView():sessView());
   var nv=view==='menu'?'home':view==='list'?cty:'';
   if(nv)h+=navb(nv);
   var ks=smKeys(),sk=ks[0],kind='',ghost=null,rg=null,rdir=1,still=!!_sk&&sk===_sk&&view!=='menu'&&view!=='splash';
@@ -3167,7 +3237,7 @@ function smKeys(){
 /* kedalaman layar: lebih dalam = slide masuk dari kanan, lebih dangkal = kembali */
 function smDepth(k){
   if(k==='menu')return 0;
-  if(k==='catdetail'||k==='match'||k==='day'||k==='fc'||k==='kqsetup'||k==='ktsetup'||k==='tkweak'||k==='setup'||k==='bund')return 2;
+  if(k==='catdetail'||k==='match'||k==='day'||k==='fc'||k==='jfd'||k==='kqsetup'||k==='ktsetup'||k==='tkweak'||k==='setup'||k==='bund')return 2;
   if(k==='kqweak')return 3;
   if(k.indexOf('sess')===0||k==='kqplay'||k==='kqres'||k==='ktplay'||k==='ktres')return 4;
   return 1;
@@ -3215,7 +3285,7 @@ function onClick(e){
   if(a==='dim'){if(dPend)dApply();window.scrollTo(0,0);render();return;}
   if(a==='dcx'){dPend=null;render();return;}
   var xr=xClick(a,t);if(xr){if(xr===1)render();return;}
-  if(a==='bl'||a==='bm'||a==='ty'||a==='rev'||a==='s'||a==='d'||a==='fc'||a==='fcday'||a==='kq'||a==='kt'||a==='tk')edReset();
+  if(a==='jf'||a==='jfopen'||a==='jfq'||a==='bl'||a==='bm'||a==='ty'||a==='rev'||a==='s'||a==='d'||a==='fc'||a==='fcday'||a==='kq'||a==='kt'||a==='tk')edReset();
   if(edClick(a,t)){render();if(adFocus){adFocus=false;var fe=$('adjp');if(fe)try{fe.focus();}catch(x){}}return;}
   var kqr=kqClick(a,t);if(kqr){if(kqr===1)render();return;}
   var ktr=ktClick(a,t);if(ktr){if(ktr===1)render();return;}
@@ -3233,7 +3303,7 @@ function onClick(e){
   else if(a==='p'){answer(+t.getAttribute('data-i'));return;}
   else if(a==='nx'){if(sess&&sess.pick!==null&&!sess.brk)advance();}
   else if(a==='go'){if(sess&&sess.brk==='rest'){sess.chunk=[];sess.doneDay=0;nextCard();}}
-  else if(a==='x'){save();view=sess&&(sess.from==='kotest'||sess.from==='kotweak'||sess.from==='kk')?'tk':sess&&sess.from==='star'?'fc':sess&&sess.from==='rev'?'menu':'day';sess=null;det='';dstack=[];document.body.style.overflow='';window.scrollTo(0,0);}
+  else if(a==='x'){save();view=sess&&(sess.from==='kotest'||sess.from==='kotweak'||sess.from==='kk')?'tk':sess&&sess.from==='jfq'?'jfd':sess&&sess.from==='star'?'fc':sess&&sess.from==='rev'?'menu':'day';sess=null;det='';dstack=[];document.body.style.overflow='';window.scrollTo(0,0);}
   else if(a==='inf'){openInfo(t.getAttribute('data-id'));}
   else if(a==='ib'){det=dstack.pop()||'';if(!det)closeInfo();}
   else if(a==='cl'){closeInfo();}
